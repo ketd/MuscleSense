@@ -67,11 +67,11 @@
 
 | 使用环境 | 下载文件 | 安装方式 |
 | --- | --- | --- |
-| Android 手机 | [Android APK](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-android-debug.apk) | 调试包可直接安装。CI 每次使用临时签名，已有安装请用原签名升级，卸载会清除本地数据。 |
+| Android 手机 | [Android APK](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-android-debug.apk) | 首次安装可直接打开 APK。调试包使用临时签名，升级时签名须与旧版一致。卸载会清除本地数据。 |
 | Apple 芯片 Mac | [模拟器 ZIP](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-ios-simulator.zip) | 解压后把 `MuscleSense.app` 拖进已启动的 iOS 模拟器。 |
 | iPhone | [未签名 IPA](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-ios-unsigned.ipa) | 未签名，不能直接安装。需使用自己的 Apple 开发证书和支持 HealthKit 的描述文件签名。 |
 
-下载后可使用 [SHA256SUMS.txt](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/SHA256SUMS.txt) 核对文件。已有本次 Actions 构建的安装包无需重新下载。
+下载后可使用 [SHA256SUMS.txt](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/SHA256SUMS.txt) 核对文件。
 
 两端分别使用 SwiftUI + Metal 和 Kotlin + Jetpack Compose + OpenGL ES，共用中文资料与三维资源。应用已在模拟器验证，尚未完成实体手机验收。[从源码运行、测试和扩充动作](BUILD.md)
 
