@@ -1,5 +1,9 @@
 # 肌感 · MuscleSense
 
+[![两端构建状态](https://github.com/ketd/MuscleSense/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ketd/MuscleSense/actions/workflows/build.yml)
+
+[下载构建产物](#自动打包) · [运行和测试](#运行和测试) · [器械与动作](DIRECTORY.md) · [训练录像](RECORDING.md) · [素材署名](content/CREDITS.txt)
+
 肌感 0.0.10 是一款原生健身工具。iOS 使用 SwiftUI 和 Metal，Android 使用 Kotlin、Jetpack Compose 和 OpenGL ES。两端共用中文动作资料、分化模板与三维资产，各自实现排期、训练和本地存储。无需注册肌感账号，动作库、训练与体测支持离线使用。自定义模型服务、模型下载、ML Kit 统计与外部链接可能使用网络。
 
 ## 训练录像
@@ -53,6 +57,20 @@
 | 核心 | 4 | 平板支撑、坐姿器械卷腹、跪姿健腹轮前滚、仰卧卷腹 |
 
 平板支撑只保留轻微呼吸起伏。握持和器械调节按示范姿势预先计算，训练者可控制镜头、时间与体型。器械重量为外观示例。手足使用平滑外壳，局部接触为近似。深层肌肉可能被遮挡，可切换图谱查看。左右同名肌肉归为同一项，对应原模型的 218 个区域。肌肉列表共 109 项，只有目前训练库涵盖的肌肉会显示相关动作。
+
+## 自动打包
+
+在 [GitHub Actions](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 登录后，选择 `main` 上成功的构建，在页面底部的 **Artifacts** 下载文件。每次构建保留 14 天。
+
+| 文件 | 用途 |
+| --- | --- |
+| `*-android-debug.apk` | Android 调试安装包。每次 CI 使用临时调试签名，通常无法覆盖本机或上一次 CI 的安装包。保留本地记录时请继续用原签名构建，卸载会删除应用数据。 |
+| `*-ios-simulator.zip` | Apple 芯片 Mac 的 iOS 模拟器包。解压后，把 `MuscleSense.app` 拖到已启动的模拟器窗口。 |
+| `*-ios-unsigned.ipa` | iOS 真机未签名包，不能直接安装。需使用自己的 Apple 开发团队、证书和包含 HealthKit 能力的描述文件签名。 |
+
+向 `main` 推送、向其提交拉取请求或推送 `v` 开头的版本标签时会运行[构建工作流](.github/workflows/build.yml)。也可在 Actions 中选择 **Run workflow**。工作流使用只读权限，检查版本、运行测试、编译两端并逐个核对随包资源。它不会上传到应用商店。
+
+版本由 [Android 配置](android/app/build.gradle.kts) 和 [iOS 工程](ios/MuscleSense.xcodeproj/project.pbxproj) 共同定义。升级时同步修改 `versionName` 与 `MARKETING_VERSION`，递增 `versionCode` 与 `CURRENT_PROJECT_VERSION`。如需打标签，名称应与显示版本一致，例如 `v0.0.10`。
 
 ## 运行和测试
 

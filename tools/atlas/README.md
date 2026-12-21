@@ -41,6 +41,8 @@ python tools/atlas/export_live_glb.py --exercise lat-pulldown --output build/glb
 
 `apparatus.py` 从 `tools/equipment/guide.json`、`groups.json`、器械 GLB、单件信息和渲染图构建 `content/equipment.json`、`gear-*.msa` 与 `gear-*.png`。每台器械单独使用一个关键姿态，在原生渲染器里支持旋转和缩放。动作关联索引由构建工具生成。动作导出程序会跳过这些单姿态资产。
 
+仓库包含应用尺寸的预览图。没有本地高分辨率渲染图时，`apparatus.py` 会沿用现成预览。更改器械外观后，请按[器械建模说明](../equipment/README.md)重新渲染，将单件 PNG 放入 `artwork/equipment/renders/` 后再运行脚本。
+
 ### MSZ1 无损压缩
 
 0.4.0 及之后的 .msa 文件以 `MSZ1` 开头，随后为小端 UInt32 原始字节数及 raw DEFLATE 压缩流。解压后按下方布局读出 MSA1 网格。拓扑、颜色和第一帧原样存储，后续帧的每条记录都是与上一帧对应记录的逐位异或值。解码时按正序与上一帧已恢复的记录异或。Python 生成器会执行完整回读校验。Swift 与 Kotlin 均兼容早期未压缩文件，按需解码当前动作。

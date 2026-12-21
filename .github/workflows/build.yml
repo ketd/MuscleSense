@@ -1,0 +1,74 @@
+name: Native builds
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android · Tests and APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            android
+            content
+            ios/MuscleSense.xcodeproj
+            tools/ci
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test, build and verify the APK
+        run: tools/ci/android.sh
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*-android-debug.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    name: iOS · Tests, unsigned IPA and Simulator
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ios
+            content
+            android/app
+            tools/ci
+      - name: Test and package both iOS builds
+        run: tools/ci/ios.sh
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*-ios-unsigned.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload arm64 Simulator app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*-ios-simulator.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
