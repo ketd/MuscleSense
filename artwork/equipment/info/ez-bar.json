@@ -1,0 +1,48 @@
+{
+  "name": "EZ 弯举杆",
+  "angle": 38,
+  "elevation": 24,
+  "refs": [
+    [
+      "Rogue · Curl Bar",
+      "https://www.roguefitness.com/rogue-curl-bar"
+    ]
+  ],
+  "note": "沿 X 的弯曲握持段，套筒为独立组件。",
+  "id": "ez-bar",
+  "triangles": 9500,
+  "sizeXYZ": [
+    1.3866,
+    0.0791,
+    0.09594
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "ez-bar_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "sleeve_L",
+      "node": "ez-bar_sleeve_L",
+      "pivot": [
+        -0.4,
+        0.0,
+        0.049653
+      ]
+    },
+    {
+      "name": "sleeve_R",
+      "node": "ez-bar_sleeve_R",
+      "pivot": [
+        0.4,
+        0.0,
+        0.049653
+      ]
+    }
+  ]
+}

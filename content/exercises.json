@@ -1,0 +1,1720 @@
+[
+  {
+    "id": "push-up",
+    "name": "俯卧撑",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "equipment": "徒手",
+    "cue": "双掌推地，让胸口和髋部一起升起",
+    "steps": [
+      "掌心贴地，双手略宽于肩。肩在手掌上方，双腿向后伸，脚尖撑地。",
+      "收紧腹部和臀部，肘向斜后方弯曲，胸口随身体一起下降。",
+      "双掌推地回到起点，头、躯干和双腿保持一条直线。"
+    ],
+    "mistake": "如果胸先抬起、腰还在下沉，先减小下降幅度，保持躯干稳定。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "sourceName": "ACE",
+    "secondary": "肱三头肌",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      57,
+      58,
+      59
+    ],
+    "equipmentIds": []
+  },
+  {
+    "id": "bent-over-row",
+    "name": "杠铃俯身划船",
+    "region": "背部",
+    "muscle": "背阔肌",
+    "equipment": "杠铃",
+    "cue": "保持俯身角度，让手肘带着杠铃向腹部靠近",
+    "steps": [
+      "双手正握杠铃，屈膝、髋向后移。保持背部平直，让杠铃自然垂在肩下。",
+      "稳住躯干，手肘向后拉，杠铃靠近腹部，肩胛骨随动作靠拢。",
+      "控制杠铃回落，手臂自然伸展，保持髋部位置。"
+    ],
+    "mistake": "如果每次拉起都需要抬高上身，先减轻负荷，避免借身体摆动提起杠铃。",
+    "source": "https://www.puregym.com/exercises/back/rows/barbell-bent-over-row/",
+    "sourceName": "PureGym",
+    "secondary": "肱二头肌",
+    "primaryIds": [
+      31
+    ],
+    "secondaryIds": [
+      53,
+      54
+    ],
+    "equipmentIds": [
+      "olympic-bar",
+      "bumper-plate"
+    ]
+  },
+  {
+    "id": "squat",
+    "name": "徒手深蹲",
+    "region": "腿部",
+    "muscle": "股四头肌",
+    "equipment": "徒手",
+    "cue": "脚掌踩稳，髋和膝一起弯曲，起身时胸髋同步",
+    "steps": [
+      "双脚分开站稳，脚尖略朝外，双臂前伸帮助平衡。",
+      "臀部向后下方坐，膝盖朝脚尖方向移动。只下蹲到脚跟能贴地、背部能稳定的位置。",
+      "脚掌均匀推地，伸髋、伸膝，回到站立。"
+    ],
+    "mistake": "如果出现脚跟抬起、膝盖向内夹或腰背弯曲，减小下蹲幅度。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "sourceName": "ACE",
+    "secondary": "臀大肌",
+    "primaryIds": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "secondaryIds": [
+      84
+    ],
+    "equipmentIds": []
+  },
+  {
+    "id": "lateral-raise",
+    "name": "哑铃侧平举",
+    "region": "肩部",
+    "muscle": "三角肌中束",
+    "equipment": "哑铃",
+    "cue": "让肘和上臂一起抬起，接近肩高时哑铃前端微微朝上",
+    "steps": [
+      "双手各握一只哑铃，放在身体两侧，手肘微弯。",
+      "向身体两侧略靠前的位置抬起上臂。接近肩高时让哑铃前端微微朝上。",
+      "保持肘部的弯曲程度，缓慢放回身体两侧。"
+    ],
+    "mistake": "避免耸肩或甩动身体。若难以平稳放下，换轻一些的哑铃。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/",
+    "sourceName": "ACE",
+    "secondary": "冈上肌",
+    "primaryIds": [
+      2
+    ],
+    "secondaryIds": [
+      4
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "biceps-curl",
+    "name": "哑铃弯举",
+    "region": "手臂",
+    "muscle": "肱二头肌",
+    "equipment": "哑铃",
+    "cue": "上臂贴近身体，手腕保持平直，慢慢屈肘",
+    "steps": [
+      "双手各持一只哑铃，掌心向前，双臂自然伸展。",
+      "保持上臂稳定，屈肘将哑铃带向肩前。",
+      "控制哑铃回落到大腿两侧，让手臂自然伸展。"
+    ],
+    "mistake": "避免把手肘向前送或用手腕勾起哑铃。若身体前后摆动，先减轻负荷。",
+    "source": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675",
+    "sourceName": "Mayo Clinic",
+    "secondary": "肱肌",
+    "primaryIds": [
+      53,
+      54
+    ],
+    "secondaryIds": [
+      55
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "平板支撑",
+    "region": "核心",
+    "muscle": "腹直肌",
+    "equipment": "徒手",
+    "cue": "前臂推地，头、髋、踝保持对齐，自然呼吸",
+    "steps": [
+      "前臂贴地，肘部在肩膀下方，双腿向后伸。",
+      "收紧腹部和臀部，抬起身体，用前臂和脚尖支撑。",
+      "目光朝下，保持平稳呼吸。结束时缓慢回到垫面。"
+    ],
+    "mistake": "如果腰部下沉或臀部越抬越高，先结束这一组，重新调整支撑姿势。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+    "sourceName": "ACE",
+    "secondary": "腹外斜肌",
+    "primaryIds": [
+      42
+    ],
+    "secondaryIds": [
+      44
+    ],
+    "equipmentIds": []
+  },
+  {
+    "id": "leg-extension",
+    "name": "坐姿腿屈伸",
+    "region": "腿部",
+    "muscle": "股四头肌",
+    "equipment": "腿屈伸机",
+    "cue": "膝侧对准转轴，稳住大腿，缓慢伸膝",
+    "steps": [
+      "背部贴靠垫，调节座椅让膝关节对准转轴。滚垫贴在小腿前侧、脚踝上方。",
+      "握稳把手，臀部和大腿保持贴住坐垫，用小腿抬起滚垫。",
+      "在舒适范围内接近伸直，随后控制滚垫缓慢回落。"
+    ],
+    "mistake": "避免猛踢或用力锁膝。若臀部离开座垫，检查座位和负荷。",
+    "source": "https://www.hoistfitness.com/pages/hd-3400-leg-extension-leg-curl",
+    "sourceName": "HOIST Fitness",
+    "secondary": "",
+    "primaryIds": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "secondaryIds": [],
+    "equipmentIds": [
+      "leg-extension"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "哑铃锤式弯举",
+    "region": "手臂",
+    "muscle": "肱肌、肱二头肌",
+    "equipment": "哑铃",
+    "cue": "掌心保持相对，手腕和前臂成一直线",
+    "steps": [
+      "站稳，双手各握一只哑铃放在大腿两侧，拇指朝前。",
+      "保持上臂稳定，屈肘把哑铃带向肩前，掌心仍相对。",
+      "控制哑铃回落至手臂自然伸展，保持肩部放松。"
+    ],
+    "mistake": "肘部不要向前顶，避免转动手腕或后仰借力。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/",
+    "sourceName": "ACE",
+    "secondary": "肱桡肌",
+    "primaryIds": [
+      55,
+      53,
+      54
+    ],
+    "secondaryIds": [
+      60
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "incline-press",
+    "name": "上斜哑铃卧推",
+    "region": "胸部",
+    "muscle": "胸大肌（偏上胸）",
+    "equipment": "哑铃、训练凳",
+    "cue": "头、上背和臀部贴稳，推起时让手腕保持在手肘上方",
+    "steps": [
+      "示范采用约 40° 的上斜凳。双脚踩稳，上背贴住靠垫，双手各握一只哑铃。",
+      "从上胸两侧开始，手腕保持平直，双臂同步向上推起。",
+      "慢慢屈肘，让哑铃回到上胸两侧，在肩部舒适的范围内停住。"
+    ],
+    "mistake": "若手腕向内折或哑铃明显偏离肘部上方，降低重量，先稳定前臂方向。",
+    "source": "https://www.puregym.com/exercises/chest/bench-press/incline-dumbbell-press/",
+    "sourceName": "PureGym",
+    "secondary": "三角肌前束、肱三头肌",
+    "primaryIds": [
+      23,
+      24
+    ],
+    "secondaryIds": [
+      1,
+      57,
+      58,
+      59
+    ],
+    "equipmentIds": [
+      "adjustable-bench",
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "站姿杠铃弯举",
+    "region": "手臂",
+    "muscle": "肱二头肌",
+    "equipment": "杠铃",
+    "cue": "以舒适的握距反握杠铃，保持肘部稳定",
+    "steps": [
+      "双脚站稳，双手约与肩同宽反握杠铃。示范使用空杆。",
+      "手腕平直，上臂贴近躯干，屈肘将杠铃带向胸前。",
+      "控制杠铃慢慢下降，手臂自然伸展，保持躯干稳定。"
+    ],
+    "mistake": "避免向后仰、向前挺髋或用手腕勾起杠铃。",
+    "source": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084678",
+    "sourceName": "Mayo Clinic",
+    "secondary": "肱肌、肱桡肌",
+    "primaryIds": [
+      53,
+      54
+    ],
+    "secondaryIds": [
+      55,
+      60
+    ],
+    "equipmentIds": [
+      "olympic-bar"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "宽握高位下拉",
+    "region": "背部",
+    "muscle": "背阔肌",
+    "equipment": "高位下拉机",
+    "cue": "稳住躯干，手肘向下向后，拉杆朝上胸移动",
+    "steps": [
+      "双手宽于肩正握拉杆，坐稳后调好压腿垫，双脚踩实。",
+      "胸部抬起，手肘向下向后带动拉杆。当肘部难以继续后移时停住，不必强求碰到胸口。",
+      "保持身体稳定，控制拉杆向上回到双臂自然伸展的位置。"
+    ],
+    "mistake": "避免反复大幅后仰借力，也不要把拉杆拉到颈后。",
+    "source": "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/lat-pull-down/vid-20084683",
+    "sourceName": "Mayo Clinic",
+    "secondary": "肱二头肌、大圆肌",
+    "primaryIds": [
+      31
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      8
+    ],
+    "equipmentIds": [
+      "lat-pulldown"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "45° 倒蹬",
+    "region": "腿部",
+    "muscle": "股四头肌",
+    "secondary": "臀大肌",
+    "equipment": "倒蹬机",
+    "primaryIds": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "secondaryIds": [
+      84
+    ],
+    "cue": "背臀贴垫，膝盖沿脚尖方向弯曲，整脚推起踏板",
+    "steps": [
+      "调好靠背和安全限位，头、背和臀部贴住靠垫。双脚约与肩同宽，脚掌踩稳踏板。",
+      "按器械说明解除限位，屈膝让滑车缓慢靠近身体，骨盆保持贴垫。",
+      "脚掌持续发力，推至双腿接近伸直。结束时先锁好安全限位。"
+    ],
+    "mistake": "不要猛推锁膝。若臀部开始卷起或脚跟离开踏板，缩短下降距离。",
+    "source": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/45-degree-leg-press/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "leg-press"
+    ]
+  },
+  {
+    "id": "leg-curl",
+    "name": "俯卧腿弯举",
+    "region": "腿部",
+    "muscle": "腘绳肌",
+    "secondary": "腓肠肌",
+    "equipment": "腿弯举机",
+    "primaryIds": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "secondaryIds": [
+      96,
+      97
+    ],
+    "cue": "髋部贴住垫面，用大腿后侧带动脚跟靠近臀部",
+    "steps": [
+      "俯卧，膝盖略过垫沿，膝侧对准转轴。滚垫贴在脚踝后方略靠上的位置。",
+      "双手握住把手，保持骨盆贴垫，慢慢屈膝向上带起滚垫。",
+      "在舒适范围内停一下，再缓慢伸膝还原，保持对配重的控制。"
+    ],
+    "mistake": "如果腰部明显反弓或髋部抬离垫面，减轻重量并缩短弯举幅度。",
+    "source": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/lying-leg-curl/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "leg-curl"
+    ]
+  },
+  {
+    "id": "chest-press",
+    "name": "坐姿器械推胸",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "三角肌前束、肱三头肌",
+    "equipment": "推胸机",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1,
+      57,
+      58,
+      59
+    ],
+    "cue": "背部贴稳，双手在胸部高度向前推",
+    "steps": [
+      "调节座椅让握把对准胸部中段，脚掌踩实，背部贴住靠垫。",
+      "保持手腕平直，手肘稍向内收，双手同时向前推至接近伸直。",
+      "缓慢弯曲手肘，让握把回到胸前，保持肩部稳定。"
+    ],
+    "mistake": "避免耸肩或挺腰借力。肩部不舒服时，先检查座椅高度和起始幅度。",
+    "source": "https://www.puregym.com/exercises/chest/bench-press/seated-chest-press/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "chest-press"
+    ]
+  },
+  {
+    "id": "cable-fly",
+    "name": "站姿绳索夹胸",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "三角肌前束",
+    "equipment": "双滑轮龙门架",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1
+    ],
+    "cue": "肘部微弯，像环抱一样把双手收向胸前",
+    "steps": [
+      "两侧滑轮调到略高于肩的位置。双手握住把手，向前迈步，双脚前后站稳。",
+      "身体略向前倾，保持手腕平直和肘部微弯，双手沿弧线在胸前靠拢。",
+      "短暂停留，再控制手臂向两侧打开，回到肩部舒适的位置。"
+    ],
+    "mistake": "如果手肘反复大幅屈伸，试着减轻重量，保持固定的肘部弯曲角度。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/160/standing-chest-fly/",
+    "sourceName": "ACE",
+    "equipmentIds": [
+      "functional-trainer"
+    ]
+  },
+  {
+    "id": "trap-bar-deadlift",
+    "name": "六角杠硬拉",
+    "region": "腿部",
+    "muscle": "臀大肌、股四头肌",
+    "secondary": "腘绳肌",
+    "equipment": "六角硬拉杆",
+    "primaryIds": [
+      84,
+      9,
+      10,
+      11,
+      12
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16
+    ],
+    "cue": "双脚踩稳，髋和肩一起上升，站直时收紧臀部",
+    "steps": [
+      "站在六角杠中央，髋部后移，屈膝握住两侧高把，掌心相对。",
+      "保持背部平直、手臂自然伸展，推地站起，让肩部和髋部同时上升。",
+      "站直后先把髋部向后送，再屈膝控制杠铃回到地面。"
+    ],
+    "mistake": "避免把杠铃猛地拽离地面，站起后也无需向后挺腰。",
+    "source": "https://www.puregym.com/us/blog/how-to-deadlift-with-proper-form-a-step-by-step-guide",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "trap-bar",
+      "bumper-plate"
+    ]
+  },
+  {
+    "id": "kettlebell-deadlift",
+    "name": "壶铃硬拉",
+    "region": "腿部",
+    "muscle": "臀大肌、腘绳肌",
+    "secondary": "股四头肌",
+    "equipment": "壶铃",
+    "primaryIds": [
+      84,
+      13,
+      15,
+      16
+    ],
+    "secondaryIds": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "cue": "把壶铃放在双脚之间，推地并伸髋站起",
+    "steps": [
+      "双脚约与肩同宽，脚尖微向外，壶铃置于两脚之间。",
+      "屈髋屈膝，双手握牢提梁。保持躯干稳定，双脚推地，伸髋站直。",
+      "把臀部向后送，控制壶铃沿身体近处垂直下落，屈膝将铃放回地面。"
+    ],
+    "mistake": "不要靠手臂把铃提向胸口，也不要让壶铃向前荡出。",
+    "source": "https://www.acefitness.org/resources/pros/expert-articles/5269/how-to-get-started-with-kettlebells/",
+    "sourceName": "ACE",
+    "equipmentIds": [
+      "kettlebell"
+    ]
+  },
+  {
+    "id": "flat-press",
+    "name": "平板哑铃卧推",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "肱三头肌、三角肌前束",
+    "equipment": "哑铃、平卧推凳",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1,
+      57,
+      58,
+      59
+    ],
+    "cue": "双脚踩实，让哑铃沿胸部两侧平稳起落",
+    "steps": [
+      "仰卧在平凳上，头、上背和臀部贴稳，双脚踩实。双手将哑铃举至胸上方。",
+      "手腕保持平直，手肘斜向外下方弯曲，缓慢放下哑铃。",
+      "在肩部舒适的范围内停住，双臂同时推起，回到胸部上方。"
+    ],
+    "mistake": "避免用腰部猛地拱起借力，也不要在顶端把哑铃撞在一起。",
+    "source": "https://www.puregym.com/exercises/chest/bench-press/dumbbell-bench-press/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "flat-bench",
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "dumbbell-fly",
+    "name": "平板哑铃飞鸟",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "三角肌前束",
+    "equipment": "哑铃、平卧推凳",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1
+    ],
+    "cue": "固定微弯的手肘，让双手沿宽弧线开合",
+    "steps": [
+      "仰卧在平凳上，脚掌踩稳，双臂举到胸部上方，掌心相对。",
+      "保持手肘微弯，慢慢向两侧打开，在接近胸部高度且肩部舒适的位置停住。",
+      "沿原来的弧线将哑铃收回胸部上方。"
+    ],
+    "mistake": "若手肘越弯越多，动作容易变成卧推。先用较轻的哑铃控制弧线。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/21/lying-chest-fly/",
+    "sourceName": "ACE",
+    "equipmentIds": [
+      "flat-bench",
+      "hex-dumbbell"
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "仰卧臀桥",
+    "region": "腿部",
+    "muscle": "臀大肌",
+    "secondary": "腘绳肌",
+    "equipment": "训练垫",
+    "primaryIds": [
+      84
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16
+    ],
+    "cue": "脚跟压地，收紧臀部抬髋，避免腰部过度反弓",
+    "steps": [
+      "仰卧在垫上，双膝弯曲，双脚与髋同宽，脚掌踩稳，手臂放在身体两侧。",
+      "收紧腹部，脚跟压地，抬起髋部，让肩、髋、膝接近一条直线。",
+      "在顶端短暂停留，再控制臀部回到垫面。"
+    ],
+    "mistake": "如果抬得越高腰越紧，降低高度，保持肋骨和骨盆稳定。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/",
+    "sourceName": "ACE",
+    "equipmentIds": [
+      "training-mat"
+    ]
+  },
+  {
+    "id": "incline-push-up",
+    "name": "上斜俯卧撑",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "肱三头肌、三角肌前束",
+    "equipment": "健身踏板",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1,
+      57,
+      58,
+      59
+    ],
+    "cue": "双手撑稳踏板，让胸口与髋部同步移动",
+    "steps": [
+      "先确认踏板稳固防滑。双手撑在踏板上，双脚后移，头、躯干和双腿连成一线。",
+      "手肘斜向后弯曲，让胸口缓慢靠近踏板。",
+      "双掌推开踏板，身体整体回到起始位置。"
+    ],
+    "mistake": "若髋部先下沉，先缩小下降幅度或选择更高的稳固支撑面。",
+    "source": "https://www.puregym.com/exercises/chest/press-up/incline-push-ups/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "step-platform"
+    ]
+  },
+  {
+    "id": "calf-raise",
+    "name": "站姿提踵",
+    "region": "腿部",
+    "muscle": "腓肠肌",
+    "secondary": "比目鱼肌",
+    "equipment": "健身踏板",
+    "primaryIds": [
+      96,
+      97
+    ],
+    "secondaryIds": [
+      98
+    ],
+    "cue": "前脚掌稳定受力，缓慢抬高和放下脚跟",
+    "steps": [
+      "确认踏板固定。双脚平行，前脚掌稳稳支在踏面，脚跟留在边缘外侧。需要时扶稳固定支撑物。",
+      "身体保持直立，脚跟向上抬起，双侧均匀发力。",
+      "在顶端停一下，再慢慢把脚跟放回起始高度。"
+    ],
+    "mistake": "不要弹跳借力或把重量压向脚的外侧。平衡不稳时先在平地上练习。",
+    "source": "https://www.puregym.com/exercises/legs/calf-exercises/calf-raises/",
+    "sourceName": "PureGym",
+    "equipmentIds": [
+      "step-platform"
+    ]
+  },
+  {
+    "id": "shoulder-press",
+    "name": "坐姿器械推肩",
+    "region": "肩部",
+    "muscle": "三角肌前束、中束",
+    "secondary": "肱三头肌",
+    "primaryIds": [
+      1,
+      2
+    ],
+    "secondaryIds": [
+      57,
+      58,
+      59
+    ],
+    "cue": "背靠稳，手肘位于握把下方，双手向上推",
+    "steps": [
+      "双脚踩实，背部贴住靠垫，双手握住肩部上方的横把。",
+      "保持手腕平直，双臂同时上推，接近伸直时停住。",
+      "缓慢屈肘，让两侧握把平稳降到起点。"
+    ],
+    "mistake": "不要为了推得更高而抬臀、拱腰或耸肩。",
+    "sourceName": "PureGym",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/shoulder-press-machine/",
+    "equipment": "坐姿推肩机",
+    "equipmentIds": [
+      "shoulder-press"
+    ]
+  },
+  {
+    "id": "pec-deck",
+    "name": "蝴蝶机夹胸",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "三角肌前束",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      1
+    ],
+    "cue": "肘部保持微弯，双臂沿弧线向胸前靠拢",
+    "steps": [
+      "背部贴住靠垫，调节座高使握把与肩部大致齐平。",
+      "双手握住两侧竖把，手肘微弯，沿轨迹将把手合到胸前。",
+      "停一下，控制两侧把手向外打开，回到肩部舒适的位置。"
+    ],
+    "mistake": "避免肩膀向前耸，或放回时被配重带动而过度后伸。",
+    "sourceName": "PureGym",
+    "source": "https://www.puregym.com/exercises/chest/chest-fly/machine-fly/",
+    "equipment": "蝴蝶夹胸机",
+    "equipmentIds": [
+      "pec-deck"
+    ]
+  },
+  {
+    "id": "seated-row",
+    "name": "胸托器械划船",
+    "region": "背部",
+    "muscle": "背阔肌、菱形肌",
+    "secondary": "肱二头肌、三角肌后束",
+    "primaryIds": [
+      31,
+      32,
+      33
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      3
+    ],
+    "cue": "胸口贴垫，手肘向后带动握把",
+    "steps": [
+      "调好胸托，脚掌踩实，双手握住竖把，手臂自然前伸。",
+      "保持胸口贴垫，肩胛骨随手肘向后靠拢，把手拉向肋部。",
+      "伸展手臂，控制握把回到起点。"
+    ],
+    "mistake": "不要挺腰后仰，或让胸部离开支撑垫去拖动重量。",
+    "sourceName": "Muscle & Strength",
+    "source": "https://www.muscleandstrength.com/exercises/machine-row.html",
+    "equipment": "坐姿划船机",
+    "equipmentIds": [
+      "seated-row"
+    ]
+  },
+  {
+    "id": "lateral-machine",
+    "name": "器械侧平举",
+    "region": "肩部",
+    "muscle": "三角肌中束",
+    "secondary": "冈上肌",
+    "primaryIds": [
+      2
+    ],
+    "secondaryIds": [
+      4
+    ],
+    "cue": "肩部放松，用上臂外侧向上推开滚垫",
+    "steps": [
+      "调节座高，肩部与转轴大致对齐。上臂贴住滚垫，双手轻握把手。",
+      "保持躯干稳定，肘部带动两侧滚垫抬至接近肩高。",
+      "沿原来的弧线缓慢还原，保持对配重的控制。"
+    ],
+    "mistake": "避免耸肩甩动或为了抬高而向一侧歪斜。",
+    "sourceName": "Muscle & Strength",
+    "source": "https://www.muscleandstrength.com/exercises/machine-lateral-raise.html",
+    "equipment": "侧平举机",
+    "equipmentIds": [
+      "lateral-machine"
+    ]
+  },
+  {
+    "id": "preacher-machine",
+    "name": "坐姿器械弯举",
+    "region": "手臂",
+    "muscle": "肱二头肌",
+    "secondary": "肱肌、肱桡肌",
+    "primaryIds": [
+      53,
+      54
+    ],
+    "secondaryIds": [
+      55,
+      60
+    ],
+    "cue": "上臂贴住斜垫，弯曲手肘带动握把",
+    "steps": [
+      "调好座椅，使肘关节对准侧面转轴，掌心向上握住把手。",
+      "保持上臂贴垫和手腕平直，将握把向肩前带起。",
+      "控制把手下降至手臂接近伸直，在可控范围内停住。"
+    ],
+    "mistake": "不要把手肘抬离垫面，也不要靠躯干后仰带动握把。",
+    "sourceName": "Muscle & Strength",
+    "source": "https://www.muscleandstrength.com/exercises/bicep-machine-curl.html",
+    "equipment": "固定配重弯举机",
+    "equipmentIds": [
+      "preacher-machine"
+    ]
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "助力引体向上",
+    "region": "背部",
+    "muscle": "背阔肌",
+    "secondary": "肱二头肌、大圆肌",
+    "primaryIds": [
+      31
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      8
+    ],
+    "cue": "手肘向下带动身体上升，双膝保持贴垫",
+    "steps": [
+      "选好助力，借助踏步正握上方横杆，双膝稳放在助力垫中间。",
+      "保持躯干稳定，手肘向下拉，身体上升至下巴接近横杆的高度。",
+      "控制身体和跪垫下降，回到手臂接近伸直的位置。"
+    ],
+    "mistake": "避免甩腿和伸脖子追杆。若无法控制下降，适当增加助力。",
+    "sourceName": "PureGym",
+    "source": "https://www.puregym.com/exercises/back/pull-up/assisted-pull-ups/",
+    "equipment": "助力引体双杠机",
+    "equipmentIds": [
+      "assisted-chin-dip"
+    ]
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "蝴蝶机反向飞鸟",
+    "region": "肩部",
+    "muscle": "三角肌后束",
+    "secondary": "斜方肌中束、菱形肌",
+    "primaryIds": [
+      3
+    ],
+    "secondaryIds": [
+      29,
+      32,
+      33
+    ],
+    "cue": "胸口贴垫，双臂沿弧线向两侧展开",
+    "steps": [
+      "调至反向飞鸟档，面向靠垫坐稳，双手握住前方把手。",
+      "肘部微弯，保持胸口贴垫，将双臂向两侧打开至接近躯干平面。",
+      "缓慢控制握把向前合拢，保持肩部自然下沉。"
+    ],
+    "mistake": "避免借腰背后仰，或把肩膀耸向耳朵。",
+    "sourceName": "Muscle & Strength",
+    "source": "https://www.muscleandstrength.com/exercises/machine-reverse-fly",
+    "equipment": "蝴蝶夹胸机",
+    "equipmentIds": [
+      "pec-deck"
+    ]
+  },
+  {
+    "id": "assisted-dip",
+    "name": "助力双杠臂屈伸",
+    "region": "手臂",
+    "muscle": "肱三头肌",
+    "secondary": "胸大肌、三角肌前束",
+    "primaryIds": [
+      57,
+      58,
+      59
+    ],
+    "secondaryIds": [
+      23,
+      24,
+      25,
+      1
+    ],
+    "cue": "双手下压把手，让跪垫跟随身体升降",
+    "steps": [
+      "选好助力，双手扶住平行把手，双膝稳放在助力垫上。",
+      "手肘向后弯曲，身体缓慢下沉，在肩部舒适的幅度停住。",
+      "双手向下推，伸肘回到支撑位置，肩膀远离耳朵。"
+    ],
+    "mistake": "避免为了追求幅度而沉肩过深，或从底部反弹借力。",
+    "sourceName": "StrengthLog",
+    "source": "https://www.strengthlog.com/assisted-dips/",
+    "equipment": "助力引体双杠机",
+    "equipmentIds": [
+      "assisted-chin-dip"
+    ]
+  },
+  {
+    "id": "ab-crunch",
+    "name": "坐姿器械卷腹",
+    "region": "核心",
+    "muscle": "腹直肌",
+    "secondary": "腹外斜肌",
+    "primaryIds": [
+      42
+    ],
+    "secondaryIds": [
+      44
+    ],
+    "cue": "收紧腹部，让胸廓向骨盆靠近",
+    "steps": [
+      "坐稳，双脚踏实踏板，调整胸垫位置，双手轻握把手。",
+      "呼气时用腹部带动躯干向前卷曲，骨盆保持稳定。",
+      "吸气，控制胸垫和躯干缓慢回到起点。"
+    ],
+    "mistake": "避免用手臂向下拽把手或突然低头借力。",
+    "sourceName": "StrengthLog",
+    "source": "https://www.strengthlog.com/machine-crunch/",
+    "equipment": "坐姿卷腹机",
+    "equipmentIds": [
+      "ab-crunch"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "罗马椅背伸",
+    "region": "背部",
+    "muscle": "竖脊肌、臀大肌",
+    "secondary": "腘绳肌",
+    "primaryIds": [
+      37,
+      38,
+      39,
+      40,
+      84
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16
+    ],
+    "cue": "从髋部折叠，抬起至躯干与腿对齐",
+    "steps": [
+      "脚踩踏板，脚踝靠稳滚垫，调整前垫使它支撑大腿近端，双手放在髋旁。",
+      "背部保持稳定，缓慢屈髋，躯干向前下方倾斜。",
+      "臀部发力伸髋，躯干回到与腿接近一条直线。"
+    ],
+    "mistake": "避免在顶端向后挺腰，也不要靠惯性摆动身体。",
+    "sourceName": "StrengthLog",
+    "source": "https://www.strengthlog.com/back-extension/",
+    "equipment": "45° 罗马椅",
+    "equipmentIds": [
+      "roman-chair"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "器械臀推",
+    "region": "腿部",
+    "muscle": "臀大肌",
+    "secondary": "腘绳肌、股四头肌",
+    "primaryIds": [
+      84
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16,
+      9,
+      10,
+      11,
+      12
+    ],
+    "cue": "双脚踩实踏板，收紧臀部带动髋部上升",
+    "steps": [
+      "上背靠稳背垫，调整髋垫使其贴在髋部，两脚分开踩稳踏板。",
+      "握稳两侧把手，按器械说明解除限位。脚掌下压，伸髋带起负重。",
+      "躯干与大腿接近一条直线时停住，再控制髋部下落。结束时锁好限位。"
+    ],
+    "mistake": "别靠腰部过度反弓增加高度，膝盖沿脚尖方向移动。",
+    "sourceName": "StrengthLog",
+    "source": "https://www.strengthlog.com/hip-thrust-machine/",
+    "equipment": "臀推机",
+    "equipmentIds": [
+      "hip-thrust"
+    ]
+  },
+  {
+    "id": "hip-abduction",
+    "name": "坐姿髋外展",
+    "equipment": "髋外展内收机",
+    "equipmentIds": [
+      "hip-combo"
+    ],
+    "region": "腿部",
+    "muscle": "臀中肌、臀小肌",
+    "secondary": "阔筋膜张肌",
+    "primaryIds": [
+      85,
+      86
+    ],
+    "secondaryIds": [
+      89
+    ],
+    "cue": "稳住骨盆，用髋外侧向两边推开靠垫",
+    "steps": [
+      "靠背坐稳，双脚放在脚托上，让膝外侧贴紧靠垫。",
+      "握住两侧把手，双膝向外打开，保持上身稳定。",
+      "在舒适幅度稍停，控制双腿靠拢，回到起点。"
+    ],
+    "mistake": "不要靠身体摇摆把垫子弹开。若骨盆跟着转动，先减小幅度。",
+    "source": "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-abduction/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "hip-adduction",
+    "name": "坐姿髋内收",
+    "equipment": "髋外展内收机",
+    "equipmentIds": [
+      "hip-combo"
+    ],
+    "region": "腿部",
+    "muscle": "大腿内收肌群",
+    "secondary": "股薄肌、耻骨肌",
+    "primaryIds": [
+      18,
+      19,
+      20
+    ],
+    "secondaryIds": [
+      21,
+      22
+    ],
+    "cue": "大腿内侧发力，缓慢把双膝带向中间",
+    "steps": [
+      "把靠垫转到双膝内侧，双脚踩稳脚托，背部贴靠垫。",
+      "调整至大腿内侧有轻微牵拉感的位置。握稳把手，双膝向中间合拢。",
+      "靠近中线时稍停，再慢慢打开到起始位置。"
+    ],
+    "mistake": "避免为了拉得更开而强行扩大起始角度。回程保持对配重的控制。",
+    "source": "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-adduction/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "坐姿腿弯举",
+    "equipment": "坐姿腿弯举机",
+    "equipmentIds": [
+      "seated-leg-curl"
+    ],
+    "region": "腿部",
+    "muscle": "腘绳肌",
+    "secondary": "腓肠肌",
+    "primaryIds": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "secondaryIds": [
+      96,
+      97
+    ],
+    "cue": "大腿贴稳压垫，脚跟向下向后收",
+    "steps": [
+      "膝盖对准转轴，小腿下端搭在滚垫上，调好大腿压垫，膝部保留微弯。",
+      "背部贴住靠垫，握稳把手。屈膝让脚跟朝座垫下方靠近。",
+      "在底部停一下，再控制滚垫慢慢抬回原位。"
+    ],
+    "mistake": "不要在弯腿时抬起臀部或用上身前冲借力。",
+    "source": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/seated-leg-curl/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "坐姿提踵",
+    "equipment": "坐姿提踵机",
+    "equipmentIds": [
+      "seated-calf-raise"
+    ],
+    "region": "腿部",
+    "muscle": "比目鱼肌",
+    "secondary": "腓肠肌",
+    "primaryIds": [
+      98
+    ],
+    "secondaryIds": [
+      96,
+      97
+    ],
+    "cue": "前脚掌压稳踏板，抬脚跟顶起膝垫",
+    "steps": [
+      "前脚掌踩稳踏板，脚跟悬空，压垫贴住大腿下端。按器械说明顶起杠杆并解除安全挡杆。",
+      "从舒适的低位开始，缓慢抬高脚跟，双脚均匀发力。",
+      "顶端略停，控制脚跟下降。结束时先将杠杆挂回安全挡杆。"
+    ],
+    "mistake": "避免反弹借力，也不要用双手向上提拉握把。",
+    "source": "https://www.muscleandstrength.com/exercises/seated-calf-raise.html",
+    "sourceName": "Muscle & Strength"
+  },
+  {
+    "id": "cable-pushdown",
+    "equipment": "单柱拉力器",
+    "equipmentIds": [
+      "cable-column"
+    ],
+    "name": "直杆绳索下压",
+    "region": "手臂",
+    "muscle": "肱三头肌",
+    "secondary": "肘肌",
+    "primaryIds": [
+      57,
+      58,
+      59
+    ],
+    "secondaryIds": [
+      78
+    ],
+    "cue": "上臂靠近身体，以手肘为轴把直杆压向大腿前侧",
+    "steps": [
+      "把直杆接在高位滑轮，面对器械站稳，双手正握，手肘靠近身体。",
+      "肩部保持稳定，向下伸肘，将直杆压到大腿前侧。",
+      "缓慢弯曲手肘，让直杆回到起始高度，保持上臂稳定。"
+    ],
+    "mistake": "避免用身体重量把直杆压下去。手腕保持平直，手肘不要向两侧张开。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/tricep-pushdowns/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "cable-curl",
+    "equipment": "单柱拉力器",
+    "equipmentIds": [
+      "cable-column"
+    ],
+    "name": "低位绳索弯举",
+    "region": "手臂",
+    "muscle": "肱二头肌",
+    "secondary": "肱肌、肱桡肌",
+    "primaryIds": [
+      53,
+      54
+    ],
+    "secondaryIds": [
+      55,
+      60
+    ],
+    "cue": "掌心向上，肘部靠近身体，控制绳索拉力",
+    "steps": [
+      "把直杆接到低位滑轮，面对器械，双手反握直杆，双臂自然伸展。",
+      "收紧腹部，保持上臂稳定，屈肘将直杆带向肩前。",
+      "控制直杆缓慢下降，回到起点，配重轻轻落回。"
+    ],
+    "mistake": "如果上身向后仰或手肘向前送，减轻负荷并保持肩部稳定。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/cable-bicep-curls/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "seated-cable-row",
+    "equipment": "低位划船机",
+    "equipmentIds": [
+      "low-row"
+    ],
+    "name": "窄握坐姿绳索划船",
+    "region": "背部",
+    "muscle": "背阔肌、菱形肌",
+    "secondary": "肱二头肌、斜方肌中束",
+    "primaryIds": [
+      31,
+      32,
+      33
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      29
+    ],
+    "cue": "躯干保持稳定，手肘贴近两侧，把握柄拉向腹部",
+    "steps": [
+      "双脚踩稳踏板，膝盖保持微弯，掌心相对握住 V 把，坐直并收紧腹部。",
+      "手肘向后靠近髋部，把手柄拉向腹部，肩胛骨随动作靠拢。",
+      "控制手柄向前，逐渐伸展手臂，避免配重突然落下。"
+    ],
+    "mistake": "避免借助上身前后摇摆拉动配重。肩膀放松，手腕与前臂保持对齐。",
+    "source": "https://www.puregym.com/exercises/back/rows/seated-cable-row/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "dip",
+    "equipment": "双杠臂屈伸架",
+    "equipmentIds": [
+      "dip-station"
+    ],
+    "name": "双杠臂屈伸",
+    "region": "手臂",
+    "muscle": "肱三头肌",
+    "secondary": "胸大肌、三角肌前束",
+    "primaryIds": [
+      57,
+      58,
+      59
+    ],
+    "secondaryIds": [
+      23,
+      24,
+      25,
+      1
+    ],
+    "cue": "肩部下沉，手肘向后弯，双臂推起身体",
+    "steps": [
+      "从踏板上握稳双杠，双臂支撑起身体，确认稳定后双脚离开踏板。",
+      "躯干稍向前倾，手肘向后弯曲，控制身体下降，在上臂接近水平或更早的舒适位置停止。",
+      "双掌向下推，缓慢伸肘回到支撑位置，避免身体摆动。"
+    ],
+    "mistake": "如果肩部不适或难以控制下降，缩短幅度或使用辅助器械，避免过度下沉。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/tricep-dips/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "ab-rollout",
+    "equipment": "健腹轮",
+    "equipmentIds": [
+      "ab-wheel"
+    ],
+    "name": "跪姿健腹轮前滚",
+    "region": "核心",
+    "muscle": "腹直肌",
+    "secondary": "腹外斜肌、背阔肌",
+    "primaryIds": [
+      42
+    ],
+    "secondaryIds": [
+      44,
+      31
+    ],
+    "cue": "保持腰背稳定，让轮子向前，收紧躯干再拉回",
+    "steps": [
+      "跪在平整防滑的地面，双手握稳握把，轮轴位于肩部下方。",
+      "收紧腹部，双臂向前送出轮子，髋部随身体移动，腰背保持稳定。",
+      "在仍能保持姿势的位置停下，慢慢把轮子拉回肩膀下方。"
+    ],
+    "mistake": "刚开始可只滚一小段。若腰部开始下塌，缩短滚动距离。",
+    "source": "https://www.puregym.com/exercises/abs/ab-wheel-rollouts/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "db-shoulder-press",
+    "name": "站姿哑铃推肩",
+    "region": "肩部",
+    "muscle": "三角肌前束、中束",
+    "secondary": "肱三头肌",
+    "equipment": "哑铃",
+    "primaryIds": [
+      1,
+      2
+    ],
+    "secondaryIds": [
+      57,
+      58,
+      59
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "手臂和躯干保持稳定，双手同步向上推",
+    "steps": [
+      "双脚站稳，哑铃举到肩部两侧，手肘略在身体前方。",
+      "手腕保持平直，双手将哑铃平稳推到头顶上方。",
+      "缓慢弯肘，将哑铃放回肩部两侧。"
+    ],
+    "mistake": "避免后仰挺腰或用膝盖弹起借力。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/dumbbell-shoulder-press/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "db-front-raise",
+    "name": "哑铃前平举",
+    "region": "肩部",
+    "muscle": "三角肌前束",
+    "secondary": "胸大肌锁骨部",
+    "equipment": "哑铃",
+    "primaryIds": [
+      1
+    ],
+    "secondaryIds": [
+      23
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "手肘微弯，双手抬到肩部高度",
+    "steps": [
+      "站稳，正握哑铃放在大腿前侧，手腕自然伸直。",
+      "沿前方缓慢抬起哑铃，双臂保持相同的弯曲程度。",
+      "到达肩部高度后控制下落。"
+    ],
+    "mistake": "避免猛甩哑铃或用上身来回摆动。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/dumbbell-front-raise/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "bar-front-raise",
+    "name": "杠铃前平举",
+    "region": "肩部",
+    "muscle": "三角肌前束",
+    "secondary": "胸大肌锁骨部",
+    "equipment": "杠铃",
+    "primaryIds": [
+      1
+    ],
+    "secondaryIds": [
+      23
+    ],
+    "equipmentIds": [
+      "olympic-bar"
+    ],
+    "cue": "握距固定，杠铃平稳抬至肩高",
+    "steps": [
+      "双手正握空杆，掌心朝向大腿，双脚踩稳。",
+      "手肘微弯，双臂向前抬高，让杠铃两端保持水平。",
+      "接近肩高时停住，慢慢放回大腿前方。"
+    ],
+    "mistake": "若需要后仰才能举起，换更轻的杆。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/barbell-front-raise/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "rear-fly",
+    "name": "俯身哑铃反向飞鸟",
+    "region": "肩部",
+    "muscle": "三角肌后束",
+    "secondary": "斜方肌中束、菱形肌",
+    "equipment": "哑铃",
+    "primaryIds": [
+      3
+    ],
+    "secondaryIds": [
+      29,
+      32,
+      33
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "俯身不变，让双肘带动上臂向外展开",
+    "steps": [
+      "膝盖微弯，髋部向后折，哑铃自然垂在肩下。",
+      "保持肘部微弯，双臂向两侧展开，感受肩后侧收紧。",
+      "在舒适高度停下，再控制两手靠拢。"
+    ],
+    "mistake": "手肘不要越弯越多，也不要抬起上身甩动哑铃。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/rear-delt-flyes/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "triceps-kickback",
+    "name": "俯身哑铃臂屈伸",
+    "region": "手臂",
+    "muscle": "肱三头肌",
+    "secondary": "肘肌",
+    "equipment": "哑铃",
+    "primaryIds": [
+      57,
+      58,
+      59
+    ],
+    "secondaryIds": [
+      78
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "稳住上臂，向后伸直手肘",
+    "steps": [
+      "双膝微弯，髋部后移。屈肘，让上臂靠近躯干，前臂垂下。",
+      "保持肘部位置，把哑铃沿弧线向后伸出。",
+      "接近伸直时停一下，缓慢屈肘回到起点。"
+    ],
+    "mistake": "避免用上臂前后摆动带起重量。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/tricep-kickbacks/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "db-row",
+    "name": "哑铃俯身划船",
+    "region": "背部",
+    "muscle": "背阔肌",
+    "secondary": "肱二头肌、菱形肌",
+    "equipment": "哑铃",
+    "primaryIds": [
+      31
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      32,
+      33
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "稳住躯干，把手肘拉向身体后方",
+    "steps": [
+      "双膝微屈，髋部后移，双手各握一只哑铃，掌心相对。",
+      "保持背部平直，手肘向后拉，让哑铃靠近躯干。",
+      "慢慢伸肘，双手回到肩下。"
+    ],
+    "mistake": "不要突然抬高躯干或耸肩抢先发力。",
+    "source": "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "db-shrug",
+    "name": "哑铃耸肩",
+    "region": "背部",
+    "muscle": "斜方肌上束",
+    "secondary": "肩胛提肌",
+    "equipment": "哑铃",
+    "primaryIds": [
+      28
+    ],
+    "secondaryIds": [
+      34
+    ],
+    "equipmentIds": [
+      "hex-dumbbell"
+    ],
+    "cue": "手臂自然伸展，让肩膀垂直抬起",
+    "steps": [
+      "双手各持一只哑铃放在体侧，头颈保持自然。",
+      "双臂保持伸展，肩膀向耳朵方向抬起。",
+      "短暂停留，让肩膀慢慢回到起点。"
+    ],
+    "mistake": "不要绕肩画圈或弯肘提起哑铃。",
+    "source": "https://www.puregym.com/exercises/back/shrugs/dumbbell-shrug/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "smith-shrug",
+    "name": "史密斯机耸肩",
+    "region": "背部",
+    "muscle": "斜方肌上束",
+    "secondary": "肩胛提肌",
+    "equipment": "史密斯机",
+    "primaryIds": [
+      28
+    ],
+    "secondaryIds": [
+      34
+    ],
+    "equipmentIds": [
+      "smith-machine"
+    ],
+    "cue": "沿导轨向上耸肩，保持肘部角度",
+    "steps": [
+      "按机身说明设好限位，双手正握，站到杆身靠近大腿的位置。",
+      "确认脱钩后保持双臂伸展，向上抬起双肩。",
+      "慢慢放下双肩，结束时确认两侧都已挂稳。"
+    ],
+    "mistake": "避免用膝盖弹起或转动肩部借力。参考页示范自由杠版本，器械挂钩按现场说明操作。",
+    "source": "https://www.puregym.com/exercises/back/shrugs/barbell-shrug/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "reverse-curl",
+    "name": "杠铃反向弯举",
+    "region": "手臂",
+    "muscle": "肱桡肌、肱肌",
+    "secondary": "肱二头肌",
+    "equipment": "杠铃",
+    "primaryIds": [
+      60,
+      55
+    ],
+    "secondaryIds": [
+      53,
+      54
+    ],
+    "equipmentIds": [
+      "olympic-bar"
+    ],
+    "cue": "掌心向下，保持手腕平直",
+    "steps": [
+      "站稳后双手正握杠铃，手背朝向前方。",
+      "上臂靠近身体，弯曲手肘将杆带向胸前。",
+      "手腕保持平直，缓慢下放到起始位置。"
+    ],
+    "mistake": "避免扭腕、耸肩或上身后仰。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/pronated-bicep-curls/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "ez-curl",
+    "name": "EZ 杠弯举",
+    "region": "手臂",
+    "muscle": "肱二头肌",
+    "secondary": "肱肌、肱桡肌",
+    "equipment": "EZ 弯举杆",
+    "primaryIds": [
+      53,
+      54
+    ],
+    "secondaryIds": [
+      55,
+      60
+    ],
+    "equipmentIds": [
+      "ez-bar"
+    ],
+    "cue": "握住对称的弯折段，稳住上臂",
+    "steps": [
+      "双手握在两侧对称斜段，取手腕舒适的位置。",
+      "收紧腹部，屈肘将杆向胸前带起。",
+      "控制回落至手臂自然伸展。"
+    ],
+    "mistake": "避免用躯干后仰带起杆身。",
+    "source": "https://www.muscleandstrength.com/node/3560",
+    "sourceName": "Muscle & Strength"
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "杠铃罗马尼亚硬拉",
+    "region": "腿部",
+    "muscle": "腘绳肌、臀大肌",
+    "secondary": "竖脊肌",
+    "equipment": "杠铃",
+    "primaryIds": [
+      13,
+      15,
+      16,
+      84
+    ],
+    "secondaryIds": [
+      37,
+      38,
+      39,
+      40,
+      41
+    ],
+    "equipmentIds": [
+      "olympic-bar"
+    ],
+    "cue": "髋部向后送，杠铃沿腿前侧下降",
+    "steps": [
+      "正握杠铃站直，双膝略弯，背部保持平直。",
+      "髋向后移，让杠铃贴近大腿下降，到大腿后侧有拉伸感的位置。",
+      "双脚推地，伸髋站直，让杆身回到大腿前侧。"
+    ],
+    "mistake": "不要为了碰地而弓背，保持能控制的下降幅度。",
+    "source": "https://www.puregym.com/exercises/legs/hamstring-exercises/deadlifts/romanian-deadlift/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "decline-push-up",
+    "name": "下斜俯卧撑",
+    "region": "胸部",
+    "muscle": "胸大肌",
+    "secondary": "肱三头肌、三角肌前束",
+    "equipment": "健身踏板",
+    "primaryIds": [
+      23,
+      24,
+      25
+    ],
+    "secondaryIds": [
+      57,
+      58,
+      59,
+      1
+    ],
+    "equipmentIds": [
+      "step-platform"
+    ],
+    "cue": "双脚垫高，胸和髋一起下降",
+    "steps": [
+      "确认踏板稳固，脚尖放在踏板上，双掌撑地。",
+      "收紧核心，手肘向斜后方弯曲，胸口向地面靠近。",
+      "双掌推地，身体整体回到起始姿势。"
+    ],
+    "mistake": "避免头部先向下探或腰部下沉。",
+    "source": "https://www.puregym.com/exercises/chest/press-up/decline-push-ups/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "band-bridge",
+    "name": "弹力带臀桥",
+    "region": "腿部",
+    "muscle": "臀大肌、臀中肌",
+    "secondary": "腘绳肌",
+    "equipment": "环形弹力带、训练垫",
+    "primaryIds": [
+      84,
+      85
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16
+    ],
+    "equipmentIds": [
+      "mini-band",
+      "training-mat"
+    ],
+    "cue": "向外保持带子张力，双脚发力抬起髋部",
+    "steps": [
+      "把弹力带套在膝盖上方的大腿，仰卧屈膝，双脚踩稳。",
+      "膝盖对准脚尖，收紧臀部，抬起髋部。",
+      "保持带子张力，慢慢把臀部放回垫上。"
+    ],
+    "mistake": "避免让弹力带把双膝拉向内侧或用腰部过度后仰。",
+    "source": "https://www.muscleandstrength.com/exercises/banded-glute-bridge",
+    "sourceName": "Muscle & Strength"
+  },
+  {
+    "id": "crunch",
+    "name": "仰卧卷腹",
+    "region": "核心",
+    "muscle": "腹直肌",
+    "secondary": "腹外斜肌",
+    "equipment": "训练垫",
+    "primaryIds": [
+      42
+    ],
+    "secondaryIds": [
+      44
+    ],
+    "equipmentIds": [
+      "training-mat"
+    ],
+    "cue": "肋骨向骨盆靠近，双肩缓慢卷离垫面",
+    "steps": [
+      "屈膝仰卧，脚掌贴地，双臂自然放在两侧。",
+      "收紧腹部，肩胛骨慢慢离开垫面，双手随身体向前移动。",
+      "腰部保持稳定，控制上背回到垫面。"
+    ],
+    "mistake": "不要用颈部带动身体，也无需完全坐起来。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+    "sourceName": "ACE"
+  },
+  {
+    "id": "pull-up",
+    "name": "正握引体向上",
+    "region": "背部",
+    "muscle": "背阔肌",
+    "secondary": "肱二头肌、大圆肌",
+    "equipment": "四柱深蹲架",
+    "primaryIds": [
+      31
+    ],
+    "secondaryIds": [
+      53,
+      54,
+      8
+    ],
+    "equipmentIds": [
+      "power-rack"
+    ],
+    "cue": "双肘向下拉，控制身体升降",
+    "steps": [
+      "确认横杆稳固，双手略宽于肩正握，身体自然悬垂。",
+      "保持躯干稳定，屈肘带动身体上升，使下巴接近或越过横杆。",
+      "控制身体回到悬垂位置。"
+    ],
+    "mistake": "不要借摆腿冲过横杆或为了高度过度伸颈。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "sourceName": "ACE"
+  },
+  {
+    "id": "chin-up",
+    "name": "反握引体向上",
+    "region": "背部",
+    "muscle": "背阔肌、肱二头肌",
+    "secondary": "大圆肌",
+    "equipment": "四柱深蹲架",
+    "primaryIds": [
+      31,
+      53,
+      54
+    ],
+    "secondaryIds": [
+      8
+    ],
+    "equipmentIds": [
+      "power-rack"
+    ],
+    "cue": "掌心朝向自己，屈肘把胸口带向横杆",
+    "steps": [
+      "选用稳固横杆，双手反握，双臂自然伸展。",
+      "保持核心稳定，向下带动双肘，平稳拉起身体。",
+      "缓慢伸肘回落，双脚保持稳定。"
+    ],
+    "mistake": "不要耸肩仰头或来回摆腿借力。",
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/190/chin-ups/",
+    "sourceName": "ACE"
+  },
+  {
+    "id": "skullcrusher",
+    "name": "仰卧哑铃臂屈伸",
+    "region": "手臂",
+    "muscle": "肱三头肌",
+    "secondary": "肘肌",
+    "equipment": "哑铃、平卧推凳",
+    "primaryIds": [
+      57,
+      58,
+      59
+    ],
+    "secondaryIds": [
+      78
+    ],
+    "equipmentIds": [
+      "hex-dumbbell",
+      "flat-bench"
+    ],
+    "cue": "上臂保持稳定，控制前臂向头部两侧下降",
+    "steps": [
+      "仰卧在平凳上，双脚踩地，掌心相对，将哑铃举在肩上方。",
+      "弯曲手肘，让两只哑铃慢慢降向头部两侧。",
+      "伸肘把哑铃带回上方，保持手腕平直。"
+    ],
+    "mistake": "避免两肘大幅外展，先用轻重量确认哑铃不会碰到头。",
+    "source": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/skull-crushers/",
+    "sourceName": "PureGym"
+  },
+  {
+    "id": "box-squat",
+    "name": "箱式深蹲",
+    "region": "腿部",
+    "muscle": "股四头肌、臀大肌",
+    "secondary": "腘绳肌",
+    "equipment": "三面跳箱",
+    "primaryIds": [
+      9,
+      10,
+      11,
+      12,
+      84
+    ],
+    "secondaryIds": [
+      13,
+      15,
+      16
+    ],
+    "equipmentIds": [
+      "plyo-box"
+    ],
+    "cue": "臀部轻触箱面后推地站起",
+    "steps": [
+      "先确认箱体稳固、高度合适，站在箱子前方，双脚分开。",
+      "髋部后移，屈膝下蹲，控制臀部轻触箱面。",
+      "保持双脚踩稳，伸髋伸膝回到站姿。"
+    ],
+    "mistake": "不要向后倒坐或借箱面弹起。",
+    "source": "https://www.puregym.com/exercises/legs/quad-exercises/squats/bodyweight-squat/",
+    "sourceName": "PureGym"
+  }
+]

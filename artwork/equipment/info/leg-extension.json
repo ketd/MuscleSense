@@ -1,0 +1,48 @@
+{
+  "name": "坐姿腿屈伸机",
+  "angle": 44,
+  "elevation": 19,
+  "refs": [
+    [
+      "Life Fitness · Insignia Series Leg Extension",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-extension"
+    ]
+  ],
+  "note": "extension_arm 围绕膝侧 X 轴带动小腿滚垫。back_slider 沿局部 Y 轴滑动。配重塔和钢索为静态示意。",
+  "id": "leg-extension",
+  "triangles": 35244,
+  "sizeXYZ": [
+    1.084,
+    1.526,
+    1.481
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "leg-extension_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "back_slider",
+      "node": "leg-extension_back_slider",
+      "pivot": [
+        0.077,
+        0.406,
+        0.409
+      ]
+    },
+    {
+      "name": "extension_arm",
+      "node": "leg-extension_extension_arm",
+      "pivot": [
+        0.464,
+        -0.192,
+        0.623
+      ]
+    }
+  ]
+}

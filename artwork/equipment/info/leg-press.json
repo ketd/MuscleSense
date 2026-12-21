@@ -1,0 +1,48 @@
+{
+  "name": "45° 倒蹬机",
+  "angle": 117,
+  "elevation": 19,
+  "refs": [
+    [
+      "Hammer Strength · Plate Loaded Linear Leg Press",
+      "https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+    ]
+  ],
+  "note": "sled 沿局部 Y、Z 等量平移，配重片和踏板随动。backrest 绕 X 轴调整靠背。",
+  "id": "leg-press",
+  "triangles": 35048,
+  "sizeXYZ": [
+    1.634,
+    2.36408,
+    1.46061
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "leg-press_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "backrest",
+      "node": "leg-press_backrest",
+      "pivot": [
+        0.0,
+        -0.772961,
+        0.255
+      ]
+    },
+    {
+      "name": "sled",
+      "node": "leg-press_sled",
+      "pivot": [
+        0.0,
+        0.392039,
+        1.069
+      ]
+    }
+  ]
+}

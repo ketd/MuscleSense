@@ -1,0 +1,30 @@
+{
+  "name": "奥杆杠铃片",
+  "angle": 29,
+  "elevation": 15,
+  "refs": [
+    [
+      "Rogue · Echo Bumper Plates",
+      "https://www.roguefitness.com/gb/rogue-echo-bumper-plates-with-white-text-eu"
+    ]
+  ],
+  "note": "直径 450 mm，中心通孔约 50.5 mm，孔轴沿 Y。",
+  "id": "bumper-plate",
+  "triangles": 6224,
+  "sizeXYZ": [
+    0.45,
+    0.058,
+    0.45
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "bumper-plate_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "坐姿推肩机",
+  "angle": 39,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Shoulder Press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-shoulder-press"
+    ]
+  ],
+  "note": "双侧推臂绕后横轴转动，横握与平行握把共用同一组杠杆。",
+  "id": "shoulder-press",
+  "triangles": 32031,
+  "sizeXYZ": [
+    1.62896,
+    1.644,
+    1.5005
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "shoulder-press_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "shoulder-press_weights",
+      "pivot": [
+        -0.577599,
+        0.2445,
+        0.639
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "shoulder-press_seat",
+      "pivot": [
+        0.235401,
+        -0.3335,
+        0.315
+      ]
+    },
+    {
+      "name": "arm_L",
+      "node": "shoulder-press_arm_L",
+      "pivot": [
+        -0.225599,
+        0.5785,
+        1.249
+      ]
+    },
+    {
+      "name": "arm_R",
+      "node": "shoulder-press_arm_R",
+      "pivot": [
+        0.696401,
+        0.5785,
+        1.249
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "奥林匹克杠铃",
+  "angle": 46,
+  "elevation": 24,
+  "refs": [
+    [
+      "Rogue · Ohio Bar Stainless Steel",
+      "https://www.roguefitness.com/the-ohio-bar-stainless-steel"
+    ],
+    [
+      "Rogue · Echo Bumper Plates",
+      "https://www.roguefitness.com/gb/rogue-echo-bumper-plates-with-white-text-eu"
+    ]
+  ],
+  "note": "杆身沿 X，套筒与左右两组配重各自独立，可隐藏配重切换为空杆。",
+  "id": "olympic-bar",
+  "triangles": 22472,
+  "sizeXYZ": [
+    2.2026,
+    0.45,
+    0.45
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "olympic-bar_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "sleeve_L",
+      "node": "olympic-bar_sleeve_L",
+      "pivot": [
+        -0.66,
+        0.0,
+        0.225
+      ]
+    },
+    {
+      "name": "plate_L",
+      "node": "olympic-bar_plate_L",
+      "pivot": [
+        -0.722,
+        0.0,
+        0.225
+      ]
+    },
+    {
+      "name": "sleeve_R",
+      "node": "olympic-bar_sleeve_R",
+      "pivot": [
+        0.66,
+        0.0,
+        0.225
+      ]
+    },
+    {
+      "name": "plate_R",
+      "node": "olympic-bar_plate_R",
+      "pivot": [
+        0.722,
+        0.0,
+        0.225
+      ]
+    }
+  ]
+}

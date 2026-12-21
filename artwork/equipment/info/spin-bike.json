@@ -1,0 +1,84 @@
+{
+  "name": "动感单车",
+  "angle": 62,
+  "elevation": 15,
+  "refs": [
+    [
+      "Keiser · M3i Indoor Bike",
+      "https://www.keiser.com/fitness-equipment/cardio-training/m3i-indoor-cycle"
+    ]
+  ],
+  "note": "飞轮和曲柄各有 X 轴转心。脚踏可绕各自轴心转动，需跟随曲柄平移。座管和前把立可沿各自倾角调节。",
+  "id": "spin-bike",
+  "triangles": 32829,
+  "sizeXYZ": [
+    0.615,
+    1.26209,
+    1.21819
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "spin-bike_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "flywheel",
+      "node": "spin-bike_flywheel",
+      "pivot": [
+        0.0,
+        -0.390046,
+        0.384
+      ]
+    },
+    {
+      "name": "seat_post",
+      "node": "spin-bike_seat_post",
+      "pivot": [
+        0.0,
+        -0.183046,
+        0.746
+      ]
+    },
+    {
+      "name": "handle_stem",
+      "node": "spin-bike_handle_stem",
+      "pivot": [
+        0.0,
+        0.341954,
+        0.809
+      ]
+    },
+    {
+      "name": "crank",
+      "node": "spin-bike_crank",
+      "pivot": [
+        0.0,
+        0.005954,
+        0.318
+      ]
+    },
+    {
+      "name": "pedal_left",
+      "node": "spin-bike_pedal_left",
+      "pivot": [
+        -0.202,
+        -0.113046,
+        0.438
+      ]
+    },
+    {
+      "name": "pedal_right",
+      "node": "spin-bike_pedal_right",
+      "pivot": [
+        0.202,
+        0.124954,
+        0.198
+      ]
+    }
+  ]
+}

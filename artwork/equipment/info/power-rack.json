@@ -1,0 +1,66 @@
+{
+  "name": "四柱深蹲架",
+  "angle": 34,
+  "elevation": 15,
+  "refs": [
+    [
+      "Rogue · RM-4 Monster Rack 2.0",
+      "https://www.roguefitness.com/rogue-rm-4-bolt-together-monster-rack-2-0"
+    ]
+  ],
+  "note": "四柱带通孔，孔距 50.8 mm。J 钩和安全横梁可分别沿 Z 轴调节，顶端有多握位引体杆。",
+  "id": "power-rack",
+  "triangles": 60755,
+  "sizeXYZ": [
+    1.35861,
+    1.30261,
+    2.2945
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "power-rack_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "safety_L",
+      "node": "power-rack_safety_L",
+      "pivot": [
+        -0.584,
+        0.004304,
+        0.777
+      ]
+    },
+    {
+      "name": "j_cup_L",
+      "node": "power-rack_j_cup_L",
+      "pivot": [
+        -0.584,
+        -0.579696,
+        1.3324
+      ]
+    },
+    {
+      "name": "safety_R",
+      "node": "power-rack_safety_R",
+      "pivot": [
+        0.584,
+        0.004304,
+        0.777
+      ]
+    },
+    {
+      "name": "j_cup_R",
+      "node": "power-rack_j_cup_R",
+      "pivot": [
+        0.584,
+        -0.579696,
+        1.3324
+      ]
+    }
+  ]
+}

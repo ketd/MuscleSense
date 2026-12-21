@@ -1,0 +1,30 @@
+{
+  "name": "六角包胶哑铃",
+  "angle": 44,
+  "elevation": 26,
+  "refs": [
+    [
+      "Rogue · Rubber Hex Dumbbells",
+      "https://www.roguefitness.com/rogue-rubber-hex-dumbbell-sets"
+    ]
+  ],
+  "note": "握把沿 X 轴，手柄中央直径约 35 mm。10 kg 为外观标识。",
+  "id": "hex-dumbbell",
+  "triangles": 7764,
+  "sizeXYZ": [
+    0.30514,
+    0.16453,
+    0.14281
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "hex-dumbbell_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

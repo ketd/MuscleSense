@@ -1,0 +1,30 @@
+{
+  "name": "六角硬拉杆",
+  "angle": 30,
+  "elevation": 40,
+  "refs": [
+    [
+      "Rogue · TB-2 Trap Bar",
+      "https://www.roguefitness.com/rogue-tb-2-trap-bar"
+    ]
+  ],
+  "note": "前后开合空间和高低握把按训练姿势预留。",
+  "id": "trap-bar",
+  "triangles": 10544,
+  "sizeXYZ": [
+    2.2506,
+    0.726,
+    0.21415
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "trap-bar_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

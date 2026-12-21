@@ -1,0 +1,48 @@
+{
+  "name": "坐姿提踵机",
+  "angle": 42,
+  "elevation": 19,
+  "refs": [
+    [
+      "Hammer Strength · Plate Loaded Seated Calf Raise",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-seated-calf-raise"
+    ]
+  ],
+  "note": "双侧挂片、膝垫与握把随主杠杆绕后方横轴起落，起始限位杆单独分组。",
+  "id": "seated-calf-raise",
+  "triangles": 17924,
+  "sizeXYZ": [
+    0.814,
+    1.336,
+    0.91634
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "seated-calf-raise_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "lever",
+      "node": "seated-calf-raise_lever",
+      "pivot": [
+        0.0,
+        0.523,
+        0.325
+      ]
+    },
+    {
+      "name": "stop",
+      "node": "seated-calf-raise_stop",
+      "pivot": [
+        0.0,
+        -0.421,
+        0.151
+      ]
+    }
+  ]
+}

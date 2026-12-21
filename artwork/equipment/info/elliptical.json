@@ -1,0 +1,66 @@
+{
+  "name": "椭圆机",
+  "angle": 53,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Integrity+ Elliptical",
+      "https://www.lifefitness.com/en-us/catalog/cardio/ellipticals/integrity-cardio-elliptical-cross-trainer"
+    ]
+  ],
+  "note": "踏板与左右摆臂分别成组，飞轮位于机身前方。",
+  "id": "elliptical",
+  "triangles": 27246,
+  "sizeXYZ": [
+    0.68637,
+    2.019,
+    1.69386
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "elliptical_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "foot_0",
+      "node": "elliptical_foot_0",
+      "pivot": [
+        -0.211,
+        0.4735,
+        0.368
+      ]
+    },
+    {
+      "name": "lever_0",
+      "node": "elliptical_lever_0",
+      "pivot": [
+        -0.278,
+        0.6115,
+        1.077
+      ]
+    },
+    {
+      "name": "foot_2",
+      "node": "elliptical_foot_2",
+      "pivot": [
+        0.211,
+        0.8835,
+        0.368
+      ]
+    },
+    {
+      "name": "lever_2",
+      "node": "elliptical_lever_2",
+      "pivot": [
+        0.278,
+        0.6115,
+        1.077
+      ]
+    }
+  ]
+}

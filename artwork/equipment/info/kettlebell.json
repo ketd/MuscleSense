@@ -1,0 +1,30 @@
+{
+  "name": "铸铁壶铃",
+  "angle": 24,
+  "elevation": 15,
+  "refs": [
+    [
+      "Rogue · Kettlebells",
+      "https://www.roguefitness.com/rogue-kettlebells"
+    ]
+  ],
+  "note": "提梁中心线沿 X，橙色为提梁根部装饰色圈。",
+  "id": "kettlebell",
+  "triangles": 11592,
+  "sizeXYZ": [
+    0.24191,
+    0.1966,
+    0.294
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "kettlebell_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

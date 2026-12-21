@@ -1,0 +1,48 @@
+{
+  "name": "可调健身踏板",
+  "angle": 33,
+  "elevation": 27,
+  "refs": [
+    [
+      "Reebok · Step",
+      "https://www.reebokfitness.info/platforms-catalogue/reebok-step"
+    ]
+  ],
+  "note": "踏面高度 200 mm，左右支脚分别成组。调节高度时需要手动对齐踏面。",
+  "id": "step-platform",
+  "triangles": 14940,
+  "sizeXYZ": [
+    1.02,
+    0.387,
+    0.2
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "step-platform_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "riser_L",
+      "node": "step-platform_riser_L",
+      "pivot": [
+        -0.379,
+        0.0,
+        0.025
+      ]
+    },
+    {
+      "name": "riser_R",
+      "node": "step-platform_riser_R",
+      "pivot": [
+        0.379,
+        0.0,
+        0.025
+      ]
+    }
+  ]
+}

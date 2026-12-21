@@ -1,0 +1,39 @@
+{
+  "name": "臀推机",
+  "angle": 49,
+  "elevation": 25,
+  "refs": [
+    [
+      "Hammer Strength · Plate Loaded Glute Drive",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive"
+    ]
+  ],
+  "note": "托架围绕后端横轴旋转，托架上的髋垫和挂片同步，固定踏板带防滑肋条。",
+  "id": "hip-thrust",
+  "triangles": 21760,
+  "sizeXYZ": [
+    1.47,
+    1.638,
+    0.71251
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "hip-thrust_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "cradle",
+      "node": "hip-thrust_cradle",
+      "pivot": [
+        0.0,
+        0.621,
+        0.448
+      ]
+    }
+  ]
+}

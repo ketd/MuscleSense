@@ -1,0 +1,3875 @@
+{
+  "unit": "m",
+  "axes": {
+    "blender": "Z_UP",
+    "glb": "Y_UP",
+    "usdz": "Y_UP"
+  },
+  "models": [
+    {
+      "name": "坐姿推胸机",
+      "angle": 18,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Series Chest Press",
+          "https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series-chest-press"
+        ]
+      ],
+      "note": "左右推臂各有独立横向低轴。座垫与配重可垂直调整，传动罩内机构为外观简化。",
+      "id": "chest-press",
+      "triangles": 33287,
+      "sizeXYZ": [
+        1.49112,
+        0.967,
+        1.4855
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "chest-press_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/chest_press_base"
+        },
+        {
+          "name": "press_arm_L",
+          "node": "chest-press_press_arm_L",
+          "pivot": [
+            -0.185682,
+            -0.2765,
+            0.224
+          ],
+          "pivotYUp": [
+            -0.185682,
+            0.224,
+            0.2765
+          ],
+          "usdPath": "/MuscleSense/chest_press_base/chest_press_press_arm_L"
+        },
+        {
+          "name": "press_arm_R",
+          "node": "chest-press_press_arm_R",
+          "pivot": [
+            0.656318,
+            -0.2765,
+            0.224
+          ],
+          "pivotYUp": [
+            0.656318,
+            0.224,
+            0.2765
+          ],
+          "usdPath": "/MuscleSense/chest_press_base/chest_press_press_arm_R"
+        },
+        {
+          "name": "weights",
+          "node": "chest-press_weights",
+          "pivot": [
+            -0.508682,
+            0.2435,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.508682,
+            0.639,
+            -0.2435
+          ],
+          "usdPath": "/MuscleSense/chest_press_base/chest_press_weights"
+        },
+        {
+          "name": "seat_carriage",
+          "node": "chest-press_seat_carriage",
+          "pivot": [
+            0.235318,
+            -0.1525,
+            0.337
+          ],
+          "pivotYUp": [
+            0.235318,
+            0.337,
+            0.1525
+          ],
+          "usdPath": "/MuscleSense/chest_press_base/chest_press_seat_carriage"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/chest-press.glb",
+        "usdz": "usdz/chest-press.usdz",
+        "render": "../../content/gear-chest-press.png"
+      }
+    },
+    {
+      "name": "蝴蝶夹胸机",
+      "angle": 29,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Pectoral Fly / Rear Deltoid",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-pectoral-fly-rear-deltoid"
+        ]
+      ],
+      "note": "双功能蝴蝶机，顶部有两组起始角调节盘。两臂绕各自竖直轴运动。",
+      "id": "pec-deck",
+      "triangles": 33744,
+      "sizeXYZ": [
+        1.93538,
+        1.744,
+        2.01866
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "pec-deck_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/pec_deck_base"
+        },
+        {
+          "name": "weights",
+          "node": "pec-deck_weights",
+          "pivot": [
+            -0.73081,
+            0.3395,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.73081,
+            0.639,
+            -0.3395
+          ],
+          "usdPath": "/MuscleSense/pec_deck_base/pec_deck_weights"
+        },
+        {
+          "name": "seat",
+          "node": "pec-deck_seat",
+          "pivot": [
+            0.08219,
+            -0.1795,
+            0.315
+          ],
+          "pivotYUp": [
+            0.08219,
+            0.315,
+            0.1795
+          ],
+          "usdPath": "/MuscleSense/pec_deck_base/pec_deck_seat"
+        },
+        {
+          "name": "arm_L",
+          "node": "pec-deck_arm_L",
+          "pivot": [
+            -0.09781,
+            -0.1265,
+            1.799
+          ],
+          "pivotYUp": [
+            -0.09781,
+            1.799,
+            0.1265
+          ],
+          "usdPath": "/MuscleSense/pec_deck_base/pec_deck_arm_L"
+        },
+        {
+          "name": "arm_R",
+          "node": "pec-deck_arm_R",
+          "pivot": [
+            0.26219,
+            -0.1265,
+            1.799
+          ],
+          "pivotYUp": [
+            0.26219,
+            1.799,
+            0.1265
+          ],
+          "usdPath": "/MuscleSense/pec_deck_base/pec_deck_arm_R"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/pec-deck.glb",
+        "usdz": "usdz/pec-deck.usdz",
+        "render": "../../content/gear-pec-deck.png"
+      }
+    },
+    {
+      "name": "坐姿推肩机",
+      "angle": 39,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Shoulder Press",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-shoulder-press"
+        ]
+      ],
+      "note": "双侧推臂绕后横轴转动，横握与平行握把共用同一组杠杆。",
+      "id": "shoulder-press",
+      "triangles": 32031,
+      "sizeXYZ": [
+        1.62896,
+        1.644,
+        1.5005
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "shoulder-press_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/shoulder_press_base"
+        },
+        {
+          "name": "weights",
+          "node": "shoulder-press_weights",
+          "pivot": [
+            -0.577599,
+            0.2445,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.577599,
+            0.639,
+            -0.2445
+          ],
+          "usdPath": "/MuscleSense/shoulder_press_base/shoulder_press_weights"
+        },
+        {
+          "name": "seat",
+          "node": "shoulder-press_seat",
+          "pivot": [
+            0.235401,
+            -0.3335,
+            0.315
+          ],
+          "pivotYUp": [
+            0.235401,
+            0.315,
+            0.3335
+          ],
+          "usdPath": "/MuscleSense/shoulder_press_base/shoulder_press_seat"
+        },
+        {
+          "name": "arm_L",
+          "node": "shoulder-press_arm_L",
+          "pivot": [
+            -0.225599,
+            0.5785,
+            1.249
+          ],
+          "pivotYUp": [
+            -0.225599,
+            1.249,
+            -0.5785
+          ],
+          "usdPath": "/MuscleSense/shoulder_press_base/shoulder_press_arm_L"
+        },
+        {
+          "name": "arm_R",
+          "node": "shoulder-press_arm_R",
+          "pivot": [
+            0.696401,
+            0.5785,
+            1.249
+          ],
+          "pivotYUp": [
+            0.696401,
+            1.249,
+            -0.5785
+          ],
+          "usdPath": "/MuscleSense/shoulder_press_base/shoulder_press_arm_R"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/shoulder-press.glb",
+        "usdz": "usdz/shoulder-press.usdz",
+        "render": "../../content/gear-shoulder-press.png"
+      }
+    },
+    {
+      "name": "侧平举机",
+      "angle": 28,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Lateral Raise",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-lateral-raise"
+        ]
+      ],
+      "note": "两侧软滚垫和握把同步外展，肩旁转轴沿纵向。",
+      "id": "lateral-machine",
+      "triangles": 31223,
+      "sizeXYZ": [
+        1.50838,
+        1.338,
+        1.4755
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "lateral-machine_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/lateral_machine_base"
+        },
+        {
+          "name": "weights",
+          "node": "lateral-machine_weights",
+          "pivot": [
+            -0.51731,
+            0.4235,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.51731,
+            0.639,
+            -0.4235
+          ],
+          "usdPath": "/MuscleSense/lateral_machine_base/lateral_machine_weights"
+        },
+        {
+          "name": "seat",
+          "node": "lateral-machine_seat",
+          "pivot": [
+            0.29569,
+            -0.1195,
+            0.315
+          ],
+          "pivotYUp": [
+            0.29569,
+            0.315,
+            0.1195
+          ],
+          "usdPath": "/MuscleSense/lateral_machine_base/lateral_machine_seat"
+        },
+        {
+          "name": "arm_L",
+          "node": "lateral-machine_arm_L",
+          "pivot": [
+            0.12569,
+            0.1815,
+            1.071
+          ],
+          "pivotYUp": [
+            0.12569,
+            1.071,
+            -0.1815
+          ],
+          "usdPath": "/MuscleSense/lateral_machine_base/lateral_machine_arm_L"
+        },
+        {
+          "name": "arm_R",
+          "node": "lateral-machine_arm_R",
+          "pivot": [
+            0.46569,
+            0.1815,
+            1.071
+          ],
+          "pivotYUp": [
+            0.46569,
+            1.071,
+            -0.1815
+          ],
+          "usdPath": "/MuscleSense/lateral_machine_base/lateral_machine_arm_R"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/lateral-machine.glb",
+        "usdz": "usdz/lateral-machine.usdz",
+        "render": "../../content/gear-lateral-machine.png"
+      }
+    },
+    {
+      "name": "双杠臂屈伸架",
+      "angle": 35,
+      "elevation": 16,
+      "refs": [
+        [
+          "Body-Solid · GDIP59",
+          "https://bodysolid.com/body-solid-dip-station"
+        ]
+      ],
+      "note": "双侧带登台的开放式平行双杠，握把中心距 570 mm。",
+      "id": "dip-station",
+      "triangles": 10628,
+      "sizeXYZ": [
+        0.695,
+        0.964,
+        1.342
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "dip-station_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/dip_station_base"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/dip-station.glb",
+        "usdz": "usdz/dip-station.usdz",
+        "render": "../../content/gear-dip-station.png"
+      }
+    },
+    {
+      "name": "助力引体双杠机",
+      "angle": 136,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Assist Dip Chin",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-assist-dip-chin"
+        ]
+      ],
+      "note": "可翻转双杠、辅助跪垫、上方多握把与可调助力配重。",
+      "id": "assisted-chin-dip",
+      "triangles": 38404,
+      "sizeXYZ": [
+        1.66426,
+        1.65,
+        2.19542
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "assisted-chin-dip_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/assisted_chin_dip_base"
+        },
+        {
+          "name": "weights",
+          "node": "assisted-chin-dip_weights",
+          "pivot": [
+            -0.595252,
+            0.4095,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.595252,
+            0.639,
+            -0.4095
+          ],
+          "usdPath": "/MuscleSense/assisted_chin_dip_base/assisted_chin_dip_weights"
+        },
+        {
+          "name": "dip_L",
+          "node": "assisted-chin-dip_dip_L",
+          "pivot": [
+            -0.219252,
+            -0.3945,
+            1.158
+          ],
+          "pivotYUp": [
+            -0.219252,
+            1.158,
+            0.3945
+          ],
+          "usdPath": "/MuscleSense/assisted_chin_dip_base/assisted_chin_dip_dip_L"
+        },
+        {
+          "name": "dip_R",
+          "node": "assisted-chin-dip_dip_R",
+          "pivot": [
+            0.654748,
+            -0.3945,
+            1.158
+          ],
+          "pivotYUp": [
+            0.654748,
+            1.158,
+            0.3945
+          ],
+          "usdPath": "/MuscleSense/assisted_chin_dip_base/assisted_chin_dip_dip_R"
+        },
+        {
+          "name": "carriage",
+          "node": "assisted-chin-dip_carriage",
+          "pivot": [
+            0.217748,
+            -0.4115,
+            0.433
+          ],
+          "pivotYUp": [
+            0.217748,
+            0.433,
+            0.4115
+          ],
+          "usdPath": "/MuscleSense/assisted_chin_dip_base/assisted_chin_dip_carriage"
+        }
+      ],
+      "category": "胸肩训练",
+      "files": {
+        "glb": "glb/assisted-chin-dip.glb",
+        "usdz": "usdz/assisted-chin-dip.usdz",
+        "render": "../../content/gear-assisted-chin-dip.png"
+      }
+    },
+    {
+      "name": "高位下拉与低位划船机",
+      "angle": 38,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Axiom Series Lat Pulldown/Low Row",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-lat-pulldown-low-row"
+        ]
+      ],
+      "note": "上拉杆、低位手柄、压腿垫与配重组均可单独调整。拉索为静态示意，调整配重时需同步移动导轮。",
+      "id": "lat-pulldown",
+      "triangles": 39082,
+      "sizeXYZ": [
+        1.18521,
+        1.896,
+        2.1555
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "lat-pulldown_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base"
+        },
+        {
+          "name": "selector",
+          "node": "lat-pulldown_selector",
+          "pivot": [
+            0.0,
+            0.77,
+            0.605
+          ],
+          "pivotYUp": [
+            0.0,
+            0.605,
+            -0.77
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base/lat_pulldown_selector"
+        },
+        {
+          "name": "leader_sheave",
+          "node": "lat-pulldown_leader_sheave",
+          "pivot": [
+            0.0,
+            0.77,
+            0.949
+          ],
+          "pivotYUp": [
+            0.0,
+            0.949,
+            -0.77
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base/lat_pulldown_leader_sheave"
+        },
+        {
+          "name": "lat_bar",
+          "node": "lat-pulldown_lat_bar",
+          "pivot": [
+            0.0,
+            -0.202,
+            1.907
+          ],
+          "pivotYUp": [
+            0.0,
+            1.907,
+            0.202
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base/lat_pulldown_lat_bar"
+        },
+        {
+          "name": "thigh_support",
+          "node": "lat-pulldown_thigh_support",
+          "pivot": [
+            0.0,
+            -0.079,
+            0.438
+          ],
+          "pivotYUp": [
+            0.0,
+            0.438,
+            0.079
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base/lat_pulldown_thigh_support"
+        },
+        {
+          "name": "row_handle",
+          "node": "lat-pulldown_row_handle",
+          "pivot": [
+            0.0,
+            0.115,
+            0.403
+          ],
+          "pivotYUp": [
+            0.0,
+            0.403,
+            -0.115
+          ],
+          "usdPath": "/MuscleSense/lat_pulldown_base/lat_pulldown_row_handle"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/lat-pulldown.glb",
+        "usdz": "usdz/lat-pulldown.usdz",
+        "render": "../../content/gear-lat-pulldown.png"
+      }
+    },
+    {
+      "name": "坐姿划船机",
+      "angle": 49,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Row",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-row"
+        ]
+      ],
+      "note": "带可调胸托和两种握把，双臂绕低位横轴拉向躯干。",
+      "id": "seated-row",
+      "triangles": 32217,
+      "sizeXYZ": [
+        1.59445,
+        1.612,
+        1.4855
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "seated-row_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/seated_row_base"
+        },
+        {
+          "name": "weights",
+          "node": "seated-row_weights",
+          "pivot": [
+            -0.560345,
+            0.5605,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.560345,
+            0.639,
+            -0.5605
+          ],
+          "usdPath": "/MuscleSense/seated_row_base/seated_row_weights"
+        },
+        {
+          "name": "seat",
+          "node": "seated-row_seat",
+          "pivot": [
+            0.252655,
+            0.1195,
+            0.315
+          ],
+          "pivotYUp": [
+            0.252655,
+            0.315,
+            -0.1195
+          ],
+          "usdPath": "/MuscleSense/seated_row_base/seated_row_seat"
+        },
+        {
+          "name": "chest",
+          "node": "seated-row_chest",
+          "pivot": [
+            0.252655,
+            -0.0265,
+            0.912
+          ],
+          "pivotYUp": [
+            0.252655,
+            0.912,
+            0.0265
+          ],
+          "usdPath": "/MuscleSense/seated_row_base/seated_row_chest"
+        },
+        {
+          "name": "arm_L",
+          "node": "seated-row_arm_L",
+          "pivot": [
+            -0.170345,
+            -0.2405,
+            0.219
+          ],
+          "pivotYUp": [
+            -0.170345,
+            0.219,
+            0.2405
+          ],
+          "usdPath": "/MuscleSense/seated_row_base/seated_row_arm_L"
+        },
+        {
+          "name": "arm_R",
+          "node": "seated-row_arm_R",
+          "pivot": [
+            0.675655,
+            -0.2405,
+            0.219
+          ],
+          "pivotYUp": [
+            0.675655,
+            0.219,
+            0.2405
+          ],
+          "usdPath": "/MuscleSense/seated_row_base/seated_row_arm_R"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/seated-row.glb",
+        "usdz": "usdz/seated-row.usdz",
+        "render": "../../content/gear-seated-row.png"
+      }
+    },
+    {
+      "name": "低位划船机",
+      "angle": 42,
+      "elevation": 19,
+      "refs": [
+        [
+          "Life Fitness · Signature Row",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-row"
+        ]
+      ],
+      "note": "窄距 V 把、活动钢缆和配重各有独立轴心。",
+      "id": "low-row",
+      "triangles": 25986,
+      "sizeXYZ": [
+        1.30134,
+        1.857,
+        1.7055
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "low-row_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/low_row_base"
+        },
+        {
+          "name": "selected",
+          "node": "low-row_selected",
+          "pivot": [
+            0.0,
+            0.7505,
+            0.537
+          ],
+          "pivotYUp": [
+            0.0,
+            0.537,
+            -0.7505
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_selected"
+        },
+        {
+          "name": "moving_sheave",
+          "node": "low-row_moving_sheave",
+          "pivot": [
+            0.0,
+            0.7505,
+            0.87
+          ],
+          "pivotYUp": [
+            0.0,
+            0.87,
+            -0.7505
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_moving_sheave"
+        },
+        {
+          "name": "reeve_b",
+          "node": "low-row_reeve_b",
+          "pivot": [
+            0.0,
+            0.7055,
+            0.87
+          ],
+          "pivotYUp": [
+            0.0,
+            0.87,
+            -0.7055
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_reeve_b"
+        },
+        {
+          "name": "reeve_a",
+          "node": "low-row_reeve_a",
+          "pivot": [
+            0.0,
+            0.7955,
+            0.87
+          ],
+          "pivotYUp": [
+            0.0,
+            0.87,
+            -0.7955
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_reeve_a"
+        },
+        {
+          "name": "line",
+          "node": "low-row_line",
+          "pivot": [
+            0.0,
+            0.4205,
+            0.677
+          ],
+          "pivotYUp": [
+            0.0,
+            0.677,
+            -0.4205
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_line"
+        },
+        {
+          "name": "handle",
+          "node": "low-row_handle",
+          "pivot": [
+            0.0,
+            0.1545,
+            0.677
+          ],
+          "pivotYUp": [
+            0.0,
+            0.677,
+            -0.1545
+          ],
+          "usdPath": "/MuscleSense/low_row_base/low_row_handle"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/low-row.glb",
+        "usdz": "usdz/low-row.usdz",
+        "render": "../../content/gear-low-row.png"
+      }
+    },
+    {
+      "name": "单柱拉力器",
+      "angle": 32,
+      "elevation": 13,
+      "refs": [
+        [
+          "Life Fitness · Signature Cable Column",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-cable-column"
+        ]
+      ],
+      "note": "滑座、直杆、钢缆、动滑轮和选中配重分组，滑座可沿立柱升降。",
+      "id": "cable-column",
+      "triangles": 33741,
+      "sizeXYZ": [
+        1.447,
+        1.4,
+        2.3355
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "cable-column_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/cable_column_base"
+        },
+        {
+          "name": "selected",
+          "node": "cable-column_selected",
+          "pivot": [
+            0.0,
+            0.508,
+            0.639
+          ],
+          "pivotYUp": [
+            0.0,
+            0.639,
+            -0.508
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_selected"
+        },
+        {
+          "name": "moving_sheave",
+          "node": "cable-column_moving_sheave",
+          "pivot": [
+            0.0,
+            0.508,
+            0.972
+          ],
+          "pivotYUp": [
+            0.0,
+            0.972,
+            -0.508
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_moving_sheave"
+        },
+        {
+          "name": "reeve_b",
+          "node": "cable-column_reeve_b",
+          "pivot": [
+            0.0,
+            0.463,
+            0.972
+          ],
+          "pivotYUp": [
+            0.0,
+            0.972,
+            -0.463
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_reeve_b"
+        },
+        {
+          "name": "reeve_a",
+          "node": "cable-column_reeve_a",
+          "pivot": [
+            0.0,
+            0.553,
+            0.972
+          ],
+          "pivotYUp": [
+            0.0,
+            0.972,
+            -0.553
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_reeve_a"
+        },
+        {
+          "name": "carriage",
+          "node": "cable-column_carriage",
+          "pivot": [
+            0.0,
+            -0.07,
+            1.622
+          ],
+          "pivotYUp": [
+            0.0,
+            1.622,
+            0.07
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_carriage"
+        },
+        {
+          "name": "line",
+          "node": "cable-column_line",
+          "pivot": [
+            0.0,
+            -0.07,
+            1.622
+          ],
+          "pivotYUp": [
+            0.0,
+            1.622,
+            0.07
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_line"
+        },
+        {
+          "name": "bar",
+          "node": "cable-column_bar",
+          "pivot": [
+            0.0,
+            -0.24,
+            1.315
+          ],
+          "pivotYUp": [
+            0.0,
+            1.315,
+            0.24
+          ],
+          "usdPath": "/MuscleSense/cable_column_base/cable_column_bar"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/cable-column.glb",
+        "usdz": "usdz/cable-column.usdz",
+        "render": "../../content/gear-cable-column.png"
+      }
+    },
+    {
+      "name": "双滑轮龙门架",
+      "angle": 24,
+      "elevation": 16,
+      "refs": [
+        [
+          "REP Fitness · Arcadia Functional Trainer",
+          "https://repfitness.com/products/arcadia-functional-trainer"
+        ]
+      ],
+      "note": "左右滑座、拉环、动滑轮与配重分别成组。滑座沿竖轨调节，缆绳为静态示意。",
+      "id": "functional-trainer",
+      "triangles": 52036,
+      "sizeXYZ": [
+        1.52576,
+        1.055,
+        2.063
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "functional-trainer_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base"
+        },
+        {
+          "name": "plates_L",
+          "node": "functional-trainer_plates_L",
+          "pivot": [
+            -0.526,
+            0.2465,
+            0.503
+          ],
+          "pivotYUp": [
+            -0.526,
+            0.503,
+            -0.2465
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_plates_L"
+        },
+        {
+          "name": "carriage_L",
+          "node": "functional-trainer_carriage_L",
+          "pivot": [
+            -0.61,
+            -0.2385,
+            1.352
+          ],
+          "pivotYUp": [
+            -0.61,
+            1.352,
+            0.2385
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_carriage_L"
+        },
+        {
+          "name": "stirrup_L",
+          "node": "functional-trainer_stirrup_L",
+          "pivot": [
+            -0.526,
+            -0.5055,
+            1.352
+          ],
+          "pivotYUp": [
+            -0.526,
+            1.352,
+            0.5055
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_stirrup_L"
+        },
+        {
+          "name": "travel_L",
+          "node": "functional-trainer_travel_L",
+          "pivot": [
+            -0.526,
+            0.2465,
+            0.831
+          ],
+          "pivotYUp": [
+            -0.526,
+            0.831,
+            -0.2465
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_travel_L"
+        },
+        {
+          "name": "plates_R",
+          "node": "functional-trainer_plates_R",
+          "pivot": [
+            0.526,
+            0.2465,
+            0.503
+          ],
+          "pivotYUp": [
+            0.526,
+            0.503,
+            -0.2465
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_plates_R"
+        },
+        {
+          "name": "carriage_R",
+          "node": "functional-trainer_carriage_R",
+          "pivot": [
+            0.61,
+            -0.2385,
+            1.046
+          ],
+          "pivotYUp": [
+            0.61,
+            1.046,
+            0.2385
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_carriage_R"
+        },
+        {
+          "name": "stirrup_R",
+          "node": "functional-trainer_stirrup_R",
+          "pivot": [
+            0.526,
+            -0.5055,
+            1.046
+          ],
+          "pivotYUp": [
+            0.526,
+            1.046,
+            0.5055
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_stirrup_R"
+        },
+        {
+          "name": "travel_R",
+          "node": "functional-trainer_travel_R",
+          "pivot": [
+            0.526,
+            0.2465,
+            0.831
+          ],
+          "pivotYUp": [
+            0.526,
+            0.831,
+            -0.2465
+          ],
+          "usdPath": "/MuscleSense/functional_trainer_base/functional_trainer_travel_R"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/functional-trainer.glb",
+        "usdz": "usdz/functional-trainer.usdz",
+        "render": "../../content/gear-functional-trainer.png"
+      }
+    },
+    {
+      "name": "固定配重弯举机",
+      "angle": 54,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Insignia Biceps Curl",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-biceps-curl"
+        ]
+      ],
+      "note": "斜臂垫支撑上臂，双握把绕肘侧转轴运动。",
+      "id": "preacher-machine",
+      "triangles": 28505,
+      "sizeXYZ": [
+        1.58623,
+        1.599,
+        1.4755
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "preacher-machine_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/preacher_machine_base"
+        },
+        {
+          "name": "weights",
+          "node": "preacher-machine_weights",
+          "pivot": [
+            -0.556236,
+            0.554,
+            0.639
+          ],
+          "pivotYUp": [
+            -0.556236,
+            0.639,
+            -0.554
+          ],
+          "usdPath": "/MuscleSense/preacher_machine_base/preacher_machine_weights"
+        },
+        {
+          "name": "seat",
+          "node": "preacher-machine_seat",
+          "pivot": [
+            0.256764,
+            0.112,
+            0.315
+          ],
+          "pivotYUp": [
+            0.256764,
+            0.315,
+            -0.112
+          ],
+          "usdPath": "/MuscleSense/preacher_machine_base/preacher_machine_seat"
+        },
+        {
+          "name": "arm_L",
+          "node": "preacher-machine_arm_L",
+          "pivot": [
+            -0.155236,
+            -0.144,
+            0.847
+          ],
+          "pivotYUp": [
+            -0.155236,
+            0.847,
+            0.144
+          ],
+          "usdPath": "/MuscleSense/preacher_machine_base/preacher_machine_arm_L"
+        },
+        {
+          "name": "arm_R",
+          "node": "preacher-machine_arm_R",
+          "pivot": [
+            0.668764,
+            -0.144,
+            0.847
+          ],
+          "pivotYUp": [
+            0.668764,
+            0.847,
+            0.144
+          ],
+          "usdPath": "/MuscleSense/preacher_machine_base/preacher_machine_arm_R"
+        }
+      ],
+      "category": "背臂拉索",
+      "files": {
+        "glb": "glb/preacher-machine.glb",
+        "usdz": "usdz/preacher-machine.usdz",
+        "render": "../../content/gear-preacher-machine.png"
+      }
+    },
+    {
+      "name": "45° 倒蹬机",
+      "angle": 117,
+      "elevation": 19,
+      "refs": [
+        [
+          "Hammer Strength · Plate Loaded Linear Leg Press",
+          "https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+        ]
+      ],
+      "note": "sled 沿局部 Y、Z 等量平移，配重片和踏板随动。backrest 绕 X 轴调整靠背。",
+      "id": "leg-press",
+      "triangles": 35048,
+      "sizeXYZ": [
+        1.634,
+        2.36408,
+        1.46061
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "leg-press_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/leg_press_base"
+        },
+        {
+          "name": "backrest",
+          "node": "leg-press_backrest",
+          "pivot": [
+            0.0,
+            -0.772961,
+            0.255
+          ],
+          "pivotYUp": [
+            0.0,
+            0.255,
+            0.772961
+          ],
+          "usdPath": "/MuscleSense/leg_press_base/leg_press_backrest"
+        },
+        {
+          "name": "sled",
+          "node": "leg-press_sled",
+          "pivot": [
+            0.0,
+            0.392039,
+            1.069
+          ],
+          "pivotYUp": [
+            0.0,
+            1.069,
+            -0.392039
+          ],
+          "usdPath": "/MuscleSense/leg_press_base/leg_press_sled"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/leg-press.glb",
+        "usdz": "usdz/leg-press.usdz",
+        "render": "../../content/gear-leg-press.png"
+      }
+    },
+    {
+      "name": "哈克深蹲机",
+      "angle": 48,
+      "elevation": 19,
+      "refs": [
+        [
+          "Hammer Strength · Plate Loaded Hack Squat",
+          "https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/hack-squat"
+        ]
+      ],
+      "note": "滑车沿 45° 双轨运动，靠背、肩垫、握把及负重片同组。",
+      "id": "hack-squat",
+      "triangles": 30767,
+      "sizeXYZ": [
+        1.528,
+        2.105,
+        1.60576
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "hack-squat_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/hack_squat_base"
+        },
+        {
+          "name": "carriage",
+          "node": "hack-squat_carriage",
+          "pivot": [
+            0.0,
+            0.20873,
+            1.06077
+          ],
+          "pivotYUp": [
+            0.0,
+            1.06077,
+            -0.20873
+          ],
+          "usdPath": "/MuscleSense/hack_squat_base/hack_squat_carriage"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/hack-squat.glb",
+        "usdz": "usdz/hack-squat.usdz",
+        "render": "../../content/gear-hack-squat.png"
+      }
+    },
+    {
+      "name": "坐姿腿屈伸机",
+      "angle": 44,
+      "elevation": 19,
+      "refs": [
+        [
+          "Life Fitness · Insignia Series Leg Extension",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-extension"
+        ]
+      ],
+      "note": "extension_arm 围绕膝侧 X 轴带动小腿滚垫。back_slider 沿局部 Y 轴滑动。配重塔和钢索为静态示意。",
+      "id": "leg-extension",
+      "triangles": 35244,
+      "sizeXYZ": [
+        1.084,
+        1.526,
+        1.481
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "leg-extension_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/leg_extension_base"
+        },
+        {
+          "name": "back_slider",
+          "node": "leg-extension_back_slider",
+          "pivot": [
+            0.077,
+            0.406,
+            0.409
+          ],
+          "pivotYUp": [
+            0.077,
+            0.409,
+            -0.406
+          ],
+          "usdPath": "/MuscleSense/leg_extension_base/leg_extension_back_slider"
+        },
+        {
+          "name": "extension_arm",
+          "node": "leg-extension_extension_arm",
+          "pivot": [
+            0.464,
+            -0.192,
+            0.623
+          ],
+          "pivotYUp": [
+            0.464,
+            0.623,
+            0.192
+          ],
+          "usdPath": "/MuscleSense/leg_extension_base/leg_extension_extension_arm"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/leg-extension.glb",
+        "usdz": "usdz/leg-extension.usdz",
+        "render": "../../content/gear-leg-extension.png"
+      }
+    },
+    {
+      "name": "俯卧腿弯举机",
+      "angle": 126,
+      "elevation": 21,
+      "refs": [
+        [
+          "Life Fitness · Insignia Series Leg Curl",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-curl"
+        ]
+      ],
+      "note": "curl_arm 以膝关节侧方的 X 轴为中心抬起踝垫。导杆、配重塔和绳索是静态示意。",
+      "id": "leg-curl",
+      "triangles": 37207,
+      "sizeXYZ": [
+        1.086,
+        1.64006,
+        1.481
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "leg-curl_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/leg_curl_base"
+        },
+        {
+          "name": "curl_arm",
+          "node": "leg-curl_curl_arm",
+          "pivot": [
+            0.471,
+            -0.339028,
+            0.67
+          ],
+          "pivotYUp": [
+            0.471,
+            0.67,
+            0.339028
+          ],
+          "usdPath": "/MuscleSense/leg_curl_base/leg_curl_curl_arm"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/leg-curl.glb",
+        "usdz": "usdz/leg-curl.usdz",
+        "render": "../../content/gear-leg-curl.png"
+      }
+    },
+    {
+      "name": "坐姿腿弯举机",
+      "angle": 43,
+      "elevation": 19,
+      "refs": [
+        [
+          "Life Fitness · Insignia Seated Leg Curl",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-seated-leg-curl"
+        ]
+      ],
+      "note": "膝部横轴、压腿锁杆、靠背和配重独立分组，小腿滚垫随杠杆旋转。",
+      "id": "seated-leg-curl",
+      "triangles": 32559,
+      "sizeXYZ": [
+        1.127,
+        1.541,
+        1.482
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "seated-leg-curl_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/seated_leg_curl_base"
+        },
+        {
+          "name": "selector",
+          "node": "seated-leg-curl_selector",
+          "pivot": [
+            -0.4385,
+            0.3755,
+            0.618
+          ],
+          "pivotYUp": [
+            -0.4385,
+            0.618,
+            -0.3755
+          ],
+          "usdPath": "/MuscleSense/seated_leg_curl_base/seated_leg_curl_selector"
+        },
+        {
+          "name": "back_slider",
+          "node": "seated-leg-curl_back_slider",
+          "pivot": [
+            0.0955,
+            0.4595,
+            0.409
+          ],
+          "pivotYUp": [
+            0.0955,
+            0.409,
+            -0.4595
+          ],
+          "usdPath": "/MuscleSense/seated_leg_curl_base/seated_leg_curl_back_slider"
+        },
+        {
+          "name": "thigh_lock",
+          "node": "seated-leg-curl_thigh_lock",
+          "pivot": [
+            0.3985,
+            -0.1735,
+            0.642
+          ],
+          "pivotYUp": [
+            0.3985,
+            0.642,
+            0.1735
+          ],
+          "usdPath": "/MuscleSense/seated_leg_curl_base/seated_leg_curl_thigh_lock"
+        },
+        {
+          "name": "roller_arm",
+          "node": "seated-leg-curl_roller_arm",
+          "pivot": [
+            0.4905,
+            -0.1735,
+            0.642
+          ],
+          "pivotYUp": [
+            0.4905,
+            0.642,
+            0.1735
+          ],
+          "usdPath": "/MuscleSense/seated_leg_curl_base/seated_leg_curl_roller_arm"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/seated-leg-curl.glb",
+        "usdz": "usdz/seated-leg-curl.usdz",
+        "render": "../../content/gear-seated-leg-curl.png"
+      }
+    },
+    {
+      "name": "坐姿提踵机",
+      "angle": 42,
+      "elevation": 19,
+      "refs": [
+        [
+          "Hammer Strength · Plate Loaded Seated Calf Raise",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-seated-calf-raise"
+        ]
+      ],
+      "note": "双侧挂片、膝垫与握把随主杠杆绕后方横轴起落，起始限位杆单独分组。",
+      "id": "seated-calf-raise",
+      "triangles": 17924,
+      "sizeXYZ": [
+        0.814,
+        1.336,
+        0.91634
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "seated-calf-raise_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/seated_calf_raise_base"
+        },
+        {
+          "name": "lever",
+          "node": "seated-calf-raise_lever",
+          "pivot": [
+            0.0,
+            0.523,
+            0.325
+          ],
+          "pivotYUp": [
+            0.0,
+            0.325,
+            -0.523
+          ],
+          "usdPath": "/MuscleSense/seated_calf_raise_base/seated_calf_raise_lever"
+        },
+        {
+          "name": "stop",
+          "node": "seated-calf-raise_stop",
+          "pivot": [
+            0.0,
+            -0.421,
+            0.151
+          ],
+          "pivotYUp": [
+            0.0,
+            0.151,
+            0.421
+          ],
+          "usdPath": "/MuscleSense/seated_calf_raise_base/seated_calf_raise_stop"
+        }
+      ],
+      "category": "下肢力量",
+      "files": {
+        "glb": "glb/seated-calf-raise.glb",
+        "usdz": "usdz/seated-calf-raise.usdz",
+        "render": "../../content/gear-seated-calf-raise.png"
+      }
+    },
+    {
+      "name": "髋外展内收机",
+      "angle": 38,
+      "elevation": 24,
+      "refs": [
+        [
+          "Life Fitness · Axiom Hip Abductor / Adductor",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-hip-abductor-adductor"
+        ]
+      ],
+      "note": "双腿摆臂绕独立竖轴开合。膝垫在内收和外展模式间翻转，活动配重独立分组。",
+      "id": "hip-combo",
+      "triangles": 30540,
+      "sizeXYZ": [
+        1.1015,
+        1.523,
+        1.482
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "hip-combo_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base"
+        },
+        {
+          "name": "selector",
+          "node": "hip-combo_selector",
+          "pivot": [
+            -0.42575,
+            0.3665,
+            0.618
+          ],
+          "pivotYUp": [
+            -0.42575,
+            0.618,
+            -0.3665
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_selector"
+        },
+        {
+          "name": "back_slider",
+          "node": "hip-combo_back_slider",
+          "pivot": [
+            0.10825,
+            0.4505,
+            0.409
+          ],
+          "pivotYUp": [
+            0.10825,
+            0.409,
+            -0.4505
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_back_slider"
+        },
+        {
+          "name": "swing_L",
+          "node": "hip-combo_swing_L",
+          "pivot": [
+            0.02025,
+            0.2445,
+            0.37
+          ],
+          "pivotYUp": [
+            0.02025,
+            0.37,
+            -0.2445
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_swing_L"
+        },
+        {
+          "name": "pad_L",
+          "node": "hip-combo_pad_L",
+          "pivot": [
+            -0.02375,
+            -0.1305,
+            0.391
+          ],
+          "pivotYUp": [
+            -0.02375,
+            0.391,
+            0.1305
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_pad_L"
+        },
+        {
+          "name": "swing_R",
+          "node": "hip-combo_swing_R",
+          "pivot": [
+            0.19625,
+            0.2445,
+            0.37
+          ],
+          "pivotYUp": [
+            0.19625,
+            0.37,
+            -0.2445
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_swing_R"
+        },
+        {
+          "name": "pad_R",
+          "node": "hip-combo_pad_R",
+          "pivot": [
+            0.24025,
+            -0.1305,
+            0.391
+          ],
+          "pivotYUp": [
+            0.24025,
+            0.391,
+            0.1305
+          ],
+          "usdPath": "/MuscleSense/hip_combo_base/hip_combo_pad_R"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/hip-combo.glb",
+        "usdz": "usdz/hip-combo.usdz",
+        "render": "../../content/gear-hip-combo.png"
+      }
+    },
+    {
+      "name": "臀推机",
+      "angle": 49,
+      "elevation": 25,
+      "refs": [
+        [
+          "Hammer Strength · Plate Loaded Glute Drive",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive"
+        ]
+      ],
+      "note": "托架围绕后端横轴旋转，托架上的髋垫和挂片同步，固定踏板带防滑肋条。",
+      "id": "hip-thrust",
+      "triangles": 21760,
+      "sizeXYZ": [
+        1.47,
+        1.638,
+        0.71251
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "hip-thrust_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/hip_thrust_base"
+        },
+        {
+          "name": "cradle",
+          "node": "hip-thrust_cradle",
+          "pivot": [
+            0.0,
+            0.621,
+            0.448
+          ],
+          "pivotYUp": [
+            0.0,
+            0.448,
+            -0.621
+          ],
+          "usdPath": "/MuscleSense/hip_thrust_base/hip_thrust_cradle"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/hip-thrust.glb",
+        "usdz": "usdz/hip-thrust.usdz",
+        "render": "../../content/gear-hip-thrust.png"
+      }
+    },
+    {
+      "name": "45° 罗马椅",
+      "angle": 139,
+      "elevation": 21,
+      "refs": [
+        [
+          "Hammer Strength · Back Extension",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-back-extension"
+        ]
+      ],
+      "note": "分体大腿支撑沿主轴调节，后方有踝垫和斜面踏板。",
+      "id": "roman-chair",
+      "triangles": 13960,
+      "sizeXYZ": [
+        0.725,
+        1.444,
+        1.18006
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "roman-chair_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/roman_chair_base"
+        },
+        {
+          "name": "hip_support",
+          "node": "roman-chair_hip_support",
+          "pivot": [
+            0.0,
+            -0.143,
+            0.807
+          ],
+          "pivotYUp": [
+            0.0,
+            0.807,
+            0.143
+          ],
+          "usdPath": "/MuscleSense/roman_chair_base/roman_chair_hip_support"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/roman-chair.glb",
+        "usdz": "usdz/roman-chair.usdz",
+        "render": "../../content/gear-roman-chair.png"
+      }
+    },
+    {
+      "name": "坐姿卷腹机",
+      "angle": 26,
+      "elevation": 18,
+      "refs": [
+        [
+          "Life Fitness · Insignia Abdominal",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-abdominal"
+        ]
+      ],
+      "note": "胸部滚垫和两侧握柄组成绕 X 轴旋转的摆臂，配重单独分组。",
+      "id": "ab-crunch",
+      "triangles": 22754,
+      "sizeXYZ": [
+        1.26017,
+        1.261,
+        1.4755
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "ab-crunch_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ab_crunch_base"
+        },
+        {
+          "name": "selected",
+          "node": "ab-crunch_selected",
+          "pivot": [
+            0.388584,
+            0.2675,
+            0.401
+          ],
+          "pivotYUp": [
+            0.388584,
+            0.401,
+            -0.2675
+          ],
+          "usdPath": "/MuscleSense/ab_crunch_base/ab_crunch_selected"
+        },
+        {
+          "name": "yoke",
+          "node": "ab-crunch_yoke",
+          "pivot": [
+            -0.264416,
+            0.0045,
+            0.76
+          ],
+          "pivotYUp": [
+            -0.264416,
+            0.76,
+            -0.0045
+          ],
+          "usdPath": "/MuscleSense/ab_crunch_base/ab_crunch_yoke"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/ab-crunch.glb",
+        "usdz": "usdz/ab-crunch.usdz",
+        "render": "../../content/gear-ab-crunch.png"
+      }
+    },
+    {
+      "name": "健腹轮",
+      "angle": 53,
+      "elevation": 21,
+      "refs": [
+        [
+          "Rogue · Ab Wheel",
+          "https://www.roguefitness.com/rogue-ab-wheel"
+        ]
+      ],
+      "note": "转轮绕 X 轴转动，橡胶轮面和轴承独立于固定握把。",
+      "id": "ab-wheel",
+      "triangles": 18528,
+      "sizeXYZ": [
+        0.42061,
+        0.24677,
+        0.241
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "ab-wheel_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ab_wheel_base"
+        },
+        {
+          "name": "wheel",
+          "node": "ab-wheel_wheel",
+          "pivot": [
+            0.0,
+            0.0,
+            0.1205
+          ],
+          "pivotYUp": [
+            0.0,
+            0.1205,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ab_wheel_base/ab_wheel_wheel"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/ab-wheel.glb",
+        "usdz": "usdz/ab-wheel.usdz",
+        "render": "../../content/gear-ab-wheel.png"
+      }
+    },
+    {
+      "name": "健身球",
+      "angle": 30,
+      "elevation": 20,
+      "refs": [
+        [
+          "BLACKROLL · GymBall",
+          "https://www.roguefitness.com/gb/blackroll-gymball-eu"
+        ]
+      ],
+      "note": "球体直径约 65 cm，带防滑环纹与气嘴。",
+      "id": "stability-ball",
+      "triangles": 32784,
+      "sizeXYZ": [
+        0.6515,
+        0.6515,
+        0.654
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "stability-ball_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/stability_ball_base"
+        }
+      ],
+      "category": "臀腿核心",
+      "files": {
+        "glb": "glb/stability-ball.glb",
+        "usdz": "usdz/stability-ball.usdz",
+        "render": "../../content/gear-stability-ball.png"
+      }
+    },
+    {
+      "name": "史密斯机",
+      "angle": 32,
+      "elevation": 16,
+      "refs": [
+        [
+          "Life Fitness · Smith Machine",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-smith-machine"
+        ]
+      ],
+      "note": "杠杆与滑套在同一组件，向上沿 (0, sin 7°, cos 7°) 移动，两侧限位分开。挂钩和配重线为静态示意。",
+      "id": "smith-machine",
+      "triangles": 50059,
+      "sizeXYZ": [
+        2.2086,
+        1.35427,
+        2.36
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "smith-machine_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/smith_machine_base"
+        },
+        {
+          "name": "stop_L",
+          "node": "smith-machine_stop_L",
+          "pivot": [
+            -0.652,
+            -0.342641,
+            0.566
+          ],
+          "pivotYUp": [
+            -0.652,
+            0.566,
+            0.342641
+          ],
+          "usdPath": "/MuscleSense/smith_machine_base/smith_machine_stop_L"
+        },
+        {
+          "name": "stop_R",
+          "node": "smith-machine_stop_R",
+          "pivot": [
+            0.652,
+            -0.342641,
+            0.566
+          ],
+          "pivotYUp": [
+            0.652,
+            0.566,
+            0.342641
+          ],
+          "usdPath": "/MuscleSense/smith_machine_base/smith_machine_stop_R"
+        },
+        {
+          "name": "carriage",
+          "node": "smith-machine_carriage",
+          "pivot": [
+            0.0,
+            -0.336815,
+            1.265
+          ],
+          "pivotYUp": [
+            0.0,
+            1.265,
+            0.336815
+          ],
+          "usdPath": "/MuscleSense/smith_machine_base/smith_machine_carriage"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/smith-machine.glb",
+        "usdz": "usdz/smith-machine.usdz",
+        "render": "../../content/gear-smith-machine.png"
+      }
+    },
+    {
+      "name": "四柱深蹲架",
+      "angle": 34,
+      "elevation": 15,
+      "refs": [
+        [
+          "Rogue · RM-4 Monster Rack 2.0",
+          "https://www.roguefitness.com/rogue-rm-4-bolt-together-monster-rack-2-0"
+        ]
+      ],
+      "note": "四柱带通孔，孔距 50.8 mm。J 钩和安全横梁可分别沿 Z 轴调节，顶端有多握位引体杆。",
+      "id": "power-rack",
+      "triangles": 60755,
+      "sizeXYZ": [
+        1.35861,
+        1.30261,
+        2.2945
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "power-rack_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/power_rack_base"
+        },
+        {
+          "name": "safety_L",
+          "node": "power-rack_safety_L",
+          "pivot": [
+            -0.584,
+            0.004304,
+            0.777
+          ],
+          "pivotYUp": [
+            -0.584,
+            0.777,
+            -0.004304
+          ],
+          "usdPath": "/MuscleSense/power_rack_base/power_rack_safety_L"
+        },
+        {
+          "name": "j_cup_L",
+          "node": "power-rack_j_cup_L",
+          "pivot": [
+            -0.584,
+            -0.579696,
+            1.3324
+          ],
+          "pivotYUp": [
+            -0.584,
+            1.3324,
+            0.579696
+          ],
+          "usdPath": "/MuscleSense/power_rack_base/power_rack_j_cup_L"
+        },
+        {
+          "name": "safety_R",
+          "node": "power-rack_safety_R",
+          "pivot": [
+            0.584,
+            0.004304,
+            0.777
+          ],
+          "pivotYUp": [
+            0.584,
+            0.777,
+            -0.004304
+          ],
+          "usdPath": "/MuscleSense/power_rack_base/power_rack_safety_R"
+        },
+        {
+          "name": "j_cup_R",
+          "node": "power-rack_j_cup_R",
+          "pivot": [
+            0.584,
+            -0.579696,
+            1.3324
+          ],
+          "pivotYUp": [
+            0.584,
+            1.3324,
+            0.579696
+          ],
+          "usdPath": "/MuscleSense/power_rack_base/power_rack_j_cup_R"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/power-rack.glb",
+        "usdz": "usdz/power-rack.usdz",
+        "render": "../../content/gear-power-rack.png"
+      }
+    },
+    {
+      "name": "可调式训练凳",
+      "angle": 58,
+      "elevation": 22,
+      "refs": [
+        [
+          "Rogue · Adjustable Bench 3.0",
+          "https://www.roguefitness.com/rogue-adjustable-bench-3-0"
+        ]
+      ],
+      "note": "初始靠背 40°、坐垫 15°，两处转轴均沿 X。支撑杆是独立组件，改变角度时需同步调整。",
+      "id": "adjustable-bench",
+      "triangles": 16136,
+      "sizeXYZ": [
+        0.622,
+        1.434,
+        1.01421
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "adjustable-bench_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/adjustable_bench_base"
+        },
+        {
+          "name": "backrest",
+          "node": "adjustable-bench_backrest",
+          "pivot": [
+            0.0,
+            -0.234,
+            0.333
+          ],
+          "pivotYUp": [
+            0.0,
+            0.333,
+            0.234
+          ],
+          "usdPath": "/MuscleSense/adjustable_bench_base/adjustable_bench_backrest"
+        },
+        {
+          "name": "support",
+          "node": "adjustable-bench_support",
+          "pivot": [
+            0.0,
+            0.133508,
+            0.6231
+          ],
+          "pivotYUp": [
+            0.0,
+            0.6231,
+            -0.133508
+          ],
+          "usdPath": "/MuscleSense/adjustable_bench_base/adjustable_bench_support"
+        },
+        {
+          "name": "seat",
+          "node": "adjustable-bench_seat",
+          "pivot": [
+            0.0,
+            -0.278,
+            0.333
+          ],
+          "pivotYUp": [
+            0.0,
+            0.333,
+            0.278
+          ],
+          "usdPath": "/MuscleSense/adjustable_bench_base/adjustable_bench_seat"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/adjustable-bench.glb",
+        "usdz": "usdz/adjustable-bench.usdz",
+        "render": "../../content/gear-adjustable-bench.png"
+      }
+    },
+    {
+      "name": "平卧推凳",
+      "angle": 54,
+      "elevation": 24,
+      "refs": [
+        [
+          "Rogue · Flat Utility Bench 2.0",
+          "https://www.roguefitness.com/rogue-flat-utility-bench-2-0"
+        ]
+      ],
+      "note": "水平卧推凳，垫面离地 457 mm。支撑架和底脚经过适配。",
+      "id": "flat-bench",
+      "triangles": 5964,
+      "sizeXYZ": [
+        0.404,
+        1.195,
+        0.457
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "flat-bench_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/flat_bench_base"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/flat-bench.glb",
+        "usdz": "usdz/flat-bench.usdz",
+        "render": "../../content/gear-flat-bench.png"
+      }
+    },
+    {
+      "name": "牧师凳",
+      "angle": 43,
+      "elevation": 19,
+      "refs": [
+        [
+          "Hammer Strength · Seated Arm Curl",
+          "https://www.lifefitness.com/en-us/catalog/strength-training/benches/seated-arm-curl"
+        ]
+      ],
+      "note": "两侧弯举杆支架、48° 托垫和独立高度可调座垫。",
+      "id": "preacher-bench",
+      "triangles": 6856,
+      "sizeXYZ": [
+        0.87934,
+        0.964,
+        1.05184
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "preacher-bench_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/preacher_bench_base"
+        },
+        {
+          "name": "seat",
+          "node": "preacher-bench_seat",
+          "pivot": [
+            0.0,
+            -0.318,
+            0.373
+          ],
+          "pivotYUp": [
+            0.0,
+            0.373,
+            0.318
+          ],
+          "usdPath": "/MuscleSense/preacher_bench_base/preacher_bench_seat"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/preacher-bench.glb",
+        "usdz": "usdz/preacher-bench.usdz",
+        "render": "../../content/gear-preacher-bench.png"
+      }
+    },
+    {
+      "name": "低双杠",
+      "angle": 42,
+      "elevation": 20,
+      "refs": [
+        [
+          "Rogue · Bolt Together Parallette",
+          "https://www.roguefitness.com/rogue-bolt-together-parallette-set"
+        ]
+      ],
+      "note": "双杠握柄沿 Y 方向，单边支架可调距离。",
+      "id": "parallettes",
+      "triangles": 7520,
+      "sizeXYZ": [
+        0.903,
+        0.591,
+        0.363
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "parallettes_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/parallettes_base"
+        },
+        {
+          "name": "right",
+          "node": "parallettes_right",
+          "pivot": [
+            0.255,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.255,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/parallettes_base/parallettes_right"
+        }
+      ],
+      "category": "训练架凳",
+      "files": {
+        "glb": "glb/parallettes.glb",
+        "usdz": "usdz/parallettes.usdz",
+        "render": "../../content/gear-parallettes.png"
+      }
+    },
+    {
+      "name": "六角包胶哑铃",
+      "angle": 44,
+      "elevation": 26,
+      "refs": [
+        [
+          "Rogue · Rubber Hex Dumbbells",
+          "https://www.roguefitness.com/rogue-rubber-hex-dumbbell-sets"
+        ]
+      ],
+      "note": "握把沿 X 轴，手柄中央直径约 35 mm。10 kg 为外观标识。",
+      "id": "hex-dumbbell",
+      "triangles": 7764,
+      "sizeXYZ": [
+        0.30514,
+        0.16453,
+        0.14281
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "hex-dumbbell_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/hex_dumbbell_base"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/hex-dumbbell.glb",
+        "usdz": "usdz/hex-dumbbell.usdz",
+        "render": "../../content/gear-hex-dumbbell.png"
+      }
+    },
+    {
+      "name": "铸铁壶铃",
+      "angle": 24,
+      "elevation": 15,
+      "refs": [
+        [
+          "Rogue · Kettlebells",
+          "https://www.roguefitness.com/rogue-kettlebells"
+        ]
+      ],
+      "note": "提梁中心线沿 X，橙色为提梁根部装饰色圈。",
+      "id": "kettlebell",
+      "triangles": 11592,
+      "sizeXYZ": [
+        0.24191,
+        0.1966,
+        0.294
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "kettlebell_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/kettlebell_base"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/kettlebell.glb",
+        "usdz": "usdz/kettlebell.usdz",
+        "render": "../../content/gear-kettlebell.png"
+      }
+    },
+    {
+      "name": "奥林匹克杠铃",
+      "angle": 46,
+      "elevation": 24,
+      "refs": [
+        [
+          "Rogue · Ohio Bar Stainless Steel",
+          "https://www.roguefitness.com/the-ohio-bar-stainless-steel"
+        ],
+        [
+          "Rogue · Echo Bumper Plates",
+          "https://www.roguefitness.com/gb/rogue-echo-bumper-plates-with-white-text-eu"
+        ]
+      ],
+      "note": "杆身沿 X，套筒与左右两组配重各自独立，可隐藏配重切换为空杆。",
+      "id": "olympic-bar",
+      "triangles": 22472,
+      "sizeXYZ": [
+        2.2026,
+        0.45,
+        0.45
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "olympic-bar_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/olympic_bar_base"
+        },
+        {
+          "name": "sleeve_L",
+          "node": "olympic-bar_sleeve_L",
+          "pivot": [
+            -0.66,
+            0.0,
+            0.225
+          ],
+          "pivotYUp": [
+            -0.66,
+            0.225,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/olympic_bar_base/olympic_bar_sleeve_L"
+        },
+        {
+          "name": "plate_L",
+          "node": "olympic-bar_plate_L",
+          "pivot": [
+            -0.722,
+            0.0,
+            0.225
+          ],
+          "pivotYUp": [
+            -0.722,
+            0.225,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/olympic_bar_base/olympic_bar_plate_L"
+        },
+        {
+          "name": "sleeve_R",
+          "node": "olympic-bar_sleeve_R",
+          "pivot": [
+            0.66,
+            0.0,
+            0.225
+          ],
+          "pivotYUp": [
+            0.66,
+            0.225,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/olympic_bar_base/olympic_bar_sleeve_R"
+        },
+        {
+          "name": "plate_R",
+          "node": "olympic-bar_plate_R",
+          "pivot": [
+            0.722,
+            0.0,
+            0.225
+          ],
+          "pivotYUp": [
+            0.722,
+            0.225,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/olympic_bar_base/olympic_bar_plate_R"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/olympic-bar.glb",
+        "usdz": "usdz/olympic-bar.usdz",
+        "render": "../../content/gear-olympic-bar.png"
+      }
+    },
+    {
+      "name": "EZ 弯举杆",
+      "angle": 38,
+      "elevation": 24,
+      "refs": [
+        [
+          "Rogue · Curl Bar",
+          "https://www.roguefitness.com/rogue-curl-bar"
+        ]
+      ],
+      "note": "沿 X 的弯曲握持段，套筒为独立组件。",
+      "id": "ez-bar",
+      "triangles": 9500,
+      "sizeXYZ": [
+        1.3866,
+        0.0791,
+        0.09594
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "ez-bar_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ez_bar_base"
+        },
+        {
+          "name": "sleeve_L",
+          "node": "ez-bar_sleeve_L",
+          "pivot": [
+            -0.4,
+            0.0,
+            0.049653
+          ],
+          "pivotYUp": [
+            -0.4,
+            0.049653,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ez_bar_base/ez_bar_sleeve_L"
+        },
+        {
+          "name": "sleeve_R",
+          "node": "ez-bar_sleeve_R",
+          "pivot": [
+            0.4,
+            0.0,
+            0.049653
+          ],
+          "pivotYUp": [
+            0.4,
+            0.049653,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/ez_bar_base/ez_bar_sleeve_R"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/ez-bar.glb",
+        "usdz": "usdz/ez-bar.usdz",
+        "render": "../../content/gear-ez-bar.png"
+      }
+    },
+    {
+      "name": "六角硬拉杆",
+      "angle": 30,
+      "elevation": 40,
+      "refs": [
+        [
+          "Rogue · TB-2 Trap Bar",
+          "https://www.roguefitness.com/rogue-tb-2-trap-bar"
+        ]
+      ],
+      "note": "前后开合空间和高低握把按训练姿势预留。",
+      "id": "trap-bar",
+      "triangles": 10544,
+      "sizeXYZ": [
+        2.2506,
+        0.726,
+        0.21415
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "trap-bar_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/trap_bar_base"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/trap-bar.glb",
+        "usdz": "usdz/trap-bar.usdz",
+        "render": "../../content/gear-trap-bar.png"
+      }
+    },
+    {
+      "name": "奥杆杠铃片",
+      "angle": 29,
+      "elevation": 15,
+      "refs": [
+        [
+          "Rogue · Echo Bumper Plates",
+          "https://www.roguefitness.com/gb/rogue-echo-bumper-plates-with-white-text-eu"
+        ]
+      ],
+      "note": "直径 450 mm，中心通孔约 50.5 mm，孔轴沿 Y。",
+      "id": "bumper-plate",
+      "triangles": 6224,
+      "sizeXYZ": [
+        0.45,
+        0.058,
+        0.45
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "bumper-plate_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/bumper_plate_base"
+        }
+      ],
+      "category": "自由重量",
+      "files": {
+        "glb": "glb/bumper-plate.glb",
+        "usdz": "usdz/bumper-plate.usdz",
+        "render": "../../content/gear-bumper-plate.png"
+      }
+    },
+    {
+      "name": "商用电动跑步机",
+      "angle": 48,
+      "elevation": 23,
+      "refs": [
+        [
+          "Life Fitness · Integrity+ Treadmill",
+          "https://www.lifefitness.com/en-us/catalog/cardio/treadmills/integrity-plus"
+        ]
+      ],
+      "note": "显示屏绕横轴调整角度，前后滚筒分别绕 X 轴转动。跑带为静态表面。",
+      "id": "treadmill",
+      "triangles": 27198,
+      "sizeXYZ": [
+        0.89418,
+        2.09491,
+        1.41537
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "treadmill_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/treadmill_base"
+        },
+        {
+          "name": "rear_roller",
+          "node": "treadmill_rear_roller",
+          "pivot": [
+            0.0,
+            -0.960456,
+            0.158
+          ],
+          "pivotYUp": [
+            0.0,
+            0.158,
+            0.960456
+          ],
+          "usdPath": "/MuscleSense/treadmill_base/treadmill_rear_roller"
+        },
+        {
+          "name": "drive_roller",
+          "node": "treadmill_drive_roller",
+          "pivot": [
+            0.0,
+            0.583544,
+            0.158
+          ],
+          "pivotYUp": [
+            0.0,
+            0.158,
+            -0.583544
+          ],
+          "usdPath": "/MuscleSense/treadmill_base/treadmill_drive_roller"
+        },
+        {
+          "name": "display_tilt",
+          "node": "treadmill_display_tilt",
+          "pivot": [
+            0.0,
+            0.581544,
+            1.123
+          ],
+          "pivotYUp": [
+            0.0,
+            1.123,
+            -0.581544
+          ],
+          "usdPath": "/MuscleSense/treadmill_base/treadmill_display_tilt"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/treadmill.glb",
+        "usdz": "usdz/treadmill.usdz",
+        "render": "../../content/gear-treadmill.png"
+      }
+    },
+    {
+      "name": "椭圆机",
+      "angle": 53,
+      "elevation": 17,
+      "refs": [
+        [
+          "Life Fitness · Integrity+ Elliptical",
+          "https://www.lifefitness.com/en-us/catalog/cardio/ellipticals/integrity-cardio-elliptical-cross-trainer"
+        ]
+      ],
+      "note": "踏板与左右摆臂分别成组，飞轮位于机身前方。",
+      "id": "elliptical",
+      "triangles": 27246,
+      "sizeXYZ": [
+        0.68637,
+        2.019,
+        1.69386
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "elliptical_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/elliptical_base"
+        },
+        {
+          "name": "foot_0",
+          "node": "elliptical_foot_0",
+          "pivot": [
+            -0.211,
+            0.4735,
+            0.368
+          ],
+          "pivotYUp": [
+            -0.211,
+            0.368,
+            -0.4735
+          ],
+          "usdPath": "/MuscleSense/elliptical_base/elliptical_foot_0"
+        },
+        {
+          "name": "lever_0",
+          "node": "elliptical_lever_0",
+          "pivot": [
+            -0.278,
+            0.6115,
+            1.077
+          ],
+          "pivotYUp": [
+            -0.278,
+            1.077,
+            -0.6115
+          ],
+          "usdPath": "/MuscleSense/elliptical_base/elliptical_lever_0"
+        },
+        {
+          "name": "foot_2",
+          "node": "elliptical_foot_2",
+          "pivot": [
+            0.211,
+            0.8835,
+            0.368
+          ],
+          "pivotYUp": [
+            0.211,
+            0.368,
+            -0.8835
+          ],
+          "usdPath": "/MuscleSense/elliptical_base/elliptical_foot_2"
+        },
+        {
+          "name": "lever_2",
+          "node": "elliptical_lever_2",
+          "pivot": [
+            0.278,
+            0.6115,
+            1.077
+          ],
+          "pivotYUp": [
+            0.278,
+            1.077,
+            -0.6115
+          ],
+          "usdPath": "/MuscleSense/elliptical_base/elliptical_lever_2"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/elliptical.glb",
+        "usdz": "usdz/elliptical.usdz",
+        "render": "../../content/gear-elliptical.png"
+      }
+    },
+    {
+      "name": "楼梯机",
+      "angle": 33,
+      "elevation": 16,
+      "refs": [
+        [
+          "StairMaster · 8Gx",
+          "https://www.corehandf.com/products/stairmaster-8gx-1"
+        ]
+      ],
+      "note": "四级踏板单独分组，内部链条未建模。",
+      "id": "stairmill",
+      "triangles": 31917,
+      "sizeXYZ": [
+        0.85934,
+        1.417,
+        2.0365
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "stairmill_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/stairmill_base"
+        },
+        {
+          "name": "step_0",
+          "node": "stairmill_step_0",
+          "pivot": [
+            0.0,
+            -0.5555,
+            0.237
+          ],
+          "pivotYUp": [
+            0.0,
+            0.237,
+            0.5555
+          ],
+          "usdPath": "/MuscleSense/stairmill_base/stairmill_step_0"
+        },
+        {
+          "name": "step_1",
+          "node": "stairmill_step_1",
+          "pivot": [
+            0.0,
+            -0.3035,
+            0.432
+          ],
+          "pivotYUp": [
+            0.0,
+            0.432,
+            0.3035
+          ],
+          "usdPath": "/MuscleSense/stairmill_base/stairmill_step_1"
+        },
+        {
+          "name": "step_2",
+          "node": "stairmill_step_2",
+          "pivot": [
+            0.0,
+            -0.0515,
+            0.627
+          ],
+          "pivotYUp": [
+            0.0,
+            0.627,
+            0.0515
+          ],
+          "usdPath": "/MuscleSense/stairmill_base/stairmill_step_2"
+        },
+        {
+          "name": "step_3",
+          "node": "stairmill_step_3",
+          "pivot": [
+            0.0,
+            0.2005,
+            0.822
+          ],
+          "pivotYUp": [
+            0.0,
+            0.822,
+            -0.2005
+          ],
+          "usdPath": "/MuscleSense/stairmill_base/stairmill_step_3"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/stairmill.glb",
+        "usdz": "usdz/stairmill.usdz",
+        "render": "../../content/gear-stairmill.png"
+      }
+    },
+    {
+      "name": "动感单车",
+      "angle": 62,
+      "elevation": 15,
+      "refs": [
+        [
+          "Keiser · M3i Indoor Bike",
+          "https://www.keiser.com/fitness-equipment/cardio-training/m3i-indoor-cycle"
+        ]
+      ],
+      "note": "飞轮和曲柄各有 X 轴转心。脚踏可绕各自轴心转动，需跟随曲柄平移。座管和前把立可沿各自倾角调节。",
+      "id": "spin-bike",
+      "triangles": 32829,
+      "sizeXYZ": [
+        0.615,
+        1.26209,
+        1.21819
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "spin-bike_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base"
+        },
+        {
+          "name": "flywheel",
+          "node": "spin-bike_flywheel",
+          "pivot": [
+            0.0,
+            -0.390046,
+            0.384
+          ],
+          "pivotYUp": [
+            0.0,
+            0.384,
+            0.390046
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_flywheel"
+        },
+        {
+          "name": "seat_post",
+          "node": "spin-bike_seat_post",
+          "pivot": [
+            0.0,
+            -0.183046,
+            0.746
+          ],
+          "pivotYUp": [
+            0.0,
+            0.746,
+            0.183046
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_seat_post"
+        },
+        {
+          "name": "handle_stem",
+          "node": "spin-bike_handle_stem",
+          "pivot": [
+            0.0,
+            0.341954,
+            0.809
+          ],
+          "pivotYUp": [
+            0.0,
+            0.809,
+            -0.341954
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_handle_stem"
+        },
+        {
+          "name": "crank",
+          "node": "spin-bike_crank",
+          "pivot": [
+            0.0,
+            0.005954,
+            0.318
+          ],
+          "pivotYUp": [
+            0.0,
+            0.318,
+            -0.005954
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_crank"
+        },
+        {
+          "name": "pedal_left",
+          "node": "spin-bike_pedal_left",
+          "pivot": [
+            -0.202,
+            -0.113046,
+            0.438
+          ],
+          "pivotYUp": [
+            -0.202,
+            0.438,
+            0.113046
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_pedal_left"
+        },
+        {
+          "name": "pedal_right",
+          "node": "spin-bike_pedal_right",
+          "pivot": [
+            0.202,
+            0.124954,
+            0.198
+          ],
+          "pivotYUp": [
+            0.202,
+            0.198,
+            -0.124954
+          ],
+          "usdPath": "/MuscleSense/spin_bike_base/spin_bike_pedal_right"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/spin-bike.glb",
+        "usdz": "usdz/spin-bike.usdz",
+        "render": "../../content/gear-spin-bike.png"
+      }
+    },
+    {
+      "name": "卧式健身车",
+      "angle": 59,
+      "elevation": 18,
+      "refs": [
+        [
+          "Life Fitness · Integrity+ Lifecycle Recumbent",
+          "https://www.lifefitness.com/en-us/catalog/cardio/bikes-indoor-cycles/integrity-lifecycle-recumbent-bike"
+        ]
+      ],
+      "note": "座椅位置可调，左右曲柄可以分别旋转。",
+      "id": "recumbent-bike",
+      "triangles": 21316,
+      "sizeXYZ": [
+        0.654,
+        1.441,
+        1.27654
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "recumbent-bike_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/recumbent_bike_base"
+        },
+        {
+          "name": "pedal_0",
+          "node": "recumbent-bike_pedal_0",
+          "pivot": [
+            -0.194,
+            0.452,
+            0.316
+          ],
+          "pivotYUp": [
+            -0.194,
+            0.316,
+            -0.452
+          ],
+          "usdPath": "/MuscleSense/recumbent_bike_base/recumbent_bike_pedal_0"
+        },
+        {
+          "name": "pedal_2",
+          "node": "recumbent-bike_pedal_2",
+          "pivot": [
+            0.194,
+            0.452,
+            0.316
+          ],
+          "pivotYUp": [
+            0.194,
+            0.316,
+            -0.452
+          ],
+          "usdPath": "/MuscleSense/recumbent_bike_base/recumbent_bike_pedal_2"
+        },
+        {
+          "name": "seat",
+          "node": "recumbent-bike_seat",
+          "pivot": [
+            0.0,
+            -0.344,
+            0.23
+          ],
+          "pivotYUp": [
+            0.0,
+            0.23,
+            0.344
+          ],
+          "usdPath": "/MuscleSense/recumbent_bike_base/recumbent_bike_seat"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/recumbent-bike.glb",
+        "usdz": "usdz/recumbent-bike.usdz",
+        "render": "../../content/gear-recumbent-bike.png"
+      }
+    },
+    {
+      "name": "风阻划船机",
+      "angle": 56,
+      "elevation": 22,
+      "refs": [
+        [
+          "Concept2 · RowErg",
+          "https://www.concept2.com/ergs/rowerg"
+        ]
+      ],
+      "note": "滑座沿 Y 轴滑动，风轮、风门和仪表支臂可绕 X 轴转动。握把独立，牵引链长度为静态参考。",
+      "id": "rower",
+      "triangles": 48193,
+      "sizeXYZ": [
+        0.615,
+        2.437,
+        1.003
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "rower_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/rower_base"
+        },
+        {
+          "name": "seat_slide",
+          "node": "rower_seat_slide",
+          "pivot": [
+            0.0,
+            -0.4505,
+            0.254
+          ],
+          "pivotYUp": [
+            0.0,
+            0.254,
+            0.4505
+          ],
+          "usdPath": "/MuscleSense/rower_base/rower_seat_slide"
+        },
+        {
+          "name": "air_fan",
+          "node": "rower_air_fan",
+          "pivot": [
+            0.0,
+            0.9795,
+            0.532
+          ],
+          "pivotYUp": [
+            0.0,
+            0.532,
+            -0.9795
+          ],
+          "usdPath": "/MuscleSense/rower_base/rower_air_fan"
+        },
+        {
+          "name": "damper",
+          "node": "rower_damper",
+          "pivot": [
+            0.0,
+            0.9795,
+            0.532
+          ],
+          "pivotYUp": [
+            0.0,
+            0.532,
+            -0.9795
+          ],
+          "usdPath": "/MuscleSense/rower_base/rower_damper"
+        },
+        {
+          "name": "pull_grip",
+          "node": "rower_pull_grip",
+          "pivot": [
+            0.0,
+            0.4305,
+            0.52
+          ],
+          "pivotYUp": [
+            0.0,
+            0.52,
+            -0.4305
+          ],
+          "usdPath": "/MuscleSense/rower_base/rower_pull_grip"
+        },
+        {
+          "name": "monitor_arm",
+          "node": "rower_monitor_arm",
+          "pivot": [
+            0.0,
+            0.8455,
+            0.702
+          ],
+          "pivotYUp": [
+            0.0,
+            0.702,
+            -0.8455
+          ],
+          "usdPath": "/MuscleSense/rower_base/rower_monitor_arm"
+        }
+      ],
+      "category": "有氧器械",
+      "files": {
+        "glb": "glb/rower.glb",
+        "usdz": "usdz/rower.usdz",
+        "render": "../../content/gear-rower.png"
+      }
+    },
+    {
+      "name": "橡胶药球",
+      "angle": 33,
+      "elevation": 21,
+      "refs": [
+        [
+          "Rogue · Rubber Medicine Ball",
+          "https://www.roguefitness.com/rogue-rubber-medicine-ball"
+        ]
+      ],
+      "note": "手持实心训练球，重量数字为标识。",
+      "id": "medicine-ball",
+      "triangles": 9560,
+      "sizeXYZ": [
+        0.24534,
+        0.24534,
+        0.242
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "medicine-ball_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/medicine_ball_base"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/medicine-ball.glb",
+        "usdz": "usdz/medicine-ball.usdz",
+        "render": "../../content/gear-medicine-ball.png"
+      }
+    },
+    {
+      "name": "三面跳箱",
+      "angle": 32,
+      "elevation": 22,
+      "refs": [
+        [
+          "Rogue · Flat Pack Games Box",
+          "https://www.roguefitness.com/rogue-flat-pack-games-box"
+        ]
+      ],
+      "note": "参考三种摆放尺寸，外层改为软包和提带。当前高度约 51 cm。",
+      "id": "plyo-box",
+      "triangles": 8969,
+      "sizeXYZ": [
+        0.765,
+        0.658,
+        0.509
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "plyo-box_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/plyo_box_base"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/plyo-box.glb",
+        "usdz": "usdz/plyo-box.usdz",
+        "render": "../../content/gear-plyo-box.png"
+      }
+    },
+    {
+      "name": "可调健身踏板",
+      "angle": 33,
+      "elevation": 27,
+      "refs": [
+        [
+          "Reebok · Step",
+          "https://www.reebokfitness.info/platforms-catalogue/reebok-step"
+        ]
+      ],
+      "note": "踏面高度 200 mm，左右支脚分别成组。调节高度时需要手动对齐踏面。",
+      "id": "step-platform",
+      "triangles": 14940,
+      "sizeXYZ": [
+        1.02,
+        0.387,
+        0.2
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "step-platform_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/step_platform_base"
+        },
+        {
+          "name": "riser_L",
+          "node": "step-platform_riser_L",
+          "pivot": [
+            -0.379,
+            0.0,
+            0.025
+          ],
+          "pivotYUp": [
+            -0.379,
+            0.025,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/step_platform_base/step_platform_riser_L"
+        },
+        {
+          "name": "riser_R",
+          "node": "step-platform_riser_R",
+          "pivot": [
+            0.379,
+            0.0,
+            0.025
+          ],
+          "pivotYUp": [
+            0.379,
+            0.025,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/step_platform_base/step_platform_riser_R"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/step-platform.glb",
+        "usdz": "usdz/step-platform.usdz",
+        "render": "../../content/gear-step-platform.png"
+      }
+    },
+    {
+      "name": "环形弹力带",
+      "angle": 20,
+      "elevation": 36,
+      "refs": [
+        [
+          "Rogue · Shorty Monster Bands",
+          "https://www.roguefitness.com/rogue-shorty-monster-bands"
+        ]
+      ],
+      "note": "未拉伸状态的示意几何，动作中按大腿位置变形。",
+      "id": "mini-band",
+      "triangles": 3672,
+      "sizeXYZ": [
+        0.1988,
+        0.199,
+        0.05
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "mini-band_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/mini_band_base"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/mini-band.glb",
+        "usdz": "usdz/mini-band.usdz",
+        "render": "../../content/gear-mini-band.png"
+      }
+    },
+    {
+      "name": "防滑训练垫",
+      "angle": 50,
+      "elevation": 41,
+      "refs": [
+        [
+          "Manduka · PRO 6 mm",
+          "https://www.manduka.com/products/manduka-pro-yoga-mat"
+        ]
+      ],
+      "note": "展开长 1.8 m、宽 0.66 m、厚 6 mm，长轴沿 Y。",
+      "id": "training-mat",
+      "triangles": 7955,
+      "sizeXYZ": [
+        0.66,
+        1.8,
+        0.0065
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "training-mat_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/training_mat_base"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/training-mat.glb",
+        "usdz": "usdz/training-mat.usdz",
+        "render": "../../content/gear-training-mat.png"
+      }
+    },
+    {
+      "name": "泡沫轴",
+      "angle": 44,
+      "elevation": 24,
+      "refs": [
+        [
+          "Rogue · Foam Rollers",
+          "https://www.roguefitness.com/rogue-usa-foam-rollers"
+        ]
+      ],
+      "note": "滚动轴向与 X 平行，表面为凸条。",
+      "id": "foam-roller",
+      "triangles": 18936,
+      "sizeXYZ": [
+        0.458,
+        0.15838,
+        0.159
+      ],
+      "parts": [
+        {
+          "name": "base",
+          "node": "foam-roller_base",
+          "pivot": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivotYUp": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "usdPath": "/MuscleSense/foam_roller_base"
+        }
+      ],
+      "category": "功能训练",
+      "files": {
+        "glb": "glb/foam-roller.glb",
+        "usdz": "usdz/foam-roller.usdz",
+        "render": "../../content/gear-foam-roller.png"
+      }
+    }
+  ]
+}

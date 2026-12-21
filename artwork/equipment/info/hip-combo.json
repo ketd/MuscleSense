@@ -1,0 +1,84 @@
+{
+  "name": "髋外展内收机",
+  "angle": 38,
+  "elevation": 24,
+  "refs": [
+    [
+      "Life Fitness · Axiom Hip Abductor / Adductor",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-hip-abductor-adductor"
+    ]
+  ],
+  "note": "双腿摆臂绕独立竖轴开合。膝垫在内收和外展模式间翻转，活动配重独立分组。",
+  "id": "hip-combo",
+  "triangles": 30540,
+  "sizeXYZ": [
+    1.1015,
+    1.523,
+    1.482
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "hip-combo_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "selector",
+      "node": "hip-combo_selector",
+      "pivot": [
+        -0.42575,
+        0.3665,
+        0.618
+      ]
+    },
+    {
+      "name": "back_slider",
+      "node": "hip-combo_back_slider",
+      "pivot": [
+        0.10825,
+        0.4505,
+        0.409
+      ]
+    },
+    {
+      "name": "swing_L",
+      "node": "hip-combo_swing_L",
+      "pivot": [
+        0.02025,
+        0.2445,
+        0.37
+      ]
+    },
+    {
+      "name": "pad_L",
+      "node": "hip-combo_pad_L",
+      "pivot": [
+        -0.02375,
+        -0.1305,
+        0.391
+      ]
+    },
+    {
+      "name": "swing_R",
+      "node": "hip-combo_swing_R",
+      "pivot": [
+        0.19625,
+        0.2445,
+        0.37
+      ]
+    },
+    {
+      "name": "pad_R",
+      "node": "hip-combo_pad_R",
+      "pivot": [
+        0.24025,
+        -0.1305,
+        0.391
+      ]
+    }
+  ]
+}

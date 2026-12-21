@@ -1,0 +1,57 @@
+{
+  "name": "卧式健身车",
+  "angle": 59,
+  "elevation": 18,
+  "refs": [
+    [
+      "Life Fitness · Integrity+ Lifecycle Recumbent",
+      "https://www.lifefitness.com/en-us/catalog/cardio/bikes-indoor-cycles/integrity-lifecycle-recumbent-bike"
+    ]
+  ],
+  "note": "座椅位置可调，左右曲柄可以分别旋转。",
+  "id": "recumbent-bike",
+  "triangles": 21316,
+  "sizeXYZ": [
+    0.654,
+    1.441,
+    1.27654
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "recumbent-bike_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "pedal_0",
+      "node": "recumbent-bike_pedal_0",
+      "pivot": [
+        -0.194,
+        0.452,
+        0.316
+      ]
+    },
+    {
+      "name": "pedal_2",
+      "node": "recumbent-bike_pedal_2",
+      "pivot": [
+        0.194,
+        0.452,
+        0.316
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "recumbent-bike_seat",
+      "pivot": [
+        0.0,
+        -0.344,
+        0.23
+      ]
+    }
+  ]
+}

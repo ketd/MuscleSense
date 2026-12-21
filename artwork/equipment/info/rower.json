@@ -1,0 +1,75 @@
+{
+  "name": "风阻划船机",
+  "angle": 56,
+  "elevation": 22,
+  "refs": [
+    [
+      "Concept2 · RowErg",
+      "https://www.concept2.com/ergs/rowerg"
+    ]
+  ],
+  "note": "滑座沿 Y 轴滑动，风轮、风门和仪表支臂可绕 X 轴转动。握把独立，牵引链长度为静态参考。",
+  "id": "rower",
+  "triangles": 48193,
+  "sizeXYZ": [
+    0.615,
+    2.437,
+    1.003
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "rower_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "seat_slide",
+      "node": "rower_seat_slide",
+      "pivot": [
+        0.0,
+        -0.4505,
+        0.254
+      ]
+    },
+    {
+      "name": "air_fan",
+      "node": "rower_air_fan",
+      "pivot": [
+        0.0,
+        0.9795,
+        0.532
+      ]
+    },
+    {
+      "name": "damper",
+      "node": "rower_damper",
+      "pivot": [
+        0.0,
+        0.9795,
+        0.532
+      ]
+    },
+    {
+      "name": "pull_grip",
+      "node": "rower_pull_grip",
+      "pivot": [
+        0.0,
+        0.4305,
+        0.52
+      ]
+    },
+    {
+      "name": "monitor_arm",
+      "node": "rower_monitor_arm",
+      "pivot": [
+        0.0,
+        0.8455,
+        0.702
+      ]
+    }
+  ]
+}

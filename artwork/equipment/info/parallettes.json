@@ -1,0 +1,39 @@
+{
+  "name": "低双杠",
+  "angle": 42,
+  "elevation": 20,
+  "refs": [
+    [
+      "Rogue · Bolt Together Parallette",
+      "https://www.roguefitness.com/rogue-bolt-together-parallette-set"
+    ]
+  ],
+  "note": "双杠握柄沿 Y 方向，单边支架可调距离。",
+  "id": "parallettes",
+  "triangles": 7520,
+  "sizeXYZ": [
+    0.903,
+    0.591,
+    0.363
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "parallettes_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right",
+      "node": "parallettes_right",
+      "pivot": [
+        0.255,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

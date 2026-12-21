@@ -1,0 +1,75 @@
+{
+  "name": "坐姿划船机",
+  "angle": 49,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Row",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-row"
+    ]
+  ],
+  "note": "带可调胸托和两种握把，双臂绕低位横轴拉向躯干。",
+  "id": "seated-row",
+  "triangles": 32217,
+  "sizeXYZ": [
+    1.59445,
+    1.612,
+    1.4855
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "seated-row_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "seated-row_weights",
+      "pivot": [
+        -0.560345,
+        0.5605,
+        0.639
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "seated-row_seat",
+      "pivot": [
+        0.252655,
+        0.1195,
+        0.315
+      ]
+    },
+    {
+      "name": "chest",
+      "node": "seated-row_chest",
+      "pivot": [
+        0.252655,
+        -0.0265,
+        0.912
+      ]
+    },
+    {
+      "name": "arm_L",
+      "node": "seated-row_arm_L",
+      "pivot": [
+        -0.170345,
+        -0.2405,
+        0.219
+      ]
+    },
+    {
+      "name": "arm_R",
+      "node": "seated-row_arm_R",
+      "pivot": [
+        0.675655,
+        -0.2405,
+        0.219
+      ]
+    }
+  ]
+}

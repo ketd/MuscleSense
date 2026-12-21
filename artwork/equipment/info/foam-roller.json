@@ -1,0 +1,30 @@
+{
+  "name": "泡沫轴",
+  "angle": 44,
+  "elevation": 24,
+  "refs": [
+    [
+      "Rogue · Foam Rollers",
+      "https://www.roguefitness.com/rogue-usa-foam-rollers"
+    ]
+  ],
+  "note": "滚动轴向与 X 平行，表面为凸条。",
+  "id": "foam-roller",
+  "triangles": 18936,
+  "sizeXYZ": [
+    0.458,
+    0.15838,
+    0.159
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "foam-roller_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

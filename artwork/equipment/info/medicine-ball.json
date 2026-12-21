@@ -1,0 +1,30 @@
+{
+  "name": "橡胶药球",
+  "angle": 33,
+  "elevation": 21,
+  "refs": [
+    [
+      "Rogue · Rubber Medicine Ball",
+      "https://www.roguefitness.com/rogue-rubber-medicine-ball"
+    ]
+  ],
+  "note": "手持实心训练球，重量数字为标识。",
+  "id": "medicine-ball",
+  "triangles": 9560,
+  "sizeXYZ": [
+    0.24534,
+    0.24534,
+    0.242
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "medicine-ball_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

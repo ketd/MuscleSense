@@ -1,0 +1,66 @@
+{
+  "name": "楼梯机",
+  "angle": 33,
+  "elevation": 16,
+  "refs": [
+    [
+      "StairMaster · 8Gx",
+      "https://www.corehandf.com/products/stairmaster-8gx-1"
+    ]
+  ],
+  "note": "四级踏板单独分组，内部链条未建模。",
+  "id": "stairmill",
+  "triangles": 31917,
+  "sizeXYZ": [
+    0.85934,
+    1.417,
+    2.0365
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "stairmill_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "step_0",
+      "node": "stairmill_step_0",
+      "pivot": [
+        0.0,
+        -0.5555,
+        0.237
+      ]
+    },
+    {
+      "name": "step_1",
+      "node": "stairmill_step_1",
+      "pivot": [
+        0.0,
+        -0.3035,
+        0.432
+      ]
+    },
+    {
+      "name": "step_2",
+      "node": "stairmill_step_2",
+      "pivot": [
+        0.0,
+        -0.0515,
+        0.627
+      ]
+    },
+    {
+      "name": "step_3",
+      "node": "stairmill_step_3",
+      "pivot": [
+        0.0,
+        0.2005,
+        0.822
+      ]
+    }
+  ]
+}

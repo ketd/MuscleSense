@@ -1,0 +1,57 @@
+{
+  "name": "史密斯机",
+  "angle": 32,
+  "elevation": 16,
+  "refs": [
+    [
+      "Life Fitness · Smith Machine",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-smith-machine"
+    ]
+  ],
+  "note": "杠杆与滑套在同一组件，向上沿 (0, sin 7°, cos 7°) 移动，两侧限位分开。挂钩和配重线为静态示意。",
+  "id": "smith-machine",
+  "triangles": 50059,
+  "sizeXYZ": [
+    2.2086,
+    1.35427,
+    2.36
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "smith-machine_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "stop_L",
+      "node": "smith-machine_stop_L",
+      "pivot": [
+        -0.652,
+        -0.342641,
+        0.566
+      ]
+    },
+    {
+      "name": "stop_R",
+      "node": "smith-machine_stop_R",
+      "pivot": [
+        0.652,
+        -0.342641,
+        0.566
+      ]
+    },
+    {
+      "name": "carriage",
+      "node": "smith-machine_carriage",
+      "pivot": [
+        0.0,
+        -0.336815,
+        1.265
+      ]
+    }
+  ]
+}

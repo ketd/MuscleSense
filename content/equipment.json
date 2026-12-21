@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "chest-press",
+    "name": "坐姿推胸机",
+    "aliases": [
+      "推胸机",
+      "坐姿卧推机",
+      "Chest press"
+    ],
+    "muscles": "胸大肌、肱三头肌",
+    "setup": "调节座高，使握把处于胸部中段。",
+    "tip": "双侧同步向前推，保持背部贴垫。",
+    "category": "胸肩训练",
+    "sizeMm": [
+      1491,
+      967,
+      1486
+    ],
+    "exercises": [
+      "chest-press"
+    ],
+    "source": "https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series-chest-press"
+  },
+  {
+    "id": "pec-deck",
+    "name": "蝴蝶夹胸机",
+    "aliases": [
+      "蝴蝶机",
+      "反向飞鸟机",
+      "Pec Deck",
+      "Rear Delt Fly"
+    ],
+    "muscles": "胸大肌、三角肌后束",
+    "setup": "先选择夹胸或反向飞鸟档位，调整两侧起始角。坐稳后握把与肩大致同高。",
+    "tip": "夹胸时背靠垫，反向飞鸟时胸贴垫。两侧对称移动，手肘微弯。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-pectoral-fly-rear-deltoid",
+    "category": "胸肩训练",
+    "sizeMm": [
+      1935,
+      1744,
+      2019
+    ],
+    "exercises": [
+      "pec-deck",
+      "reverse-pec-deck"
+    ]
+  },
+  {
+    "id": "shoulder-press",
+    "name": "坐姿推肩机",
+    "aliases": [
+      "肩推机",
+      "肩上推举机",
+      "Shoulder Press"
+    ],
+    "muscles": "三角肌、肱三头肌",
+    "setup": "调节坐垫，让起始握把位于肩部稍上方。双脚踩实，背部贴住靠背。",
+    "tip": "保持腕部平直，向上推时避免过度挺腰。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-shoulder-press",
+    "category": "胸肩训练",
+    "sizeMm": [
+      1629,
+      1644,
+      1500
+    ],
+    "exercises": [
+      "shoulder-press"
+    ]
+  },
+  {
+    "id": "lateral-machine",
+    "name": "侧平举机",
+    "aliases": [
+      "器械侧平举",
+      "三角肌训练器",
+      "Lateral Raise"
+    ],
+    "muscles": "三角肌中束、冈上肌",
+    "setup": "调节座椅，使肩部与器械转轴大致齐平，让软垫支撑上臂外侧。",
+    "tip": "肘部向两侧抬至接近肩高，再缓慢放回。避免耸肩。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-lateral-raise",
+    "category": "胸肩训练",
+    "sizeMm": [
+      1508,
+      1338,
+      1476
+    ],
+    "exercises": [
+      "lateral-machine"
+    ]
+  },
+  {
+    "id": "dip-station",
+    "name": "双杠臂屈伸架",
+    "aliases": [
+      "双杠",
+      "屈伸架",
+      "平行杠",
+      "Dip Station"
+    ],
+    "muscles": "肱三头肌、胸大肌、三角肌前束",
+    "setup": "踏上两侧踏板握稳双杠，先确认双臂能控制身体重量，再让双脚离开踏板。",
+    "tip": "避免肩膀向耳朵耸起。难以稳定支撑时可改用辅助器械。",
+    "source": "https://bodysolid.com/body-solid-dip-station",
+    "category": "胸肩训练",
+    "sizeMm": [
+      695,
+      964,
+      1342
+    ],
+    "exercises": [
+      "dip"
+    ]
+  },
+  {
+    "id": "assisted-chin-dip",
+    "name": "助力引体双杠机",
+    "aliases": [
+      "助力引体机",
+      "辅助引体向上",
+      "双杠臂屈伸机",
+      "Assisted Dip Chin"
+    ],
+    "muscles": "背阔肌、肱二头肌、肱三头肌、胸大肌",
+    "setup": "先选助力，再扶稳固定把手踩上踏步。将双膝置于助力垫中间，控制垫面移动。",
+    "tip": "此类设备选中的配重越大通常助力越多。上下器械时握紧固定支撑，避免跪垫突然回弹。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-assist-dip-chin",
+    "category": "胸肩训练",
+    "sizeMm": [
+      1664,
+      1650,
+      2195
+    ],
+    "exercises": [
+      "assisted-pull-up",
+      "assisted-dip"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "高位下拉机",
+    "aliases": [
+      "高拉背",
+      "下拉机",
+      "Lat Pulldown"
+    ],
+    "muscles": "背阔肌、大圆肌、肱二头肌",
+    "setup": "压腿垫贴合大腿，双脚踩稳。握杆时注意左右对称。",
+    "tip": "拉向胸前，避免把杆拉到颈后。下方另有低位把手。",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1185,
+      1896,
+      2156
+    ],
+    "exercises": [
+      "lat-pulldown"
+    ],
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-lat-pulldown-low-row"
+  },
+  {
+    "id": "seated-row",
+    "name": "坐姿划船机",
+    "aliases": [
+      "胸托划船机",
+      "器械划船",
+      "Seated Row"
+    ],
+    "muscles": "背阔肌、菱形肌、肱二头肌",
+    "setup": "调整胸托与座椅，双脚踩实，双手能在胸部前方握住把手。",
+    "tip": "胸部保持接触支撑垫，用手肘带动把手向肋部靠近。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-row",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1594,
+      1612,
+      1486
+    ],
+    "exercises": [
+      "seated-row"
+    ]
+  },
+  {
+    "id": "low-row",
+    "name": "低位划船机",
+    "aliases": [
+      "坐姿划船器",
+      "低拉机",
+      "坐姿绳索划船",
+      "Seated Cable Row"
+    ],
+    "muscles": "背阔肌、菱形肌、肱二头肌",
+    "setup": "坐稳并踩实双侧脚踏，调整坐姿，使双臂伸出时膝盖仍微弯。",
+    "tip": "把手朝腹部拉，避免前后摆动身体或耸肩。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-row",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1301,
+      1857,
+      1706
+    ],
+    "exercises": [
+      "seated-cable-row"
+    ]
+  },
+  {
+    "id": "cable-column",
+    "name": "单柱拉力器",
+    "aliases": [
+      "单滑轮拉力器",
+      "可调滑轮",
+      "绳索训练器",
+      "Cable Column"
+    ],
+    "muscles": "肱三头肌、肱二头肌",
+    "setup": "将滑轮升到头顶上方可练下压，降到底部可练弯举。确认滑座和配重插销已锁定。",
+    "tip": "先确认绳索能顺畅滑动，用身体稳定控制拉杆回程。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-cable-column",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1447,
+      1400,
+      2336
+    ],
+    "exercises": [
+      "cable-pushdown",
+      "cable-curl"
+    ]
+  },
+  {
+    "id": "functional-trainer",
+    "name": "双滑轮龙门架",
+    "aliases": [
+      "龙门架",
+      "绳索夹胸",
+      "大飞鸟",
+      "Cable crossover"
+    ],
+    "muscles": "胸大肌、三角肌及其他肌群",
+    "setup": "调整滑座，检查两侧插销和扣环。若做对称动作，两边高度和重量应一致。",
+    "tip": "夹胸教程采用加宽机架，站位需给拉索和前臂留出空间。",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1526,
+      1055,
+      2063
+    ],
+    "exercises": [
+      "cable-fly"
+    ],
+    "source": "https://repfitness.com/products/arcadia-functional-trainer"
+  },
+  {
+    "id": "preacher-machine",
+    "name": "固定配重弯举机",
+    "aliases": [
+      "肱二头肌训练器",
+      "坐姿弯举机",
+      "Biceps Curl"
+    ],
+    "muscles": "肱二头肌、肱肌",
+    "setup": "调节坐垫至上臂贴在斜垫上、肘部接近转轴，双手掌心向上握把。",
+    "tip": "让上臂保持贴垫，通过屈肘带动握把，避免后仰借力。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-biceps-curl",
+    "category": "背臂拉索",
+    "sizeMm": [
+      1586,
+      1599,
+      1476
+    ],
+    "exercises": [
+      "preacher-machine"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "45° 倒蹬机",
+    "aliases": [
+      "腿举机",
+      "倒蹬机",
+      "蹬腿机",
+      "斜蹬机",
+      "Leg press"
+    ],
+    "muscles": "股四头肌、臀大肌",
+    "setup": "先找到安全限位和解锁机构，再调整靠背与脚的位置。",
+    "tip": "控制滑车回落，臀部保持贴垫，结束时先锁稳滑车。",
+    "category": "下肢力量",
+    "sizeMm": [
+      1634,
+      2364,
+      1461
+    ],
+    "exercises": [
+      "leg-press"
+    ],
+    "source": "https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/plate-loaded-linear-leg-press"
+  },
+  {
+    "id": "hack-squat",
+    "name": "哈克深蹲机",
+    "aliases": [
+      "哈克机",
+      "斜板深蹲",
+      "Hack Squat"
+    ],
+    "muscles": "股四头肌、臀大肌",
+    "setup": "先确认安全挡位，背部贴靠垫，双肩置于肩垫下。双脚在踏板上稳定站好。",
+    "tip": "屈髋屈膝，让膝盖沿脚尖方向移动。整脚推起，避免猛伸锁膝。",
+    "source": "https://www.puregym.com/exercises/legs/quad-exercises/squats/hack-squat/",
+    "category": "下肢力量",
+    "sizeMm": [
+      1528,
+      2105,
+      1606
+    ],
+    "exercises": []
+  },
+  {
+    "id": "leg-extension",
+    "name": "坐姿腿屈伸机",
+    "aliases": [
+      "腿屈伸机",
+      "腿伸展机",
+      "踢腿机",
+      "Leg extension"
+    ],
+    "muscles": "股四头肌",
+    "setup": "膝关节对准侧面转轴，滚垫贴在脚踝上方的小腿前侧。",
+    "tip": "屈伸时保持大腿和臀部贴着坐垫。",
+    "category": "下肢力量",
+    "sizeMm": [
+      1084,
+      1526,
+      1481
+    ],
+    "exercises": [
+      "leg-extension"
+    ],
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-extension"
+  },
+  {
+    "id": "leg-curl",
+    "name": "俯卧腿弯举机",
+    "aliases": [
+      "趴姿腿弯举",
+      "腿弯举机",
+      "Lying leg curl"
+    ],
+    "muscles": "腘绳肌、腓肠肌",
+    "setup": "膝盖略超过垫沿，膝侧对准轴心，滚垫贴脚踝后上方。",
+    "tip": "屈膝上拉时髋部别离开垫面。",
+    "category": "下肢力量",
+    "sizeMm": [
+      1086,
+      1640,
+      1481
+    ],
+    "exercises": [
+      "leg-curl"
+    ],
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-curl"
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "坐姿腿弯举机",
+    "aliases": [
+      "坐式屈腿机",
+      "坐姿屈膝",
+      "腿后侧机",
+      "Seated Leg Curl"
+    ],
+    "muscles": "腘绳肌、腓肠肌",
+    "setup": "调节靠背，让膝盖略过座垫前缘并对准转轴。小腿滚垫置于踝后上方，再固定大腿压垫。",
+    "tip": "背和臀部保持贴垫，脚跟向下向后收。伸膝时慢放，避免弹回。",
+    "source": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/seated-leg-curl/",
+    "category": "下肢力量",
+    "sizeMm": [
+      1127,
+      1541,
+      1482
+    ],
+    "exercises": [
+      "seated-leg-curl"
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "坐姿提踵机",
+    "aliases": [
+      "坐式提踵",
+      "坐姿小腿训练器",
+      "练小腿",
+      "Seated Calf Raise"
+    ],
+    "muscles": "比目鱼肌、腓肠肌",
+    "setup": "前脚掌踩稳踏板，脚跟悬空。膝垫贴住膝盖上方的大腿，按器械说明操作安全挡杆。",
+    "tip": "保持膝盖弯曲，靠脚踝屈伸带动杠杆。结束后先挂回挡杆。",
+    "source": "https://www.muscleandstrength.com/exercises/seated-calf-raise.html",
+    "category": "下肢力量",
+    "sizeMm": [
+      814,
+      1336,
+      916
+    ],
+    "exercises": [
+      "seated-calf-raise"
+    ]
+  },
+  {
+    "id": "hip-combo",
+    "name": "髋外展内收机",
+    "aliases": [
+      "大腿内外侧机",
+      "髋外展机",
+      "髋内收机",
+      "夹腿机",
+      "开合腿机",
+      "Hip Abductor Adductor"
+    ],
+    "muscles": "臀中肌、臀小肌、大腿内收肌群",
+    "setup": "确认模式后再坐稳。做外展时靠垫在膝外侧，做内收时靠垫在膝内侧。双脚放到脚托上。",
+    "tip": "扶住两侧握把，背靠支撑垫。只在能控制的幅度内开合，回程时避免配重撞击。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-hip-abductor-adductor",
+    "category": "臀腿核心",
+    "sizeMm": [
+      1102,
+      1523,
+      1482
+    ],
+    "exercises": [
+      "hip-abduction",
+      "hip-adduction"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "臀推机",
+    "aliases": [
+      "臀冲机",
+      "臀桥机",
+      "Hip Thrust",
+      "Glute Drive"
+    ],
+    "muscles": "臀大肌、腘绳肌",
+    "setup": "背部贴合支撑垫，髋垫落在髋部，双脚稳踩防滑踏板。先确认固定装置和解锁方式。",
+    "tip": "脚跟持续压住踏板，收紧臀部抬髋。避免用腰向上顶。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive",
+    "category": "臀腿核心",
+    "sizeMm": [
+      1470,
+      1638,
+      713
+    ],
+    "exercises": [
+      "hip-thrust"
+    ]
+  },
+  {
+    "id": "roman-chair",
+    "name": "45° 罗马椅",
+    "aliases": [
+      "罗马凳",
+      "背伸凳",
+      "山羊挺身",
+      "Back Extension",
+      "Hyperextension"
+    ],
+    "muscles": "臀大肌、腘绳肌、竖脊肌",
+    "setup": "调整前垫支撑大腿上端，给髋部留出折叠空间。踩实踏板，踝部靠住滚垫。",
+    "tip": "髋部折叠带动躯干下降，背部保持稳定。回到躯干与腿接近一条直线即可。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-back-extension",
+    "category": "臀腿核心",
+    "sizeMm": [
+      725,
+      1444,
+      1180
+    ],
+    "exercises": [
+      "back-extension"
+    ]
+  },
+  {
+    "id": "ab-crunch",
+    "name": "坐姿卷腹机",
+    "aliases": [
+      "腹肌训练器",
+      "坐姿腹肌机",
+      "Abdominal Crunch"
+    ],
+    "muscles": "腹直肌、腹外斜肌",
+    "setup": "调整座高，让滚垫贴在胸部中段，双脚踩稳下方踏板。",
+    "tip": "呼气收腹，胸廓向骨盆靠近。手臂仅用于扶稳握把。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-abdominal",
+    "category": "臀腿核心",
+    "sizeMm": [
+      1260,
+      1261,
+      1476
+    ],
+    "exercises": [
+      "ab-crunch"
+    ]
+  },
+  {
+    "id": "ab-wheel",
+    "name": "健腹轮",
+    "aliases": [
+      "腹肌轮",
+      "滚腹轮",
+      "Ab Wheel",
+      "Ab Roller"
+    ],
+    "muscles": "腹直肌、腹外斜肌",
+    "setup": "选择平整防滑的地面，跪姿握住两侧手柄，先让轮轴位于肩部下方。",
+    "tip": "收紧躯干，只向前滚到能保持腰背稳定的位置。",
+    "source": "https://www.roguefitness.com/rogue-ab-wheel",
+    "category": "臀腿核心",
+    "sizeMm": [
+      421,
+      247,
+      241
+    ],
+    "exercises": [
+      "ab-rollout"
+    ]
+  },
+  {
+    "id": "stability-ball",
+    "name": "健身球",
+    "aliases": [
+      "瑞士球",
+      "瑜伽球",
+      "Swiss ball"
+    ],
+    "muscles": "核心、臀部、腘绳肌",
+    "setup": "确认球体表面完好，按说明充气，清空四周障碍物。",
+    "tip": "模型直径约 65 厘米，选择尺寸时以实际动作和体型为准。",
+    "category": "臀腿核心",
+    "sizeMm": [
+      652,
+      652,
+      654
+    ],
+    "exercises": [],
+    "source": "https://www.roguefitness.com/gb/blackroll-gymball-eu"
+  },
+  {
+    "id": "smith-machine",
+    "name": "史密斯机",
+    "aliases": [
+      "史密斯架",
+      "史密斯",
+      "Smith machine"
+    ],
+    "muscles": "随动作变化",
+    "setup": "先确认导轨倾斜方向、挂钩转向和安全限位。",
+    "tip": "沿导轨试走空杆轨迹，结束时确认双侧都已挂牢。",
+    "category": "训练架凳",
+    "sizeMm": [
+      2209,
+      1354,
+      2360
+    ],
+    "exercises": [
+      "smith-shrug"
+    ],
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-smith-machine"
+  },
+  {
+    "id": "power-rack",
+    "name": "四柱深蹲架",
+    "aliases": [
+      "力量架",
+      "深蹲架",
+      "引体架",
+      "Power rack"
+    ],
+    "muscles": "随动作变化",
+    "setup": "左右挂钩调到相同高度，先用空杆核对安全横梁的高度和卡销。",
+    "tip": "使用顶部引体杆前确认机架固定，检查头顶和脚下的活动空间。",
+    "category": "训练架凳",
+    "sizeMm": [
+      1359,
+      1303,
+      2294
+    ],
+    "exercises": [
+      "pull-up",
+      "chin-up"
+    ],
+    "source": "https://www.roguefitness.com/rogue-rm-4-bolt-together-monster-rack-2-0"
+  },
+  {
+    "id": "adjustable-bench",
+    "name": "可调式训练凳",
+    "aliases": [
+      "上斜凳",
+      "训练凳",
+      "哑铃凳",
+      "Incline Bench"
+    ],
+    "muscles": "胸大肌、三角肌前束",
+    "setup": "调整靠背和座垫角度，确认支撑杆完全进入卡槽。",
+    "tip": "头、上背和臀部保持支撑。上斜卧推示范使用约 40° 的靠背。",
+    "category": "训练架凳",
+    "sizeMm": [
+      622,
+      1434,
+      1014
+    ],
+    "exercises": [
+      "incline-press"
+    ],
+    "source": "https://www.roguefitness.com/rogue-adjustable-bench-3-0"
+  },
+  {
+    "id": "flat-bench",
+    "name": "平卧推凳",
+    "aliases": [
+      "平凳",
+      "卧推凳",
+      "Flat bench"
+    ],
+    "muscles": "胸大肌、肱三头肌",
+    "setup": "检查支脚与地面贴合，躺下时让头部和上背有足够支撑。",
+    "tip": "双脚稳定踩地，推举过程中保持臀部贴凳。",
+    "category": "训练架凳",
+    "sizeMm": [
+      404,
+      1195,
+      457
+    ],
+    "exercises": [
+      "flat-press",
+      "dumbbell-fly",
+      "skullcrusher"
+    ],
+    "source": "https://www.roguefitness.com/rogue-flat-utility-bench-2-0"
+  },
+  {
+    "id": "preacher-bench",
+    "name": "牧师凳",
+    "aliases": [
+      "斜托弯举凳",
+      "斯科特凳",
+      "牧师椅",
+      "Preacher Curl Bench"
+    ],
+    "muscles": "肱二头肌、肱肌",
+    "setup": "调节座垫高度，让上臂贴稳斜垫，双脚踩实地面。",
+    "tip": "屈肘举起后慢慢下放，避免抬起上臂或在底部猛伸肘。",
+    "source": "https://www.lifefitness.com/en-us/catalog/strength-training/benches/seated-arm-curl",
+    "category": "训练架凳",
+    "sizeMm": [
+      879,
+      964,
+      1052
+    ],
+    "exercises": []
+  },
+  {
+    "id": "parallettes",
+    "name": "低双杠",
+    "aliases": [
+      "俯卧撑支架",
+      "双杠支撑架",
+      "Parallettes"
+    ],
+    "muscles": "胸大肌、肱三头肌、核心",
+    "setup": "将两座支架平行摆放，按肩宽调间距，向下试压检查防滑。",
+    "tip": "握紧横杆，手腕与前臂保持稳定，从能控制的支撑开始。",
+    "category": "训练架凳",
+    "sizeMm": [
+      903,
+      591,
+      363
+    ],
+    "exercises": [],
+    "source": "https://www.roguefitness.com/rogue-bolt-together-parallette-set"
+  },
+  {
+    "id": "hex-dumbbell",
+    "name": "六角哑铃",
+    "aliases": [
+      "包胶哑铃",
+      "哑铃",
+      "Dumbbell"
+    ],
+    "muscles": "随动作变化",
+    "setup": "按握把中心握紧，确认两侧负重一致。",
+    "tip": "手腕与前臂保持一线。六角端面适合放稳器械。",
+    "category": "自由重量",
+    "sizeMm": [
+      305,
+      165,
+      143
+    ],
+    "exercises": [
+      "lateral-raise",
+      "biceps-curl",
+      "hammer-curl",
+      "incline-press",
+      "flat-press",
+      "dumbbell-fly",
+      "db-shoulder-press",
+      "db-front-raise",
+      "rear-fly",
+      "triceps-kickback",
+      "db-row",
+      "db-shrug",
+      "skullcrusher"
+    ],
+    "source": "https://www.roguefitness.com/rogue-rubber-hex-dumbbell-sets"
+  },
+  {
+    "id": "kettlebell",
+    "name": "铸铁壶铃",
+    "aliases": [
+      "壶铃",
+      "Kettlebell"
+    ],
+    "muscles": "臀大肌、腘绳肌、前臂",
+    "setup": "检查提梁净空，双手握持时给手指留出位置。",
+    "tip": "做硬拉时把铃放在双脚之间，起身时让提梁靠近身体。",
+    "category": "自由重量",
+    "sizeMm": [
+      242,
+      197,
+      294
+    ],
+    "exercises": [
+      "kettlebell-deadlift"
+    ],
+    "source": "https://www.roguefitness.com/rogue-kettlebells"
+  },
+  {
+    "id": "olympic-bar",
+    "name": "奥林匹克杠铃",
+    "aliases": [
+      "杠铃",
+      "奥杆",
+      "直杆",
+      "Barbell"
+    ],
+    "muscles": "随动作变化",
+    "setup": "用握距标记对齐双手，检查两端卡扣。",
+    "tip": "示范包含空杆和挂片两种形式，选择可以平稳控制的负荷。",
+    "category": "自由重量",
+    "sizeMm": [
+      2203,
+      450,
+      450
+    ],
+    "exercises": [
+      "bent-over-row",
+      "barbell-curl",
+      "bar-front-raise",
+      "reverse-curl",
+      "romanian-deadlift"
+    ],
+    "source": "https://www.roguefitness.com/the-ohio-bar-stainless-steel"
+  },
+  {
+    "id": "ez-bar",
+    "name": "EZ 弯举杆",
+    "aliases": [
+      "曲杆",
+      "曲杠",
+      "EZ杠",
+      "Curl Bar"
+    ],
+    "muscles": "肱二头肌、肱肌、肱桡肌",
+    "setup": "选择左右对称的弯折段，从舒适的手腕角度握紧。",
+    "tip": "保持肘部稳定，避免用手腕勾动杆身。",
+    "category": "自由重量",
+    "sizeMm": [
+      1387,
+      79,
+      96
+    ],
+    "exercises": [
+      "ez-curl"
+    ],
+    "source": "https://www.roguefitness.com/rogue-curl-bar"
+  },
+  {
+    "id": "trap-bar",
+    "name": "六角硬拉杆",
+    "aliases": [
+      "六角杠",
+      "陷阱杠",
+      "Trap Bar",
+      "Hex Bar"
+    ],
+    "muscles": "臀大肌、股四头肌、腘绳肌",
+    "setup": "站在框架中心，双手握住同一高度的把手。",
+    "tip": "两侧同时离地。此处使用高把手，起点随配重片直径改变。",
+    "category": "自由重量",
+    "sizeMm": [
+      2251,
+      726,
+      214
+    ],
+    "exercises": [
+      "trap-bar-deadlift"
+    ],
+    "source": "https://www.roguefitness.com/rogue-tb-2-trap-bar"
+  },
+  {
+    "id": "bumper-plate",
+    "name": "奥杆杠铃片",
+    "aliases": [
+      "杠铃片",
+      "配重片",
+      "Bumper Plate"
+    ],
+    "muscles": "随动作变化",
+    "setup": "确认中心孔和套筒匹配，左右匀称装片后加上锁扣。",
+    "tip": "圆盘容易滚动。卸片后放回片架，标重仅为示例。",
+    "category": "自由重量",
+    "sizeMm": [
+      450,
+      58,
+      450
+    ],
+    "exercises": [
+      "bent-over-row",
+      "trap-bar-deadlift"
+    ],
+    "source": "https://www.roguefitness.com/gb/rogue-echo-bumper-plates-with-white-text-eu"
+  },
+  {
+    "id": "treadmill",
+    "name": "跑步机",
+    "aliases": [
+      "跑步机",
+      "电动跑步机",
+      "Treadmill"
+    ],
+    "muscles": "下肢与心肺耐力",
+    "setup": "先了解停止按键和安全夹的用法，再从低速开始。",
+    "tip": "看向前方，调节速度时留意脚下，等跑带完全停止后再离开。",
+    "category": "有氧器械",
+    "sizeMm": [
+      894,
+      2095,
+      1415
+    ],
+    "exercises": [],
+    "source": "https://www.lifefitness.com/en-us/catalog/cardio/treadmills/integrity-plus"
+  },
+  {
+    "id": "elliptical",
+    "name": "椭圆机",
+    "aliases": [
+      "椭圆仪",
+      "太空漫步机",
+      "Elliptical"
+    ],
+    "muscles": "臀腿与心肺耐力",
+    "setup": "握住固定把手，从较低的踏板开始站稳，先用低阻力熟悉轨迹。",
+    "tip": "脚掌贴住踏板，保持身体直立，手脚协调摆动。",
+    "category": "有氧器械",
+    "sizeMm": [
+      686,
+      2019,
+      1694
+    ],
+    "exercises": [],
+    "source": "https://www.lifefitness.com/en-us/catalog/cardio/ellipticals/integrity-cardio-elliptical-cross-trainer"
+  },
+  {
+    "id": "stairmill",
+    "name": "楼梯机",
+    "aliases": [
+      "爬楼机",
+      "登阶机",
+      "Stair climber"
+    ],
+    "muscles": "臀大肌、股四头肌、小腿",
+    "setup": "了解急停操作，从低速开始，确认能踩稳每一级踏面。",
+    "tip": "扶手用于保持平衡，不要让身体重量一直压在扶手上。",
+    "category": "有氧器械",
+    "sizeMm": [
+      859,
+      1417,
+      2037
+    ],
+    "exercises": [],
+    "source": "https://www.corehandf.com/products/stairmaster-8gx-1"
+  },
+  {
+    "id": "spin-bike",
+    "name": "动感单车",
+    "aliases": [
+      "室内单车",
+      "单车",
+      "Spin bike"
+    ],
+    "muscles": "股四头肌、臀大肌",
+    "setup": "调节车座高度与前后位置，踏板到低点时膝部仍能微弯。",
+    "tip": "固定好脚踏带，先熟悉刹车和阻力调节旋钮。",
+    "category": "有氧器械",
+    "sizeMm": [
+      615,
+      1262,
+      1218
+    ],
+    "exercises": [],
+    "source": "https://www.keiser.com/fitness-equipment/cardio-training/m3i-indoor-cycle"
+  },
+  {
+    "id": "recumbent-bike",
+    "name": "卧式健身车",
+    "aliases": [
+      "卧式单车",
+      "靠背单车",
+      "Recumbent bike"
+    ],
+    "muscles": "股四头肌、臀大肌",
+    "setup": "背部靠稳，再前后移动座椅，使踏到最远端时膝盖仍略弯。",
+    "tip": "保持臀部贴座，双腿平稳交替，避免为了够到踏板来回滑动。",
+    "category": "有氧器械",
+    "sizeMm": [
+      654,
+      1441,
+      1277
+    ],
+    "exercises": [],
+    "source": "https://www.lifefitness.com/en-us/catalog/cardio/bikes-indoor-cycles/integrity-lifecycle-recumbent-bike"
+  },
+  {
+    "id": "rower",
+    "name": "风阻划船机",
+    "aliases": [
+      "划船器",
+      "赛艇机",
+      "划船机",
+      "RowErg"
+    ],
+    "muscles": "腿部、背部、核心",
+    "setup": "调整脚踏高度，束带固定在前脚掌附近，先确认滑座行程。",
+    "tip": "发力先蹬腿再带动躯干和手臂，回程按相反顺序。",
+    "category": "有氧器械",
+    "sizeMm": [
+      615,
+      2437,
+      1003
+    ],
+    "exercises": [],
+    "source": "https://www.concept2.com/ergs/rowerg"
+  },
+  {
+    "id": "medicine-ball",
+    "name": "橡胶药球",
+    "aliases": [
+      "实心球",
+      "药球",
+      "Medicine ball"
+    ],
+    "muscles": "核心与上肢",
+    "setup": "先核对重量、直径与允许的使用方式。",
+    "tip": "不同球体的回弹与耐冲击性不同，仅在产品允许时进行抛掷或砸地练习。",
+    "category": "功能训练",
+    "sizeMm": [
+      245,
+      245,
+      242
+    ],
+    "exercises": [],
+    "source": "https://www.roguefitness.com/rogue-rubber-medicine-ball"
+  },
+  {
+    "id": "plyo-box",
+    "name": "三面跳箱",
+    "aliases": [
+      "跳箱",
+      "软箱",
+      "Plyo box"
+    ],
+    "muscles": "臀腿与核心",
+    "setup": "把合适高度的一面朝上，确认箱体平稳且四周留有空间。",
+    "tip": "先检查踏面能否稳定支撑双脚，再进行训练。",
+    "category": "功能训练",
+    "sizeMm": [
+      765,
+      658,
+      509
+    ],
+    "exercises": [
+      "box-squat"
+    ],
+    "source": "https://www.roguefitness.com/rogue-flat-pack-games-box"
+  },
+  {
+    "id": "step-platform",
+    "name": "可调健身踏板",
+    "aliases": [
+      "踏板",
+      "台阶",
+      "健身踏板",
+      "Step"
+    ],
+    "muscles": "小腿、胸部、核心",
+    "setup": "将两边支脚固定在同一高度。示范踏面高约 20 厘米。",
+    "tip": "使用前检查防滑面，做提踵时在需要的位置准备固定支撑。",
+    "category": "功能训练",
+    "sizeMm": [
+      1020,
+      387,
+      200
+    ],
+    "exercises": [
+      "incline-push-up",
+      "calf-raise",
+      "decline-push-up"
+    ],
+    "source": "https://www.reebokfitness.info/platforms-catalogue/reebok-step"
+  },
+  {
+    "id": "mini-band",
+    "name": "环形弹力带",
+    "aliases": [
+      "弹力圈",
+      "阻力带",
+      "臀圈",
+      "Mini band"
+    ],
+    "muscles": "臀大肌、臀中肌",
+    "setup": "先检查带面有无裂口，展开贴平，不要压在膝关节上。",
+    "tip": "选择能控制的阻力，保持两侧均匀张力，避免突然松手回弹。",
+    "category": "功能训练",
+    "sizeMm": [
+      199,
+      199,
+      50
+    ],
+    "exercises": [
+      "band-bridge"
+    ],
+    "source": "https://www.roguefitness.com/rogue-shorty-monster-bands"
+  },
+  {
+    "id": "training-mat",
+    "name": "防滑训练垫",
+    "aliases": [
+      "瑜伽垫",
+      "训练垫",
+      "垫上",
+      "Exercise mat"
+    ],
+    "muscles": "核心与臀部",
+    "setup": "铺平垫面，确认四角没有卷起，地面干燥。",
+    "tip": "根据动作给头、手脚预留空间，换姿势前检查垫面有没有移动。",
+    "category": "功能训练",
+    "sizeMm": [
+      660,
+      1800,
+      6
+    ],
+    "exercises": [
+      "glute-bridge",
+      "band-bridge",
+      "crunch"
+    ],
+    "source": "https://www.manduka.com/products/manduka-pro-yoga-mat"
+  },
+  {
+    "id": "foam-roller",
+    "name": "泡沫轴",
+    "aliases": [
+      "筋膜滚筒",
+      "滚轴",
+      "Foam roller"
+    ],
+    "muscles": "大腿、小腿、上背",
+    "setup": "放在防滑地面，先用手脚支撑身体以便控制压力。",
+    "tip": "小范围缓慢滚动，避免直接压在关节和骨性凸起处。",
+    "category": "功能训练",
+    "sizeMm": [
+      458,
+      158,
+      159
+    ],
+    "exercises": [],
+    "source": "https://www.roguefitness.com/rogue-usa-foam-rollers"
+  }
+]

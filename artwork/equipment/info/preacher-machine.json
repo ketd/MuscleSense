@@ -1,0 +1,66 @@
+{
+  "name": "固定配重弯举机",
+  "angle": 54,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Biceps Curl",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-biceps-curl"
+    ]
+  ],
+  "note": "斜臂垫支撑上臂，双握把绕肘侧转轴运动。",
+  "id": "preacher-machine",
+  "triangles": 28505,
+  "sizeXYZ": [
+    1.58623,
+    1.599,
+    1.4755
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "preacher-machine_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "preacher-machine_weights",
+      "pivot": [
+        -0.556236,
+        0.554,
+        0.639
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "preacher-machine_seat",
+      "pivot": [
+        0.256764,
+        0.112,
+        0.315
+      ]
+    },
+    {
+      "name": "arm_L",
+      "node": "preacher-machine_arm_L",
+      "pivot": [
+        -0.155236,
+        -0.144,
+        0.847
+      ]
+    },
+    {
+      "name": "arm_R",
+      "node": "preacher-machine_arm_R",
+      "pivot": [
+        0.668764,
+        -0.144,
+        0.847
+      ]
+    }
+  ]
+}

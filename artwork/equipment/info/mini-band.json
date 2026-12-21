@@ -1,0 +1,30 @@
+{
+  "name": "环形弹力带",
+  "angle": 20,
+  "elevation": 36,
+  "refs": [
+    [
+      "Rogue · Shorty Monster Bands",
+      "https://www.roguefitness.com/rogue-shorty-monster-bands"
+    ]
+  ],
+  "note": "未拉伸状态的示意几何，动作中按大腿位置变形。",
+  "id": "mini-band",
+  "triangles": 3672,
+  "sizeXYZ": [
+    0.1988,
+    0.199,
+    0.05
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "mini-band_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

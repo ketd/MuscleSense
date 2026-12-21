@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "height",
+    "name": "身高",
+    "unit": "cm",
+    "group": "基础",
+    "aliases": [
+      "Stature",
+      "Height",
+      "身长"
+    ],
+    "min": 1,
+    "max": 300
+  },
+  {
+    "id": "weight",
+    "name": "体重",
+    "unit": "kg",
+    "group": "基础",
+    "aliases": [
+      "体质量",
+      "体重值",
+      "Weight",
+      "body weight",
+      "body mass"
+    ],
+    "min": 0.01,
+    "max": 1500
+  },
+  {
+    "id": "fatPct",
+    "name": "体脂率",
+    "unit": "%",
+    "group": "基础",
+    "aliases": [
+      "体脂肪率",
+      "体脂百分比",
+      "体脂肪百分比",
+      "PBF",
+      "Body fat percentage",
+      "percent body fat",
+      "body fat %",
+      "BF%"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "waist",
+    "name": "腰围",
+    "unit": "cm",
+    "group": "基础",
+    "aliases": [
+      "腰围值",
+      "Waist circumference",
+      "WC"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "hip",
+    "name": "臀围",
+    "unit": "cm",
+    "group": "基础",
+    "aliases": [
+      "Hip circumference"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "muscle",
+    "name": "骨骼肌量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "骨骼肌",
+      "骨骼肌重量",
+      "SMM",
+      "Skeletal muscle mass"
+    ],
+    "min": 0,
+    "max": 500
+  },
+  {
+    "id": "fatMass",
+    "name": "脂肪量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "体脂肪量",
+      "体脂肪",
+      "脂肪重量",
+      "BFM",
+      "FM",
+      "Body fat mass",
+      "Fat mass"
+    ],
+    "min": 0,
+    "max": 1500
+  },
+  {
+    "id": "ffm",
+    "name": "去脂体重",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "去脂肪量",
+      "去脂肪体重",
+      "除脂体重",
+      "去脂量",
+      "Fat free mass",
+      "Fat-free mass",
+      "FFM"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "muscleMass",
+    "name": "肌肉量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "肌肉重量",
+      "Muscle mass"
+    ],
+    "min": 0,
+    "max": 500
+  },
+  {
+    "id": "leanSoft",
+    "name": "软瘦组织量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "软瘦体重",
+      "软组织瘦体重",
+      "Soft lean mass",
+      "SLM"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "boneMass",
+    "name": "骨量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "骨重量",
+      "Bone mass"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "water",
+    "name": "身体总水分",
+    "unit": "L",
+    "group": "体成分",
+    "aliases": [
+      "身体水分",
+      "人体总水分",
+      "总体水",
+      "TBW",
+      "Total body water"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "waterPct",
+    "name": "体水分率",
+    "unit": "%",
+    "group": "体成分",
+    "aliases": [
+      "体水分百分比",
+      "水分率",
+      "水分百分比",
+      "Total body water percentage"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "icw",
+    "name": "细胞内水分",
+    "unit": "L",
+    "group": "体成分",
+    "aliases": [
+      "细胞内水",
+      "Intracellular water"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "ecw",
+    "name": "细胞外水分",
+    "unit": "L",
+    "group": "体成分",
+    "aliases": [
+      "细胞外水",
+      "Extracellular water"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "ecwRatio",
+    "name": "细胞外水分比值",
+    "unit": "比值",
+    "group": "体成分",
+    "aliases": [
+      "ECW/TBW",
+      "ECW ratio",
+      "细胞外水分比",
+      "细胞外水分率"
+    ],
+    "min": 0,
+    "max": 1
+  },
+  {
+    "id": "protein",
+    "name": "蛋白质量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "蛋白质",
+      "Protein mass"
+    ],
+    "min": 0,
+    "max": 300
+  },
+  {
+    "id": "mineral",
+    "name": "矿物质量",
+    "unit": "kg",
+    "group": "体成分",
+    "aliases": [
+      "无机盐",
+      "无机盐量",
+      "矿物质",
+      "Minerals"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "visceralLevel",
+    "name": "内脏脂肪等级",
+    "unit": "级",
+    "group": "体成分",
+    "aliases": [
+      "内脏脂肪级别",
+      "VFL",
+      "Visceral fat level"
+    ],
+    "min": 0,
+    "max": 200
+  },
+  {
+    "id": "visceralArea",
+    "name": "内脏脂肪面积",
+    "unit": "cm²",
+    "group": "体成分",
+    "aliases": [
+      "VFA",
+      "Visceral fat area"
+    ],
+    "min": 0,
+    "max": 2000
+  },
+  {
+    "id": "phase",
+    "name": "相位角",
+    "unit": "°",
+    "group": "体成分",
+    "aliases": [
+      "全身相位角",
+      "Phase Angle",
+      "PhA"
+    ],
+    "min": 0,
+    "max": 90
+  },
+  {
+    "id": "smi",
+    "name": "骨骼肌指数",
+    "unit": "kg/m²",
+    "group": "体成分",
+    "aliases": [
+      "Skeletal muscle mass index",
+      "Skeletal muscle index"
+    ],
+    "min": 0,
+    "max": 150
+  },
+  {
+    "id": "bmi",
+    "name": "体质指数",
+    "unit": "kg/m²",
+    "group": "体成分",
+    "aliases": [
+      "身体质量指数",
+      "体重指数",
+      "Body mass index"
+    ],
+    "min": 0.01,
+    "max": 500
+  },
+  {
+    "id": "whr",
+    "name": "腰臀比",
+    "unit": "比值",
+    "group": "体成分",
+    "aliases": [
+      "Waist hip ratio",
+      "Waist-to-hip ratio"
+    ],
+    "min": 0.01,
+    "max": 5
+  },
+  {
+    "id": "whtr",
+    "name": "腰高比",
+    "unit": "比值",
+    "group": "体成分",
+    "aliases": [
+      "腰围身高比",
+      "Waist-to-height ratio"
+    ],
+    "min": 0.01,
+    "max": 5
+  },
+  {
+    "id": "neck",
+    "name": "颈围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Neck circumference"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "chest",
+    "name": "胸围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Chest circumference"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "shoulder",
+    "name": "肩围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Shoulder circumference"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "armL",
+    "name": "左上臂围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Left arm circumference",
+      "Left arm",
+      "上臂围左",
+      "左臂围"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "armR",
+    "name": "右上臂围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Right arm circumference",
+      "Right arm",
+      "上臂围右",
+      "右臂围"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "forearmL",
+    "name": "左前臂围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Left forearm circumference",
+      "Left forearm",
+      "前臂围左"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "forearmR",
+    "name": "右前臂围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Right forearm circumference",
+      "Right forearm",
+      "前臂围右"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "thighL",
+    "name": "左大腿围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Left thigh circumference",
+      "Left thigh",
+      "大腿围左"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "thighR",
+    "name": "右大腿围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Right thigh circumference",
+      "Right thigh",
+      "大腿围右"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "calfL",
+    "name": "左小腿围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Left calf circumference",
+      "Left calf",
+      "小腿围左"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "calfR",
+    "name": "右小腿围",
+    "unit": "cm",
+    "group": "围度",
+    "aliases": [
+      "Right calf circumference",
+      "Right calf",
+      "小腿围右"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "leanArmL",
+    "name": "左上肢瘦体重",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Left arm lean mass",
+      "左臂瘦体重"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "leanArmR",
+    "name": "右上肢瘦体重",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Right arm lean mass",
+      "右臂瘦体重"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "leanTrunk",
+    "name": "躯干瘦体重",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Trunk lean mass"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "leanLegL",
+    "name": "左下肢瘦体重",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Left leg lean mass",
+      "左腿瘦体重"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "leanLegR",
+    "name": "右下肢瘦体重",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Right leg lean mass",
+      "右腿瘦体重"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "fatArmL",
+    "name": "左上肢脂肪量",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Left arm fat mass",
+      "左臂脂肪量"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "fatArmR",
+    "name": "右上肢脂肪量",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Right arm fat mass",
+      "右臂脂肪量"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "fatTrunk",
+    "name": "躯干脂肪量",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Trunk fat mass"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "fatLegL",
+    "name": "左下肢脂肪量",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Left leg fat mass",
+      "左腿脂肪量"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "fatLegR",
+    "name": "右下肢脂肪量",
+    "unit": "kg",
+    "group": "节段分析",
+    "aliases": [
+      "Right leg fat mass",
+      "右腿脂肪量"
+    ],
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "id": "bmd",
+    "name": "骨密度",
+    "unit": "g/cm²",
+    "group": "骨密度",
+    "aliases": [
+      "Bone mineral density",
+      "面骨密度"
+    ],
+    "min": 0,
+    "max": 10
+  },
+  {
+    "id": "bmdSpine",
+    "name": "腰椎骨密度",
+    "unit": "g/cm²",
+    "group": "骨密度",
+    "aliases": [
+      "腰椎BMD",
+      "Lumbar spine BMD"
+    ],
+    "min": 0,
+    "max": 10
+  },
+  {
+    "id": "bmdHip",
+    "name": "全髋骨密度",
+    "unit": "g/cm²",
+    "group": "骨密度",
+    "aliases": [
+      "全髋BMD",
+      "Total hip BMD"
+    ],
+    "min": 0,
+    "max": 10
+  },
+  {
+    "id": "bmdNeck",
+    "name": "股骨颈骨密度",
+    "unit": "g/cm²",
+    "group": "骨密度",
+    "aliases": [
+      "股骨颈BMD",
+      "Femoral neck BMD"
+    ],
+    "min": 0,
+    "max": 10
+  },
+  {
+    "id": "tScore",
+    "name": "T 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "T-Score",
+      "T值",
+      "T Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "zScore",
+    "name": "Z 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "Z-Score",
+      "Z值",
+      "Z Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "tScoreSpine",
+    "name": "腰椎T 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "腰椎T-Score",
+      "腰椎T值",
+      "腰椎T Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "zScoreSpine",
+    "name": "腰椎Z 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "腰椎Z-Score",
+      "腰椎Z值",
+      "腰椎Z Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "tScoreHip",
+    "name": "全髋T 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "全髋T-Score",
+      "全髋T值",
+      "全髋T Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "zScoreHip",
+    "name": "全髋Z 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "全髋Z-Score",
+      "全髋Z值",
+      "全髋Z Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "tScoreNeck",
+    "name": "股骨颈T 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "股骨颈T-Score",
+      "股骨颈T值",
+      "股骨颈T Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "zScoreNeck",
+    "name": "股骨颈Z 值",
+    "unit": "SD",
+    "group": "骨密度",
+    "aliases": [
+      "股骨颈Z-Score",
+      "股骨颈Z值",
+      "股骨颈Z Score"
+    ],
+    "min": -30,
+    "max": 30
+  },
+  {
+    "id": "bmr",
+    "name": "基础代谢率",
+    "unit": "kcal/天",
+    "group": "代谢与心肺",
+    "aliases": [
+      "基础代谢",
+      "Basal metabolic rate"
+    ],
+    "min": 1,
+    "max": 25000
+  },
+  {
+    "id": "rmr",
+    "name": "静息代谢率",
+    "unit": "kcal/天",
+    "group": "代谢与心肺",
+    "aliases": [
+      "静息代谢",
+      "静息能量消耗",
+      "Resting metabolic rate",
+      "REE",
+      "Resting energy expenditure"
+    ],
+    "min": 1,
+    "max": 25000
+  },
+  {
+    "id": "tdee",
+    "name": "每日总能量消耗",
+    "unit": "kcal/天",
+    "group": "代谢与心肺",
+    "aliases": [
+      "每日总消耗",
+      "Total daily energy expenditure"
+    ],
+    "min": 1,
+    "max": 50000
+  },
+  {
+    "id": "vo2max",
+    "name": "最大摄氧量",
+    "unit": "mL/kg/min",
+    "group": "代谢与心肺",
+    "aliases": [
+      "VO₂max",
+      "VO2 max",
+      "相对最大摄氧量"
+    ],
+    "min": 0,
+    "max": 200
+  },
+  {
+    "id": "restHR",
+    "name": "静息心率",
+    "unit": "bpm",
+    "group": "代谢与心肺",
+    "aliases": [
+      "安静心率",
+      "Resting heart rate",
+      "RHR"
+    ],
+    "min": 1,
+    "max": 400
+  },
+  {
+    "id": "sys",
+    "name": "收缩压",
+    "unit": "mmHg",
+    "group": "代谢与心肺",
+    "aliases": [
+      "高压",
+      "SBP",
+      "Systolic blood pressure"
+    ],
+    "min": 1,
+    "max": 500
+  },
+  {
+    "id": "dia",
+    "name": "舒张压",
+    "unit": "mmHg",
+    "group": "代谢与心肺",
+    "aliases": [
+      "低压",
+      "DBP",
+      "Diastolic blood pressure"
+    ],
+    "min": 1,
+    "max": 400
+  },
+  {
+    "id": "gripL",
+    "name": "左手握力",
+    "unit": "kg",
+    "group": "代谢与心肺",
+    "aliases": [
+      "Left grip strength",
+      "左握力"
+    ],
+    "min": 0,
+    "max": 500
+  },
+  {
+    "id": "gripR",
+    "name": "右手握力",
+    "unit": "kg",
+    "group": "代谢与心肺",
+    "aliases": [
+      "Right grip strength",
+      "右握力"
+    ],
+    "min": 0,
+    "max": 500
+  },
+  {
+    "id": "fastingGlucose",
+    "name": "空腹血糖",
+    "unit": "mmol/L",
+    "group": "化验",
+    "aliases": [
+      "空腹葡萄糖",
+      "Fasting glucose",
+      "FBG",
+      "FPG"
+    ],
+    "min": 0,
+    "max": 200
+  },
+  {
+    "id": "hba1c",
+    "name": "糖化血红蛋白",
+    "unit": "%",
+    "group": "化验",
+    "aliases": [
+      "HbA1c",
+      "A1c"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "tc",
+    "name": "总胆固醇",
+    "unit": "mmol/L",
+    "group": "化验",
+    "aliases": [
+      "血清总胆固醇",
+      "Total cholesterol"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "tg",
+    "name": "甘油三酯",
+    "unit": "mmol/L",
+    "group": "化验",
+    "aliases": [
+      "三酰甘油",
+      "Triglycerides"
+    ],
+    "min": 0,
+    "max": 300
+  },
+  {
+    "id": "ldl",
+    "name": "低密度脂蛋白胆固醇",
+    "unit": "mmol/L",
+    "group": "化验",
+    "aliases": [
+      "LDL-C",
+      "低密度脂蛋白-胆固醇",
+      "LDL cholesterol"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "hdl",
+    "name": "高密度脂蛋白胆固醇",
+    "unit": "mmol/L",
+    "group": "化验",
+    "aliases": [
+      "HDL-C",
+      "高密度脂蛋白-胆固醇",
+      "HDL cholesterol"
+    ],
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "uric",
+    "name": "尿酸",
+    "unit": "μmol/L",
+    "group": "化验",
+    "aliases": [
+      "血尿酸",
+      "UA",
+      "Uric acid"
+    ],
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "id": "creatinine",
+    "name": "肌酐",
+    "unit": "μmol/L",
+    "group": "化验",
+    "aliases": [
+      "血肌酐",
+      "Serum creatinine",
+      "Scr"
+    ],
+    "min": 0,
+    "max": 20000
+  },
+  {
+    "id": "alt",
+    "name": "丙氨酸氨基转移酶",
+    "unit": "U/L",
+    "group": "化验",
+    "aliases": [
+      "谷丙转氨酶",
+      "丙氨酸转氨酶",
+      "Alanine aminotransferase"
+    ],
+    "min": 0,
+    "max": 100000
+  },
+  {
+    "id": "ast",
+    "name": "天门冬氨酸氨基转移酶",
+    "unit": "U/L",
+    "group": "化验",
+    "aliases": [
+      "谷草转氨酶",
+      "天门冬氨酸转氨酶",
+      "Aspartate aminotransferase"
+    ],
+    "min": 0,
+    "max": 100000
+  },
+  {
+    "id": "hb",
+    "name": "血红蛋白",
+    "unit": "g/L",
+    "group": "化验",
+    "aliases": [
+      "HGB",
+      "Hemoglobin",
+      "Haemoglobin"
+    ],
+    "min": 0,
+    "max": 500
+  }
+]

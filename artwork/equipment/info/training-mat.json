@@ -1,0 +1,30 @@
+{
+  "name": "防滑训练垫",
+  "angle": 50,
+  "elevation": 41,
+  "refs": [
+    [
+      "Manduka · PRO 6 mm",
+      "https://www.manduka.com/products/manduka-pro-yoga-mat"
+    ]
+  ],
+  "note": "展开长 1.8 m、宽 0.66 m、厚 6 mm，长轴沿 Y。",
+  "id": "training-mat",
+  "triangles": 7955,
+  "sizeXYZ": [
+    0.66,
+    1.8,
+    0.0065
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "training-mat_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

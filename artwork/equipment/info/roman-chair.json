@@ -1,0 +1,39 @@
+{
+  "name": "45° 罗马椅",
+  "angle": 139,
+  "elevation": 21,
+  "refs": [
+    [
+      "Hammer Strength · Back Extension",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-back-extension"
+    ]
+  ],
+  "note": "分体大腿支撑沿主轴调节，后方有踝垫和斜面踏板。",
+  "id": "roman-chair",
+  "triangles": 13960,
+  "sizeXYZ": [
+    0.725,
+    1.444,
+    1.18006
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "roman-chair_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hip_support",
+      "node": "roman-chair_hip_support",
+      "pivot": [
+        0.0,
+        -0.143,
+        0.807
+      ]
+    }
+  ]
+}

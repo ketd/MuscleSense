@@ -1,0 +1,48 @@
+{
+  "name": "坐姿卷腹机",
+  "angle": 26,
+  "elevation": 18,
+  "refs": [
+    [
+      "Life Fitness · Insignia Abdominal",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-abdominal"
+    ]
+  ],
+  "note": "胸部滚垫和两侧握柄组成绕 X 轴旋转的摆臂，配重单独分组。",
+  "id": "ab-crunch",
+  "triangles": 22754,
+  "sizeXYZ": [
+    1.26017,
+    1.261,
+    1.4755
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "ab-crunch_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "selected",
+      "node": "ab-crunch_selected",
+      "pivot": [
+        0.388584,
+        0.2675,
+        0.401
+      ]
+    },
+    {
+      "name": "yoke",
+      "node": "ab-crunch_yoke",
+      "pivot": [
+        -0.264416,
+        0.0045,
+        0.76
+      ]
+    }
+  ]
+}

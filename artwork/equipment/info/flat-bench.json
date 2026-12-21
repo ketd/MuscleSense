@@ -1,0 +1,30 @@
+{
+  "name": "平卧推凳",
+  "angle": 54,
+  "elevation": 24,
+  "refs": [
+    [
+      "Rogue · Flat Utility Bench 2.0",
+      "https://www.roguefitness.com/rogue-flat-utility-bench-2-0"
+    ]
+  ],
+  "note": "水平卧推凳，垫面离地 457 mm。支撑架和底脚经过适配。",
+  "id": "flat-bench",
+  "triangles": 5964,
+  "sizeXYZ": [
+    0.404,
+    1.195,
+    0.457
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "flat-bench_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

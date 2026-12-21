@@ -1,0 +1,25 @@
+肌感 MuscleSense
+
+图谱、缩略图和动作演示采用 CC BY-SA 4.0。
+https://creativecommons.org/licenses/by-sa/4.0/
+
+人体网格
+Fit Mit With — 3D Anatomy Atlas by slfresh
+https://github.com/slfresh/fitmitwith-anatomy-atlas
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+Gauthier Kervyn, Marcin Zielinski, Kousaku Okubo and contributors
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+https://creativecommons.org/licenses/by/4.0/
+
+动作参考与绑定
+human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/).
+https://github.com/robin38n/human-muscle-rig/releases/tag/v1.0.0
+
+肌感为两套人体网格重新着色、添加头部与手脚外形并隐藏部分辅助组织，按肌肉编号打包。训练动画使用重新映射的骨骼权重和关键帧，调整关节与器械接触点，同步手掌、握把、滑轮与滚垫的姿态，并转换为可旋转、可插值的三维网格。平板支撑叠加轻微呼吸起伏。器械由肌感项目根据公开产品资料重新建模，相关参考页收录于项目的 artwork/equipment/README.md。器械重量标识为外观示例，不代表推荐负荷。
+
+女性体型由作者在男性网格基础上调整。图谱和动作仅供参考，尚未经过专业审校，颜色不代表实测发力强度。

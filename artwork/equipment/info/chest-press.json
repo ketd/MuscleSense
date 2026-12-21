@@ -1,0 +1,66 @@
+{
+  "name": "坐姿推胸机",
+  "angle": 18,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Series Chest Press",
+      "https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series-chest-press"
+    ]
+  ],
+  "note": "左右推臂各有独立横向低轴。座垫与配重可垂直调整，传动罩内机构为外观简化。",
+  "id": "chest-press",
+  "triangles": 33287,
+  "sizeXYZ": [
+    1.49112,
+    0.967,
+    1.4855
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "chest-press_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "press_arm_L",
+      "node": "chest-press_press_arm_L",
+      "pivot": [
+        -0.185682,
+        -0.2765,
+        0.224
+      ]
+    },
+    {
+      "name": "press_arm_R",
+      "node": "chest-press_press_arm_R",
+      "pivot": [
+        0.656318,
+        -0.2765,
+        0.224
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "chest-press_weights",
+      "pivot": [
+        -0.508682,
+        0.2435,
+        0.639
+      ]
+    },
+    {
+      "name": "seat_carriage",
+      "node": "chest-press_seat_carriage",
+      "pivot": [
+        0.235318,
+        -0.1525,
+        0.337
+      ]
+    }
+  ]
+}

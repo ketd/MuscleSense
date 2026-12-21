@@ -1,0 +1,66 @@
+{
+  "name": "侧平举机",
+  "angle": 28,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Lateral Raise",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-lateral-raise"
+    ]
+  ],
+  "note": "两侧软滚垫和握把同步外展，肩旁转轴沿纵向。",
+  "id": "lateral-machine",
+  "triangles": 31223,
+  "sizeXYZ": [
+    1.50838,
+    1.338,
+    1.4755
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "lateral-machine_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "lateral-machine_weights",
+      "pivot": [
+        -0.51731,
+        0.4235,
+        0.639
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "lateral-machine_seat",
+      "pivot": [
+        0.29569,
+        -0.1195,
+        0.315
+      ]
+    },
+    {
+      "name": "arm_L",
+      "node": "lateral-machine_arm_L",
+      "pivot": [
+        0.12569,
+        0.1815,
+        1.071
+      ]
+    },
+    {
+      "name": "arm_R",
+      "node": "lateral-machine_arm_R",
+      "pivot": [
+        0.46569,
+        0.1815,
+        1.071
+      ]
+    }
+  ]
+}

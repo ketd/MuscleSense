@@ -1,0 +1,39 @@
+{
+  "name": "健腹轮",
+  "angle": 53,
+  "elevation": 21,
+  "refs": [
+    [
+      "Rogue · Ab Wheel",
+      "https://www.roguefitness.com/rogue-ab-wheel"
+    ]
+  ],
+  "note": "转轮绕 X 轴转动，橡胶轮面和轴承独立于固定握把。",
+  "id": "ab-wheel",
+  "triangles": 18528,
+  "sizeXYZ": [
+    0.42061,
+    0.24677,
+    0.241
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "ab-wheel_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "wheel",
+      "node": "ab-wheel_wheel",
+      "pivot": [
+        0.0,
+        0.0,
+        0.1205
+      ]
+    }
+  ]
+}

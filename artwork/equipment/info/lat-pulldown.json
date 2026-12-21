@@ -1,0 +1,75 @@
+{
+  "name": "高位下拉与低位划船机",
+  "angle": 38,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Axiom Series Lat Pulldown/Low Row",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series-lat-pulldown-low-row"
+    ]
+  ],
+  "note": "上拉杆、低位手柄、压腿垫与配重组均可单独调整。拉索为静态示意，调整配重时需同步移动导轮。",
+  "id": "lat-pulldown",
+  "triangles": 39082,
+  "sizeXYZ": [
+    1.18521,
+    1.896,
+    2.1555
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "lat-pulldown_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "selector",
+      "node": "lat-pulldown_selector",
+      "pivot": [
+        0.0,
+        0.77,
+        0.605
+      ]
+    },
+    {
+      "name": "leader_sheave",
+      "node": "lat-pulldown_leader_sheave",
+      "pivot": [
+        0.0,
+        0.77,
+        0.949
+      ]
+    },
+    {
+      "name": "lat_bar",
+      "node": "lat-pulldown_lat_bar",
+      "pivot": [
+        0.0,
+        -0.202,
+        1.907
+      ]
+    },
+    {
+      "name": "thigh_support",
+      "node": "lat-pulldown_thigh_support",
+      "pivot": [
+        0.0,
+        -0.079,
+        0.438
+      ]
+    },
+    {
+      "name": "row_handle",
+      "node": "lat-pulldown_row_handle",
+      "pivot": [
+        0.0,
+        0.115,
+        0.403
+      ]
+    }
+  ]
+}

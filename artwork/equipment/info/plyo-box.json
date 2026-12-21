@@ -1,0 +1,30 @@
+{
+  "name": "三面跳箱",
+  "angle": 32,
+  "elevation": 22,
+  "refs": [
+    [
+      "Rogue · Flat Pack Games Box",
+      "https://www.roguefitness.com/rogue-flat-pack-games-box"
+    ]
+  ],
+  "note": "参考三种摆放尺寸，外层改为软包和提带。当前高度约 51 cm。",
+  "id": "plyo-box",
+  "triangles": 8969,
+  "sizeXYZ": [
+    0.765,
+    0.658,
+    0.509
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "plyo-box_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

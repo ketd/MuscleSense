@@ -1,0 +1,39 @@
+{
+  "name": "俯卧腿弯举机",
+  "angle": 126,
+  "elevation": 21,
+  "refs": [
+    [
+      "Life Fitness · Insignia Series Leg Curl",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-leg-curl"
+    ]
+  ],
+  "note": "curl_arm 以膝关节侧方的 X 轴为中心抬起踝垫。导杆、配重塔和绳索是静态示意。",
+  "id": "leg-curl",
+  "triangles": 37207,
+  "sizeXYZ": [
+    1.086,
+    1.64006,
+    1.481
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "leg-curl_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "curl_arm",
+      "node": "leg-curl_curl_arm",
+      "pivot": [
+        0.471,
+        -0.339028,
+        0.67
+      ]
+    }
+  ]
+}

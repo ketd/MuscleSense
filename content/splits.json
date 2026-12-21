@@ -1,0 +1,555 @@
+[
+  {
+    "id": "full",
+    "name": "全身训练",
+    "summary": "上下肢与核心",
+    "days": [
+      {
+        "name": "全身",
+        "regions": [
+          "腿部",
+          "胸部",
+          "背部",
+          "核心"
+        ],
+        "a": [
+          "squat",
+          "push-up",
+          "db-row",
+          "glute-bridge",
+          "plank"
+        ],
+        "b": [
+          "leg-press",
+          "chest-press",
+          "lat-pulldown",
+          "kettlebell-deadlift",
+          "crunch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upper-lower",
+    "name": "二分化",
+    "summary": "上肢 · 下肢",
+    "days": [
+      {
+        "name": "上肢",
+        "regions": [
+          "胸部",
+          "背部",
+          "肩部",
+          "手臂"
+        ],
+        "a": [
+          "flat-press",
+          "seated-row",
+          "shoulder-press",
+          "lat-pulldown",
+          "biceps-curl"
+        ],
+        "b": [
+          "incline-press",
+          "db-row",
+          "lateral-raise",
+          "assisted-pull-up",
+          "cable-pushdown"
+        ]
+      },
+      {
+        "name": "下肢",
+        "regions": [
+          "腿部",
+          "核心"
+        ],
+        "a": [
+          "squat",
+          "leg-curl",
+          "glute-bridge",
+          "calf-raise",
+          "plank"
+        ],
+        "b": [
+          "leg-press",
+          "romanian-deadlift",
+          "hip-thrust",
+          "seated-calf-raise",
+          "crunch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ppl",
+    "name": "三分化 PPL",
+    "summary": "推 · 拉 · 腿",
+    "days": [
+      {
+        "name": "推",
+        "regions": [
+          "胸部",
+          "肩部",
+          "手臂"
+        ],
+        "a": [
+          "flat-press",
+          "shoulder-press",
+          "cable-pushdown",
+          "incline-press",
+          "lateral-raise"
+        ],
+        "b": [
+          "incline-press",
+          "db-shoulder-press",
+          "triceps-kickback",
+          "pec-deck",
+          "lateral-machine"
+        ]
+      },
+      {
+        "name": "拉",
+        "regions": [
+          "背部",
+          "手臂",
+          "肩部"
+        ],
+        "a": [
+          "lat-pulldown",
+          "seated-row",
+          "biceps-curl",
+          "rear-fly",
+          "hammer-curl"
+        ],
+        "b": [
+          "assisted-pull-up",
+          "db-row",
+          "ez-curl",
+          "reverse-pec-deck",
+          "cable-curl"
+        ]
+      },
+      {
+        "name": "腿",
+        "regions": [
+          "腿部"
+        ],
+        "a": [
+          "squat",
+          "romanian-deadlift",
+          "leg-press",
+          "leg-curl",
+          "calf-raise"
+        ],
+        "b": [
+          "trap-bar-deadlift",
+          "leg-press",
+          "hip-thrust",
+          "seated-leg-curl",
+          "seated-calf-raise"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "classic",
+    "name": "三分化经典",
+    "summary": "胸肩三头 · 背二头 · 腿腹",
+    "days": [
+      {
+        "name": "胸肩三头",
+        "regions": [
+          "胸部",
+          "肩部",
+          "手臂"
+        ],
+        "a": [
+          "chest-press",
+          "db-shoulder-press",
+          "triceps-kickback",
+          "lateral-raise",
+          "cable-fly"
+        ],
+        "b": [
+          "incline-press",
+          "lateral-machine",
+          "cable-pushdown",
+          "push-up",
+          "rear-fly"
+        ]
+      },
+      {
+        "name": "背二头",
+        "regions": [
+          "背部",
+          "手臂"
+        ],
+        "a": [
+          "lat-pulldown",
+          "seated-row",
+          "biceps-curl",
+          "db-row",
+          "hammer-curl"
+        ],
+        "b": [
+          "assisted-pull-up",
+          "bent-over-row",
+          "ez-curl",
+          "seated-cable-row",
+          "cable-curl"
+        ]
+      },
+      {
+        "name": "腿腹",
+        "regions": [
+          "腿部",
+          "核心"
+        ],
+        "a": [
+          "leg-press",
+          "romanian-deadlift",
+          "plank",
+          "leg-curl",
+          "calf-raise"
+        ],
+        "b": [
+          "squat",
+          "hip-thrust",
+          "crunch",
+          "leg-extension",
+          "seated-leg-curl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "four",
+    "name": "四分化",
+    "summary": "胸三头 · 背二头 · 肩腹 · 腿",
+    "days": [
+      {
+        "name": "胸三头",
+        "regions": [
+          "胸部",
+          "手臂"
+        ],
+        "a": [
+          "flat-press",
+          "incline-press",
+          "cable-pushdown",
+          "dumbbell-fly",
+          "triceps-kickback"
+        ],
+        "b": [
+          "chest-press",
+          "incline-push-up",
+          "skullcrusher",
+          "cable-fly",
+          "assisted-dip"
+        ]
+      },
+      {
+        "name": "背二头",
+        "regions": [
+          "背部",
+          "手臂"
+        ],
+        "a": [
+          "lat-pulldown",
+          "seated-row",
+          "biceps-curl",
+          "db-row",
+          "hammer-curl"
+        ],
+        "b": [
+          "assisted-pull-up",
+          "bent-over-row",
+          "ez-curl",
+          "seated-cable-row",
+          "cable-curl"
+        ]
+      },
+      {
+        "name": "肩腹",
+        "regions": [
+          "肩部",
+          "核心"
+        ],
+        "a": [
+          "shoulder-press",
+          "lateral-raise",
+          "plank",
+          "rear-fly",
+          "crunch"
+        ],
+        "b": [
+          "db-shoulder-press",
+          "lateral-machine",
+          "ab-crunch",
+          "reverse-pec-deck",
+          "plank"
+        ]
+      },
+      {
+        "name": "腿",
+        "regions": [
+          "腿部"
+        ],
+        "a": [
+          "squat",
+          "romanian-deadlift",
+          "leg-press",
+          "leg-curl",
+          "calf-raise"
+        ],
+        "b": [
+          "trap-bar-deadlift",
+          "leg-press",
+          "hip-thrust",
+          "seated-leg-curl",
+          "seated-calf-raise"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "five",
+    "name": "五分化",
+    "summary": "胸 · 背 · 肩 · 手臂 · 腿",
+    "days": [
+      {
+        "name": "胸",
+        "regions": [
+          "胸部"
+        ],
+        "a": [
+          "flat-press",
+          "incline-press",
+          "cable-fly",
+          "push-up",
+          "pec-deck"
+        ],
+        "b": [
+          "chest-press",
+          "dumbbell-fly",
+          "incline-push-up",
+          "incline-press",
+          "decline-push-up"
+        ]
+      },
+      {
+        "name": "背",
+        "regions": [
+          "背部"
+        ],
+        "a": [
+          "lat-pulldown",
+          "seated-row",
+          "bent-over-row",
+          "db-shrug",
+          "back-extension"
+        ],
+        "b": [
+          "assisted-pull-up",
+          "db-row",
+          "seated-cable-row",
+          "smith-shrug",
+          "chin-up"
+        ]
+      },
+      {
+        "name": "肩",
+        "regions": [
+          "肩部"
+        ],
+        "a": [
+          "db-shoulder-press",
+          "lateral-raise",
+          "rear-fly",
+          "db-front-raise",
+          "reverse-pec-deck"
+        ],
+        "b": [
+          "shoulder-press",
+          "lateral-machine",
+          "reverse-pec-deck",
+          "bar-front-raise",
+          "rear-fly"
+        ]
+      },
+      {
+        "name": "手臂",
+        "regions": [
+          "手臂"
+        ],
+        "a": [
+          "biceps-curl",
+          "cable-pushdown",
+          "hammer-curl",
+          "skullcrusher",
+          "cable-curl"
+        ],
+        "b": [
+          "barbell-curl",
+          "triceps-kickback",
+          "preacher-machine",
+          "assisted-dip",
+          "reverse-curl"
+        ]
+      },
+      {
+        "name": "腿",
+        "regions": [
+          "腿部"
+        ],
+        "a": [
+          "squat",
+          "romanian-deadlift",
+          "leg-press",
+          "leg-curl",
+          "calf-raise"
+        ],
+        "b": [
+          "trap-bar-deadlift",
+          "leg-press",
+          "hip-thrust",
+          "seated-leg-curl",
+          "seated-calf-raise"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "six",
+    "name": "六分化",
+    "summary": "胸 · 背 · 肩 · 二头 · 三头 · 腿",
+    "days": [
+      {
+        "name": "胸",
+        "regions": [
+          "胸部"
+        ],
+        "a": [
+          "flat-press",
+          "incline-press",
+          "cable-fly",
+          "push-up",
+          "pec-deck"
+        ],
+        "b": [
+          "chest-press",
+          "dumbbell-fly",
+          "incline-push-up",
+          "incline-press",
+          "decline-push-up"
+        ]
+      },
+      {
+        "name": "背",
+        "regions": [
+          "背部"
+        ],
+        "a": [
+          "lat-pulldown",
+          "seated-row",
+          "bent-over-row",
+          "db-shrug",
+          "back-extension"
+        ],
+        "b": [
+          "assisted-pull-up",
+          "db-row",
+          "seated-cable-row",
+          "smith-shrug",
+          "chin-up"
+        ]
+      },
+      {
+        "name": "肩",
+        "regions": [
+          "肩部"
+        ],
+        "a": [
+          "db-shoulder-press",
+          "lateral-raise",
+          "rear-fly",
+          "db-front-raise",
+          "reverse-pec-deck"
+        ],
+        "b": [
+          "shoulder-press",
+          "lateral-machine",
+          "reverse-pec-deck",
+          "bar-front-raise",
+          "rear-fly"
+        ]
+      },
+      {
+        "name": "二头",
+        "regions": [
+          "手臂"
+        ],
+        "a": [
+          "biceps-curl",
+          "hammer-curl",
+          "cable-curl",
+          "preacher-machine",
+          "reverse-curl"
+        ],
+        "b": [
+          "ez-curl",
+          "preacher-machine",
+          "hammer-curl",
+          "barbell-curl",
+          "cable-curl"
+        ]
+      },
+      {
+        "name": "三头",
+        "regions": [
+          "手臂"
+        ],
+        "a": [
+          "cable-pushdown",
+          "triceps-kickback",
+          "skullcrusher",
+          "assisted-dip",
+          "dip"
+        ],
+        "b": [
+          "assisted-dip",
+          "skullcrusher",
+          "cable-pushdown",
+          "triceps-kickback",
+          "dip"
+        ]
+      },
+      {
+        "name": "腿",
+        "regions": [
+          "腿部"
+        ],
+        "a": [
+          "squat",
+          "romanian-deadlift",
+          "leg-press",
+          "leg-curl",
+          "calf-raise"
+        ],
+        "b": [
+          "trap-bar-deadlift",
+          "leg-press",
+          "hip-thrust",
+          "seated-leg-curl",
+          "seated-calf-raise"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "custom",
+    "name": "自定义分化",
+    "summary": "自由安排训练日和休息日",
+    "days": []
+  }
+]

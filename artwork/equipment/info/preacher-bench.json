@@ -1,0 +1,39 @@
+{
+  "name": "牧师凳",
+  "angle": 43,
+  "elevation": 19,
+  "refs": [
+    [
+      "Hammer Strength · Seated Arm Curl",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/seated-arm-curl"
+    ]
+  ],
+  "note": "两侧弯举杆支架、48° 托垫和独立高度可调座垫。",
+  "id": "preacher-bench",
+  "triangles": 6856,
+  "sizeXYZ": [
+    0.87934,
+    0.964,
+    1.05184
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "preacher-bench_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "preacher-bench_seat",
+      "pivot": [
+        0.0,
+        -0.318,
+        0.373
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "低位划船机",
+  "angle": 42,
+  "elevation": 19,
+  "refs": [
+    [
+      "Life Fitness · Signature Row",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-row"
+    ]
+  ],
+  "note": "窄距 V 把、活动钢缆和配重各有独立轴心。",
+  "id": "low-row",
+  "triangles": 25986,
+  "sizeXYZ": [
+    1.30134,
+    1.857,
+    1.7055
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "low-row_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "selected",
+      "node": "low-row_selected",
+      "pivot": [
+        0.0,
+        0.7505,
+        0.537
+      ]
+    },
+    {
+      "name": "moving_sheave",
+      "node": "low-row_moving_sheave",
+      "pivot": [
+        0.0,
+        0.7505,
+        0.87
+      ]
+    },
+    {
+      "name": "reeve_b",
+      "node": "low-row_reeve_b",
+      "pivot": [
+        0.0,
+        0.7055,
+        0.87
+      ]
+    },
+    {
+      "name": "reeve_a",
+      "node": "low-row_reeve_a",
+      "pivot": [
+        0.0,
+        0.7955,
+        0.87
+      ]
+    },
+    {
+      "name": "line",
+      "node": "low-row_line",
+      "pivot": [
+        0.0,
+        0.4205,
+        0.677
+      ]
+    },
+    {
+      "name": "handle",
+      "node": "low-row_handle",
+      "pivot": [
+        0.0,
+        0.1545,
+        0.677
+      ]
+    }
+  ]
+}

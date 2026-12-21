@@ -1,0 +1,30 @@
+{
+  "name": "双杠臂屈伸架",
+  "angle": 35,
+  "elevation": 16,
+  "refs": [
+    [
+      "Body-Solid · GDIP59",
+      "https://bodysolid.com/body-solid-dip-station"
+    ]
+  ],
+  "note": "双侧带登台的开放式平行双杠，握把中心距 570 mm。",
+  "id": "dip-station",
+  "triangles": 10628,
+  "sizeXYZ": [
+    0.695,
+    0.964,
+    1.342
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "dip-station_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

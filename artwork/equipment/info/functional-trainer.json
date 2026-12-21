@@ -1,0 +1,102 @@
+{
+  "name": "双滑轮龙门架",
+  "angle": 24,
+  "elevation": 16,
+  "refs": [
+    [
+      "REP Fitness · Arcadia Functional Trainer",
+      "https://repfitness.com/products/arcadia-functional-trainer"
+    ]
+  ],
+  "note": "左右滑座、拉环、动滑轮与配重分别成组。滑座沿竖轨调节，缆绳为静态示意。",
+  "id": "functional-trainer",
+  "triangles": 52036,
+  "sizeXYZ": [
+    1.52576,
+    1.055,
+    2.063
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "functional-trainer_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "plates_L",
+      "node": "functional-trainer_plates_L",
+      "pivot": [
+        -0.526,
+        0.2465,
+        0.503
+      ]
+    },
+    {
+      "name": "carriage_L",
+      "node": "functional-trainer_carriage_L",
+      "pivot": [
+        -0.61,
+        -0.2385,
+        1.352
+      ]
+    },
+    {
+      "name": "stirrup_L",
+      "node": "functional-trainer_stirrup_L",
+      "pivot": [
+        -0.526,
+        -0.5055,
+        1.352
+      ]
+    },
+    {
+      "name": "travel_L",
+      "node": "functional-trainer_travel_L",
+      "pivot": [
+        -0.526,
+        0.2465,
+        0.831
+      ]
+    },
+    {
+      "name": "plates_R",
+      "node": "functional-trainer_plates_R",
+      "pivot": [
+        0.526,
+        0.2465,
+        0.503
+      ]
+    },
+    {
+      "name": "carriage_R",
+      "node": "functional-trainer_carriage_R",
+      "pivot": [
+        0.61,
+        -0.2385,
+        1.046
+      ]
+    },
+    {
+      "name": "stirrup_R",
+      "node": "functional-trainer_stirrup_R",
+      "pivot": [
+        0.526,
+        -0.5055,
+        1.046
+      ]
+    },
+    {
+      "name": "travel_R",
+      "node": "functional-trainer_travel_R",
+      "pivot": [
+        0.526,
+        0.2465,
+        0.831
+      ]
+    }
+  ]
+}

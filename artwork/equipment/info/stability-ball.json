@@ -1,0 +1,30 @@
+{
+  "name": "健身球",
+  "angle": 30,
+  "elevation": 20,
+  "refs": [
+    [
+      "BLACKROLL · GymBall",
+      "https://www.roguefitness.com/gb/blackroll-gymball-eu"
+    ]
+  ],
+  "note": "球体直径约 65 cm，带防滑环纹与气嘴。",
+  "id": "stability-ball",
+  "triangles": 32784,
+  "sizeXYZ": [
+    0.6515,
+    0.6515,
+    0.654
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "stability-ball_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

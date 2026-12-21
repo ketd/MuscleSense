@@ -1,0 +1,66 @@
+{
+  "name": "助力引体双杠机",
+  "angle": 136,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Assist Dip Chin",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-assist-dip-chin"
+    ]
+  ],
+  "note": "可翻转双杠、辅助跪垫、上方多握把与可调助力配重。",
+  "id": "assisted-chin-dip",
+  "triangles": 38404,
+  "sizeXYZ": [
+    1.66426,
+    1.65,
+    2.19542
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "assisted-chin-dip_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "assisted-chin-dip_weights",
+      "pivot": [
+        -0.595252,
+        0.4095,
+        0.639
+      ]
+    },
+    {
+      "name": "dip_L",
+      "node": "assisted-chin-dip_dip_L",
+      "pivot": [
+        -0.219252,
+        -0.3945,
+        1.158
+      ]
+    },
+    {
+      "name": "dip_R",
+      "node": "assisted-chin-dip_dip_R",
+      "pivot": [
+        0.654748,
+        -0.3945,
+        1.158
+      ]
+    },
+    {
+      "name": "carriage",
+      "node": "assisted-chin-dip_carriage",
+      "pivot": [
+        0.217748,
+        -0.4115,
+        0.433
+      ]
+    }
+  ]
+}

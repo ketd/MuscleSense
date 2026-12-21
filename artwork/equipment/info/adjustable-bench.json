@@ -1,0 +1,57 @@
+{
+  "name": "可调式训练凳",
+  "angle": 58,
+  "elevation": 22,
+  "refs": [
+    [
+      "Rogue · Adjustable Bench 3.0",
+      "https://www.roguefitness.com/rogue-adjustable-bench-3-0"
+    ]
+  ],
+  "note": "初始靠背 40°、坐垫 15°，两处转轴均沿 X。支撑杆是独立组件，改变角度时需同步调整。",
+  "id": "adjustable-bench",
+  "triangles": 16136,
+  "sizeXYZ": [
+    0.622,
+    1.434,
+    1.01421
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "adjustable-bench_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "backrest",
+      "node": "adjustable-bench_backrest",
+      "pivot": [
+        0.0,
+        -0.234,
+        0.333
+      ]
+    },
+    {
+      "name": "support",
+      "node": "adjustable-bench_support",
+      "pivot": [
+        0.0,
+        0.133508,
+        0.6231
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "adjustable-bench_seat",
+      "pivot": [
+        0.0,
+        -0.278,
+        0.333
+      ]
+    }
+  ]
+}

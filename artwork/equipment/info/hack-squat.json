@@ -1,0 +1,39 @@
+{
+  "name": "哈克深蹲机",
+  "angle": 48,
+  "elevation": 19,
+  "refs": [
+    [
+      "Hammer Strength · Plate Loaded Hack Squat",
+      "https://www.lifefitness.com/en-eu/catalog/strength-training/plate-loaded/hack-squat"
+    ]
+  ],
+  "note": "滑车沿 45° 双轨运动，靠背、肩垫、握把及负重片同组。",
+  "id": "hack-squat",
+  "triangles": 30767,
+  "sizeXYZ": [
+    1.528,
+    2.105,
+    1.60576
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "hack-squat_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "carriage",
+      "node": "hack-squat_carriage",
+      "pivot": [
+        0.0,
+        0.20873,
+        1.06077
+      ]
+    }
+  ]
+}

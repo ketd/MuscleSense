@@ -1,0 +1,377 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2A32BFA1ADAE4F1F8C849CB6 /* content in Resources */ = {isa = PBXBuildFile; fileRef = F3A7DF46DFB54D81BAC7A347 /* content */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FF2E4EBE00774C518960529D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E774CF0DA9BA4CBE89B00A4B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63A318F89077414199032741;
+			remoteInfo = MuscleSense;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4C9D43DA44244E60BEE3BB22 /* MuscleSense.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuscleSense.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		734D99A4061241448A3A3B16 /* MuscleSenseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MuscleSenseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3A7DF46DFB54D81BAC7A347 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../content; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6370EDEA60EF46FDAE507CEF /* MuscleSense */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MuscleSense;
+			sourceTree = "<group>";
+		};
+		F11C02B7EED848E7AF91DB49 /* MuscleSenseUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MuscleSenseUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0691DC9A46114DB282A8F84C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B607C025F57846A0B7FD10B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0C04F6FE149349CF9B87E67A = {
+			isa = PBXGroup;
+			children = (
+				6370EDEA60EF46FDAE507CEF /* MuscleSense */,
+				F11C02B7EED848E7AF91DB49 /* MuscleSenseUITests */,
+				F3A7DF46DFB54D81BAC7A347 /* content */,
+				10381C776DB64B308494C84C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		10381C776DB64B308494C84C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C9D43DA44244E60BEE3BB22 /* MuscleSense.app */,
+				734D99A4061241448A3A3B16 /* MuscleSenseUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		63A318F89077414199032741 /* MuscleSense */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9BA5D43F981C422AB4283BFE /* Build configuration list for PBXNativeTarget "MuscleSense" */;
+			buildPhases = (
+				869726200DC04F158FD19DF7 /* Sources */,
+				0691DC9A46114DB282A8F84C /* Frameworks */,
+				017DAB4B0A9D4F349D2779AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6370EDEA60EF46FDAE507CEF /* MuscleSense */,
+			);
+			name = MuscleSense;
+			productName = MuscleSense;
+			productReference = 4C9D43DA44244E60BEE3BB22 /* MuscleSense.app */;
+			productType = "com.apple.product-type.application";
+		};
+		735620CB667B40CA81FD5095 /* MuscleSenseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 79447D5E17334A20AD478908 /* Build configuration list for PBXNativeTarget "MuscleSenseUITests" */;
+			buildPhases = (
+				29709AEBA1DC42818C471F21 /* Sources */,
+				B607C025F57846A0B7FD10B6 /* Frameworks */,
+				ADF11F45B9B74AD58D8A994B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3A117CC8A43E4E30923B102B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F11C02B7EED848E7AF91DB49 /* MuscleSenseUITests */,
+			);
+			name = MuscleSenseUITests;
+			productName = MuscleSenseUITests;
+			productReference = 734D99A4061241448A3A3B16 /* MuscleSenseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E774CF0DA9BA4CBE89B00A4B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					63A318F89077414199032741 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					735620CB667B40CA81FD5095 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 63A318F89077414199032741;
+					};
+				};
+			};
+			buildConfigurationList = 77479E6228DA47B6A3F096CC /* Build configuration list for PBXProject "MuscleSense" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 0C04F6FE149349CF9B87E67A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 10381C776DB64B308494C84C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				63A318F89077414199032741 /* MuscleSense */,
+				735620CB667B40CA81FD5095 /* MuscleSenseUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		017DAB4B0A9D4F349D2779AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A32BFA1ADAE4F1F8C849CB6 /* content in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADF11F45B9B74AD58D8A994B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		869726200DC04F158FD19DF7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29709AEBA1DC42818C471F21 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3A117CC8A43E4E30923B102B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 63A318F89077414199032741 /* MuscleSense */;
+			targetProxy = FF2E4EBE00774C518960529D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06F767650A4348F7825913B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.0.10;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EC09CE7AB4494ECEB028B08F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 0.0.10;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8D50430D08DE4F0DB78BA9A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "肌感";
+				CODE_SIGN_ENTITLEMENTS = MuscleSense/MuscleSense.entitlements;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于实时动作提示和计次。仅在你点击录制后将无声视频保存在本机，不上传画面或识别结果。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "经你授权后读取最近的身高、体重和体脂率，用于在本机核对并导入身体数据。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "仅在你确认后，将选中的力量训练时段与有效时长记录到 Apple 健康。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "仅在你选择局域网内的私教模型地址并确认发送时，连接该自定义服务。";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				PRODUCT_BUNDLE_IDENTIFIER = com.musclesense.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		EB15928C1CD14E01B5047021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "肌感";
+				CODE_SIGN_ENTITLEMENTS = MuscleSense/MuscleSense.entitlements;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于实时动作提示和计次。仅在你点击录制后将无声视频保存在本机，不上传画面或识别结果。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "经你授权后读取最近的身高、体重和体脂率，用于在本机核对并导入身体数据。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "仅在你确认后，将选中的力量训练时段与有效时长记录到 Apple 健康。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "仅在你选择局域网内的私教模型地址并确认发送时，连接该自定义服务。";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				PRODUCT_BUNDLE_IDENTIFIER = com.musclesense.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A9DC6315DAB24DC787CF3227 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.musclesense.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = MuscleSense;
+			};
+			name = Debug;
+		};
+		21A395A9D3814FAA97986798 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.musclesense.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_TARGET_NAME = MuscleSense;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		77479E6228DA47B6A3F096CC /* Build configuration list for PBXProject "MuscleSense" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06F767650A4348F7825913B4 /* Debug */,
+				EC09CE7AB4494ECEB028B08F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9BA5D43F981C422AB4283BFE /* Build configuration list for PBXNativeTarget "MuscleSense" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D50430D08DE4F0DB78BA9A9 /* Debug */,
+				EB15928C1CD14E01B5047021 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		79447D5E17334A20AD478908 /* Build configuration list for PBXNativeTarget "MuscleSenseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9DC6315DAB24DC787CF3227 /* Debug */,
+				21A395A9D3814FAA97986798 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E774CF0DA9BA4CBE89B00A4B /* Project object */;
+}

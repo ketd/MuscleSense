@@ -1,0 +1,66 @@
+{
+  "name": "蝴蝶夹胸机",
+  "angle": 29,
+  "elevation": 17,
+  "refs": [
+    [
+      "Life Fitness · Insignia Pectoral Fly / Rear Deltoid",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-pectoral-fly-rear-deltoid"
+    ]
+  ],
+  "note": "双功能蝴蝶机，顶部有两组起始角调节盘。两臂绕各自竖直轴运动。",
+  "id": "pec-deck",
+  "triangles": 33744,
+  "sizeXYZ": [
+    1.93538,
+    1.744,
+    2.01866
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "pec-deck_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "weights",
+      "node": "pec-deck_weights",
+      "pivot": [
+        -0.73081,
+        0.3395,
+        0.639
+      ]
+    },
+    {
+      "name": "seat",
+      "node": "pec-deck_seat",
+      "pivot": [
+        0.08219,
+        -0.1795,
+        0.315
+      ]
+    },
+    {
+      "name": "arm_L",
+      "node": "pec-deck_arm_L",
+      "pivot": [
+        -0.09781,
+        -0.1265,
+        1.799
+      ]
+    },
+    {
+      "name": "arm_R",
+      "node": "pec-deck_arm_R",
+      "pivot": [
+        0.26219,
+        -0.1265,
+        1.799
+      ]
+    }
+  ]
+}

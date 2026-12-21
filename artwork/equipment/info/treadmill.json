@@ -1,0 +1,57 @@
+{
+  "name": "商用电动跑步机",
+  "angle": 48,
+  "elevation": 23,
+  "refs": [
+    [
+      "Life Fitness · Integrity+ Treadmill",
+      "https://www.lifefitness.com/en-us/catalog/cardio/treadmills/integrity-plus"
+    ]
+  ],
+  "note": "显示屏绕横轴调整角度，前后滚筒分别绕 X 轴转动。跑带为静态表面。",
+  "id": "treadmill",
+  "triangles": 27198,
+  "sizeXYZ": [
+    0.89418,
+    2.09491,
+    1.41537
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "treadmill_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rear_roller",
+      "node": "treadmill_rear_roller",
+      "pivot": [
+        0.0,
+        -0.960456,
+        0.158
+      ]
+    },
+    {
+      "name": "drive_roller",
+      "node": "treadmill_drive_roller",
+      "pivot": [
+        0.0,
+        0.583544,
+        0.158
+      ]
+    },
+    {
+      "name": "display_tilt",
+      "node": "treadmill_display_tilt",
+      "pivot": [
+        0.0,
+        0.581544,
+        1.123
+      ]
+    }
+  ]
+}

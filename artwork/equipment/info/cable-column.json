@@ -1,0 +1,93 @@
+{
+  "name": "单柱拉力器",
+  "angle": 32,
+  "elevation": 13,
+  "refs": [
+    [
+      "Life Fitness · Signature Cable Column",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/signature-series-cable-column"
+    ]
+  ],
+  "note": "滑座、直杆、钢缆、动滑轮和选中配重分组，滑座可沿立柱升降。",
+  "id": "cable-column",
+  "triangles": 33741,
+  "sizeXYZ": [
+    1.447,
+    1.4,
+    2.3355
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "node": "cable-column_base",
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "selected",
+      "node": "cable-column_selected",
+      "pivot": [
+        0.0,
+        0.508,
+        0.639
+      ]
+    },
+    {
+      "name": "moving_sheave",
+      "node": "cable-column_moving_sheave",
+      "pivot": [
+        0.0,
+        0.508,
+        0.972
+      ]
+    },
+    {
+      "name": "reeve_b",
+      "node": "cable-column_reeve_b",
+      "pivot": [
+        0.0,
+        0.463,
+        0.972
+      ]
+    },
+    {
+      "name": "reeve_a",
+      "node": "cable-column_reeve_a",
+      "pivot": [
+        0.0,
+        0.553,
+        0.972
+      ]
+    },
+    {
+      "name": "carriage",
+      "node": "cable-column_carriage",
+      "pivot": [
+        0.0,
+        -0.07,
+        1.622
+      ]
+    },
+    {
+      "name": "line",
+      "node": "cable-column_line",
+      "pivot": [
+        0.0,
+        -0.07,
+        1.622
+      ]
+    },
+    {
+      "name": "bar",
+      "node": "cable-column_bar",
+      "pivot": [
+        0.0,
+        -0.24,
+        1.315
+      ]
+    }
+  ]
+}
