@@ -6,7 +6,7 @@
 <p align="center"><strong>点选想练的肌肉，旋转 3D 模型看动作，练完按组回看录像。</strong></p>
 <p align="center">
   <a href="https://github.com/ketd/MuscleSense/actions/workflows/build.yml"><img src="https://github.com/ketd/MuscleSense/actions/workflows/build.yml/badge.svg?branch=main" alt="iOS 与 Android 构建状态"></a>
-  &nbsp; <a href="https://github.com/ketd/MuscleSense/releases/tag/v0.0.10">v0.0.10</a> &nbsp;·&nbsp; iOS 17+ &nbsp;·&nbsp; Android 8.0+
+  &nbsp; <a href="https://github.com/ketd/MuscleSense/releases/tag/v0.0.11">v0.0.11</a> &nbsp;·&nbsp; iOS 17+ &nbsp;·&nbsp; Android 8.0+
 </p>
 
 <p align="center">
@@ -63,15 +63,17 @@
 
 ## 下载安装
 
-从 [GitHub Releases](https://github.com/ketd/MuscleSense/releases/latest) 下载最新版本，无需登录。下表提供 v0.0.10 的直接下载链接。
+从 [GitHub Releases](https://github.com/ketd/MuscleSense/releases/latest) 下载最新版本，无需登录。下表提供 v0.0.11 的直接下载链接。
 
 | 使用环境 | 下载文件 | 安装方式 |
 | --- | --- | --- |
-| Android 手机 | [Android APK](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-android-debug.apk) | 首次安装可直接打开 APK。调试包使用临时签名，升级时签名须与旧版一致。卸载会清除本地数据。 |
-| Apple 芯片 Mac | [模拟器 ZIP](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-ios-simulator.zip) | 解压后把 `MuscleSense.app` 拖进已启动的 iOS 模拟器。 |
-| iPhone | [未签名 IPA](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/MuscleSense-0.0.10-ios-unsigned.ipa) | 未签名，不能直接安装。需使用自己的 Apple 开发证书和支持 HealthKit 的描述文件签名。 |
+| Android 手机 | [Android 正式版 APK](https://github.com/ketd/MuscleSense/releases/download/v0.0.11/MuscleSense-0.0.11-android.apk) | 下载后打开 APK 安装。后续正式版使用同一签名，可直接覆盖升级。 |
+| Apple 芯片 Mac | [模拟器 ZIP](https://github.com/ketd/MuscleSense/releases/download/v0.0.11/MuscleSense-0.0.11-ios-simulator.zip) | 解压后把 `MuscleSense.app` 拖进已启动的 iOS 模拟器。 |
+| iPhone | [未签名 IPA](https://github.com/ketd/MuscleSense/releases/download/v0.0.11/MuscleSense-0.0.11-ios-unsigned.ipa) | 未签名，不能直接安装。需使用自己的 Apple 开发证书和支持 HealthKit 的描述文件签名。 |
 
-下载后可使用 [SHA256SUMS.txt](https://github.com/ketd/MuscleSense/releases/download/v0.0.10/SHA256SUMS.txt) 核对文件。
+**已安装 Android 调试版？** 从 v0.0.11 起，正式版和旧调试版可以同时安装，数据彼此独立。训练记录和录像不会自动迁移，请保留有数据的旧版。体测数据可以通过 [CSV 导出和导入](BODY_DATA.md) 转移。
+
+下载后可使用 [SHA256SUMS.txt](https://github.com/ketd/MuscleSense/releases/download/v0.0.11/SHA256SUMS.txt) 核对文件。
 
 两端分别使用 SwiftUI + Metal 和 Kotlin + Jetpack Compose + OpenGL ES，共用中文资料与三维资源。应用已在模拟器验证，尚未完成实体手机验收。[从源码运行、测试和扩充动作](BUILD.md)
 
