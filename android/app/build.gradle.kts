@@ -9,11 +9,22 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.musclesense.app"
+        applicationId = "com.musclesense"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.0.10"
+        versionCode = 12
+        versionName = "0.0.11"
+    }
+
+    buildTypes {
+        debug {
+            // Keep pre-release installs and their private training data intact.
+            applicationIdSuffix = ".app"
+        }
+        release {
+            applicationIdSuffix = ".android"
+            isDebuggable = false
+        }
     }
 
     sourceSets["main"].assets.srcDir(rootProject.file("../content"))

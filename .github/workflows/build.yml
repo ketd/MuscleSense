@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   android:
-    name: Android · Tests and APK
+    name: Android · Release tests and APK
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -35,10 +35,10 @@ jobs:
           java-version: '17'
       - name: Test, build and verify the APK
         run: tools/ci/android.sh
-      - name: Upload debug APK
+      - name: Upload unsigned release APK for signing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: dist/*-android-debug.apk
+          path: dist/*-android-unsigned.apk
           archive: false
           if-no-files-found: error
           retention-days: 14

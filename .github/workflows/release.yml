@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       version:
-        description: App version, e.g. 0.0.10
+        description: App version, e.g. 0.0.11
         required: true
         type: string
       notes:
@@ -26,6 +26,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    environment: android-release
     timeout-minutes: 15
     permissions:
       actions: read
@@ -57,13 +58,13 @@ jobs:
             jq -e --arg tag "refs/tags/v$VERSION" --arg sha "$commit" \
             'all(.[]; .ref != $tag or .object.sha == $sha)'
           gh api "$api/actions/runs/$RUN_ID/artifacts" > artifacts.json
-          for suffix in android-debug.apk ios-simulator.zip ios-unsigned.ipa; do
+          for suffix in android-unsigned.apk ios-simulator.zip ios-unsigned.ipa; do
             file="MuscleSense-$VERSION-$suffix"
             digest=$(jq -er --arg file "$file" '
               .artifacts[] | select(.name == $file and .expired == false) | .digest
             ' artifacts.json)
             [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
-            printf '%s  %s\n' "${digest#sha256:}" "$file" >> SHA256SUMS.txt
+            printf '%s  %s\n' "${digest#sha256:}" "$file" >> inputs.sha256
           done
       - name: Fetch original build files
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -75,13 +76,39 @@ jobs:
           skip-decompress: true
           path: packages
           digest-mismatch: error
-      - name: Verify and publish the tested commit
+      - name: Verify the downloaded artifacts
+        run: (cd packages && sha256sum --strict --check ../inputs.sha256)
+      - name: Load signing script from the main workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: automation
+          sparse-checkout: tools/ci
+      - name: Sign Android and verify the release certificate
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ANDROID_KEYSTORE=$(mktemp "$RUNNER_TEMP/musclesense.XXXXXX")
+          export ANDROID_KEYSTORE
+          trap 'rm -f "$ANDROID_KEYSTORE"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE"
+          unset ANDROID_KEYSTORE_BASE64
+          automation/tools/ci/sign-android.sh "$VERSION" packages
+      - name: Publish the signed APK and both iOS builds
         env:
           GH_TOKEN: ${{ github.token }}
           HIGHLIGHTS: ${{ inputs.notes }}
         run: |
           set -euo pipefail
-          (cd packages && sha256sum --strict --check ../SHA256SUMS.txt)
+          (
+            cd packages
+            sha256sum "MuscleSense-$VERSION-android.apk" \
+              "MuscleSense-$VERSION-ios-simulator.zip" "MuscleSense-$VERSION-ios-unsigned.ipa"
+          ) > SHA256SUMS.txt
           {
             printf '%s\n\n' "$HIGHLIGHTS"
             cat <<'EOF'
@@ -89,7 +116,7 @@ jobs:
 
           | 平台 | 文件 | 说明 |
           | --- | --- | --- |
-          | Android 8.0+ | android-debug.apk | 调试包。签名不同会导致覆盖安装失败。请勿为升级而卸载带有本地记录的旧版。 |
+          | Android 8.0+ | android.apk | 正式签名 APK，可直接安装。与旧调试版独立，保留旧版即可继续查看原有记录和录像。 |
           | Apple 芯片 Mac | ios-simulator.zip | 解压后将 MuscleSense.app 拖进 iOS 17 或更新版本的模拟器。 |
           | iPhone | ios-unsigned.ipa | 未签名，需用自己的 Apple 开发证书和支持 HealthKit 的描述文件签名后安装。 |
 
@@ -100,6 +127,6 @@ jobs:
           } > notes.md
           gh release create "v$VERSION" --target "$(jq -r .head_sha run.json)" \
             --title "肌感 MuscleSense v$VERSION" --notes-file notes.md \
-            "packages/MuscleSense-$VERSION-android-debug.apk" \
+            "packages/MuscleSense-$VERSION-android.apk" \
             "packages/MuscleSense-$VERSION-ios-simulator.zip" \
             "packages/MuscleSense-$VERSION-ios-unsigned.ipa" SHA256SUMS.txt
