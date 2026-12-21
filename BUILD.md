@@ -6,7 +6,7 @@
 
 安装包见 [GitHub Releases](https://github.com/ketd/MuscleSense/releases/latest)。自 v0.0.11 起，Android 正式版使用独立的应用标识 `com.musclesense.android` 和固定发布证书。旧调试版 `com.musclesense.app` 可以留在同一台手机上。两个应用的数据分别存储，卸载旧版会删除它的本地数据。
 
-维护者可在 [Publish release](https://github.com/ketd/MuscleSense/actions/workflows/release.yml) 选择 **Run workflow**，使用 `main` 分支，填写成功的 [Native builds](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 运行编号、版本号（例如 `0.0.11`）和可选的更新说明。运行编号是构建详情地址中 `/actions/runs/` 后的数字。
+维护者可在 [Publish release](https://github.com/ketd/MuscleSense/actions/workflows/release.yml) 选择 **Run workflow**，使用 `main` 分支，填写成功的 [Native builds](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 运行编号、版本号（例如 `0.0.12`）和可选的更新说明。运行编号是构建详情地址中 `/actions/runs/` 后的数字。
 
 发布工作流只接收本仓库 `main` 分支推送或手动触发的成功构建。它先核对三个构建产物的文件名和 SHA-256，再签名并验证 Android APK，保留两份原始 iOS 包，最后为三个发布文件重新计算 SHA-256，并在构建对应的提交上创建标签和公开 Release。已有 Release 不会被覆盖。请在 Actions 产物过期前发布。
 
@@ -14,7 +14,7 @@
 
 普通构建和拉取请求不需要密钥。手动发布时，[发布工作流](.github/workflows/release.yml) 在仅允许 `main` 分支的 `android-release` 环境中读取两项机密。`ANDROID_KEYSTORE_BASE64` 是 PKCS#12 密钥库的 Base64，`ANDROID_KEYSTORE_PASSWORD` 是密钥库及私钥密码，别名为 `musclesense`。临时密钥文件在签名步骤结束后删除。维护者应在仓库外妥善备份加密密钥库并分开保管密码。
 
-[签名脚本](tools/ci/sign-android.sh) 会核对应用标识、版本、对齐方式、调试标记和证书。使用 Android SDK Build Tools 的 `apksigner verify --verbose --print-certs MuscleSense-0.0.11-android.apk` 可验证下载文件的签名。发布证书 SHA-256 指纹为 `319a521bbef50e4da55f658f79a1950be2d76a0a15213d9debc0657cae02d9d6`。文件本身的校验值见每个版本附带的 `SHA256SUMS.txt`。
+[签名脚本](tools/ci/sign-android.sh) 会核对应用标识、版本、对齐方式、调试标记和证书。使用 Android SDK Build Tools 的 `apksigner verify --verbose --print-certs MuscleSense-0.0.12-android.apk` 可验证下载文件的签名。发布证书 SHA-256 指纹为 `319a521bbef50e4da55f658f79a1950be2d76a0a15213d9debc0657cae02d9d6`。文件本身的校验值见每个版本附带的 `SHA256SUMS.txt`。
 
 ## 自动打包
 
@@ -28,7 +28,7 @@
 
 向 `main` 推送、向其提交拉取请求或推送 `v` 开头的版本标签时会运行[构建工作流](.github/workflows/build.yml)。也可在 Actions 中选择 **Run workflow**。构建工作流使用只读权限，检查版本、运行测试、编译两端并逐个核对随包资源。它不会上传到应用商店。
 
-版本由 [Android 配置](android/app/build.gradle.kts) 和 [iOS 工程](ios/MuscleSense.xcodeproj/project.pbxproj) 共同定义。升级时同步修改 `versionName` 与 `MARKETING_VERSION`，递增 `versionCode` 与 `CURRENT_PROJECT_VERSION`。如需打标签，名称应与显示版本一致，例如 `v0.0.11`。
+版本由 [Android 配置](android/app/build.gradle.kts) 和 [iOS 工程](ios/MuscleSense.xcodeproj/project.pbxproj) 共同定义。升级时同步修改 `versionName` 与 `MARKETING_VERSION`，递增 `versionCode` 与 `CURRENT_PROJECT_VERSION`。如需打标签，名称应与显示版本一致，例如 `v0.0.12`。
 
 ## 运行和测试
 
