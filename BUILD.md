@@ -2,9 +2,17 @@
 
 [回到肌感首页](README.md) · [本地运行](#运行和测试) · [扩充动作](#扩充动作)
 
+## 版本发布
+
+安装包见 [GitHub Releases](https://github.com/ketd/MuscleSense/releases/latest)。发布使用同一次成功构建的原文件，保留该次 Android 调试签名，并附带 SHA256SUMS.txt。不同构建的签名仍可能不同。
+
+维护者可在 [Publish release](https://github.com/ketd/MuscleSense/actions/workflows/release.yml) 选择 **Run workflow**，使用 `main` 分支，填写成功的 [Native builds](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 运行编号、版本号（例如 `0.0.10`）和可选的更新说明。运行编号是构建详情地址中 `/actions/runs/` 后的数字。
+
+发布工作流只接收本仓库 `main` 分支推送或手动触发的成功构建。它核对三个文件名和 SHA-256，再为实际构建的提交创建版本标签和公开 Release。已有 Release 不会被覆盖。请在 Actions 产物过期前发布。
+
 ## 自动打包
 
-在 [GitHub Actions](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 登录后，选择 `main` 上成功的构建，在页面底部的 **Artifacts** 下载文件。每次构建保留 14 天。
+如需试用尚未发布的构建，登录 [GitHub Actions](https://github.com/ketd/MuscleSense/actions/workflows/build.yml) 后选择 `main` 上成功的构建，在页面底部的 **Artifacts** 下载文件。每次构建保留 14 天。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -12,7 +20,7 @@
 | `*-ios-simulator.zip` | Apple 芯片 Mac 的 iOS 模拟器包。解压后，把 `MuscleSense.app` 拖到已启动的模拟器窗口。 |
 | `*-ios-unsigned.ipa` | iOS 真机未签名包，不能直接安装。需使用自己的 Apple 开发团队、证书和包含 HealthKit 能力的描述文件签名。 |
 
-向 `main` 推送、向其提交拉取请求或推送 `v` 开头的版本标签时会运行[构建工作流](.github/workflows/build.yml)。也可在 Actions 中选择 **Run workflow**。工作流使用只读权限，检查版本、运行测试、编译两端并逐个核对随包资源。它不会上传到应用商店。
+向 `main` 推送、向其提交拉取请求或推送 `v` 开头的版本标签时会运行[构建工作流](.github/workflows/build.yml)。也可在 Actions 中选择 **Run workflow**。构建工作流使用只读权限，检查版本、运行测试、编译两端并逐个核对随包资源。它不会上传到应用商店。
 
 版本由 [Android 配置](android/app/build.gradle.kts) 和 [iOS 工程](ios/MuscleSense.xcodeproj/project.pbxproj) 共同定义。升级时同步修改 `versionName` 与 `MARKETING_VERSION`，递增 `versionCode` 与 `CURRENT_PROJECT_VERSION`。如需打标签，名称应与显示版本一致，例如 `v0.0.10`。
 
