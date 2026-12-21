@@ -19,10 +19,14 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
     private let session = AVCaptureSession()
     private let output = AVCaptureVideoDataOutput()
     private let front:Bool
+    private let widest:Bool
+    private let configured:@MainActor @Sendable (String) -> Void
     private var analysis:PoseRecognition
     private var retryAfter = -Double.infinity
     private var exerciseKey:UUID
-    private let writer:CaptureWriter?
+    private let mayRecord:Bool
+    private var writer:CaptureWriter?
+    private var started=false
     private let display:@MainActor @Sendable (PoseFrame,Double,UUID) -> Void
     private let tick:@MainActor @Sendable (Double) -> Void
     private let closing:@MainActor @Sendable () -> Void
@@ -40,15 +44,18 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
     private var testTask:Task<Void,Never>?
     #endif
 
-    init(front:Bool,exercise:PoseExercise,key:UUID,url:URL?,
+    init(front:Bool,widest:Bool,exercise:PoseExercise,key:UUID,mayRecord:Bool,
+         configured:@escaping @MainActor @Sendable (String)->Void,
          display:@escaping @MainActor @Sendable (PoseFrame,Double,UUID)->Void,
          tick:@escaping @MainActor @Sendable (Double)->Void,
          closing:@escaping @MainActor @Sendable ()->Void,
          finished:@escaping @MainActor @Sendable (CaptureProduct)->Void) {
         self.front = front
+        self.widest = widest
+        self.configured = configured
         self.analysis = PoseRecognition(exercise)
         self.exerciseKey = key
-        self.writer = url.map { CaptureWriter(target:$0) }
+        self.mayRecord = mayRecord
         self.display = display
         self.tick = tick
         self.closing = closing
@@ -59,7 +66,6 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
         queue.async { [self] in
             active = true
             do {
-                try writer?.preflight()
                 #if DEBUG
                 if let fixture = CaptureFixture.source() {
                     testTask = Task { [weak self] in
@@ -75,7 +81,8 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
                     return
                 }
                 #endif
-                try configure()
+                let lens = try configure()
+                DispatchQueue.main.async { [configured] in configured(lens) }
                 let center = NotificationCenter.default
                 for event in [AVCaptureSession.wasInterruptedNotification,AVCaptureSession.runtimeErrorNotification] {
                     let token = center.addObserver(forName:event,object:session,queue:nil) { [weak self] _ in
@@ -101,22 +108,61 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
         }
     }
 
-    private func configure() throws {
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera,for:.video,position:front ? .front : .back)
-        else { throw PoseFailure("设备没有这个镜头，可切换镜头或选择视频。") }
-        let input = try AVCaptureDeviceInput(device:device)
+    private func configure() throws -> String {
         session.beginConfiguration()
         session.automaticallyConfiguresApplicationAudioSession = false
         defer { session.commitConfiguration() }
+        if front {
+            let lenses = SelfieLenses.discover()
+            if let wide = lenses.wider, widest || lenses.standard == nil {
+                do {
+                    try attach(wide.device,format:wide.format)
+                    if wide.device.isCenterStageActive { return "前置 · 人物居中" }
+                    return wide.device.deviceType == .builtInUltraWideCamera ? "前置超广角" : "前置广角"
+                } catch {
+                    // Keep the user's ordinary front camera available if the
+                    // wider format cannot deliver simultaneous video output.
+                    guard lenses.standard != nil else { throw error }
+                }
+            }
+            guard let device = lenses.standard else { throw PoseFailure("没有可用的前置镜头，请切换后置镜头。") }
+            try attach(device,format:nil)
+            if device.isCenterStageActive { return "前置 · 人物居中" }
+            return widest && lenses.wider != nil ? "已回退标准前置" : "前置标准"
+        }
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera,for:.video,position:.back)
+        else { throw PoseFailure("没有可用的后置镜头，请切换前置镜头。") }
+        try attach(device,format:nil)
+        return "后置"
+    }
+
+    private func attach(_ device:AVCaptureDevice,format:AVCaptureDevice.Format?) throws {
+        let input = try AVCaptureDeviceInput(device:device)
         guard session.canAddInput(input) else { throw PoseFailure("相机暂不可用，请关闭其他相机应用后重试。") }
         session.addInput(input)
-        if session.canSetSessionPreset(.hd1280x720) { session.sessionPreset = .hd1280x720 }
-        else if session.canSetSessionPreset(.medium) { session.sessionPreset = .medium }
+        var connected = false
+        defer {
+            if !connected {
+                if session.outputs.contains(output) { session.removeOutput(output) }
+                session.removeInput(input)
+            }
+        }
+        if format == nil {
+            if session.canSetSessionPreset(.hd1280x720) { session.sessionPreset = .hd1280x720 }
+            else if session.canSetSessionPreset(.medium) { session.sessionPreset = .medium }
+        }
+        if front { try SelfieLenses.configure(device,format:format) }
         output.alwaysDiscardsLateVideoFrames = true
-        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA]
         guard session.canAddOutput(output) else { throw PoseFailure("相机不支持视频分析，请选择本地视频。") }
         session.addOutput(output)
-        guard let connection = output.connection(with:.video) else { throw PoseFailure("无法读取视频画面。") }
+        guard let connection = output.connection(with:.video),
+              output.availableVideoPixelFormatTypes.contains(kCVPixelFormatType_32BGRA) else {
+            throw PoseFailure("无法读取视频画面。")
+        }
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA]
+        if front && connection.isVideoStabilizationSupported {
+            connection.preferredVideoStabilizationMode = .off
+        }
         if connection.isVideoMirroringSupported {
             connection.automaticallyAdjustsVideoMirroring = false
             connection.isVideoMirrored = false
@@ -124,6 +170,7 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
         if connection.isVideoRotationAngleSupported(0) { connection.videoRotationAngle = 0 }
         rotation = AVCaptureDevice.RotationCoordinator(device:device,previewLayer:nil)
         output.setSampleBufferDelegate(self,queue:queue)
+        connected = true
     }
 
     func captureOutput(_ output:AVCaptureOutput, didOutput sampleBuffer:CMSampleBuffer,
@@ -147,7 +194,7 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
         }
         lastFrame = .now
         let elapsed = writer?.elapsed ?? max(0,seconds - (firstTime ?? seconds))
-        if elapsed - lastTick >= 0.2, clockPending.wait(timeout:.now()) == .success {
+        if started, elapsed - lastTick >= 0.2, clockPending.wait(timeout:.now()) == .success {
             lastTick = elapsed
             DispatchQueue.main.async { [tick,clockPending] in
                 tick(elapsed)
@@ -162,7 +209,7 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
                 do { return try analysis.analyze(packet.sample,orientation:packet.orientation,mirror:front) }
                 catch {
                     // A framework analysis error must not discard a user's recording.
-                    guard writer != nil else { stop(error.localizedDescription);return nil }
+                    guard mayRecord else { stop(error.localizedDescription);return nil }
                     retryAfter = packet.elapsed+5
                     return rawPreview(packet)
                 }
@@ -191,6 +238,23 @@ private nonisolated final class PoseCamera: NSObject, AVCaptureVideoDataOutputSa
         var status = PoseStatus()
         status.message = "设备暂时无法分析姿态，录像仍在继续。"
         return PoseFrame(image:image,status:status,progress:nil)
+    }
+
+    /// Keep the camera open. No pre-roll sample reaches the file or the
+    /// fresh counter. A new key also rejects the last in-flight preview.
+    func start(_ exercise:PoseExercise,key:UUID,url:URL?) {
+        queue.async { [self] in
+            guard active,!started else { return }
+            started=true
+            firstTime=nil
+            exerciseKey=key
+            writer=url.map { CaptureWriter(target:$0) }
+            inference.async { [self] in
+                analysis=PoseRecognition(exercise)
+                retryAfter = -.infinity
+                lastPreview = -.infinity
+            }
+        }
     }
 
     func update(_ exercise:PoseExercise,key:UUID) {
@@ -264,12 +328,10 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
 /// Retain a single completion independently of SwiftUI's screen lifetime.
 /// A background assertion covers finalizing the container only, never filming.
 @MainActor private final class RecordingJob {
-    let target: URL
     private var callback:(@MainActor (URL?,Double,String?) -> Void)?
     private var background:UIBackgroundTaskIdentifier = .invalid
 
-    init(_ target:URL, callback:@escaping @MainActor (URL?,Double,String?) -> Void) {
-        self.target = target
+    func attach(_ callback:@escaping @MainActor (URL?,Double,String?) -> Void) {
         self.callback = callback
     }
 
@@ -304,6 +366,13 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
     private(set) var final: PoseStatus?
     private(set) var error = ""
     private(set) var front = true
+    private(set) var useWidest = true
+    private(set) var frontOptions = SelfieLenses.Options.checking
+    private(set) var activeLens = ""
+    private(set) var preparation:CaptureCountdown?
+    private var pending:RecordingJob?
+    var preparing:Bool { preparation != nil }
+    var preparingVideo:Bool { pending != nil }
     private(set) var recording = false
     private(set) var saving = false
     private(set) var elapsed:Double = 0
@@ -344,26 +413,59 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
         camera.update(new,key:exerciseKey)
     }
 
+    func setWidest(_ widest: Bool) {
+        guard front,frontOptions == .selectable,job == nil,!saving,
+              !busy || mode == .camera,widest != useWidest else { return }
+        useWidest = widest
+        if mode == .camera { startCamera(record:preparingVideo) }
+    }
+
     func toggleLens() {
         guard job == nil,!saving else { return }
         let running = mode == .camera
         front.toggle()
-        if running { startCamera() }
+        if running { startCamera(record:preparingVideo) }
         else { reset() }
     }
 
-    func startRecording(to url:URL,onFinish:@escaping @MainActor (URL?,Double,String?) -> Void) {
-        guard job == nil,!saving else { onFinish(nil,0,"当前录像尚未结束。");return }
-        reset()
-        let request = RecordingJob(url,callback:onFinish)
-        job = request
-        authorize(request)
-    }
-
-    func startCamera() {
+    func startCamera(record:Bool=false) {
         guard job == nil,!saving else { return }
         reset()
-        authorize(nil)
+        pending = record ? RecordingJob() : nil
+        authorize(pending)
+    }
+
+    func checkPreview() {
+        guard var state=preparation else { return }
+        state.checkFreshness(now:ProcessInfo.processInfo.systemUptime)
+        if state.phase != preparation?.phase { preparation=state }
+    }
+
+    func startRecording(to url:URL,onFinish:@escaping @MainActor (URL?,Double,String?) -> Void) {
+        guard let pending,preparing,camera != nil,!saving else {
+            onFinish(nil,0,"相机已关闭，请重新开始。")
+            return
+        }
+        pending.attach(onFinish)
+        job=pending
+        self.pending=nil
+        activate(url:url)
+    }
+
+    func startAnalysis() {
+        guard preparing,pending==nil else { return }
+        activate(url:nil)
+    }
+
+    private func activate(url:URL?) {
+        guard let camera else { return }
+        exerciseKey=UUID()
+        preparation=nil
+        frame=nil
+        frameElapsed=0
+        elapsed=0
+        recording = url != nil
+        camera.start(exercise,key:exerciseKey,url:url)
     }
 
     private func authorize(_ request:RecordingJob?) {
@@ -374,10 +476,6 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
             return
         }
         #endif
-        guard AVCaptureDevice.default(.builtInWideAngleCamera,for:.video,position:front ? .front : .back) != nil else {
-            unavailable("当前设备没有可用的\(front ? "前置" : "后置")镜头。可切换镜头或选视频分析。")
-            return
-        }
         mode = .permission
         worker = Task { [weak self] in
             let authorized = await AVCaptureDevice.requestAccess(for:.video)
@@ -394,6 +492,8 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
     private func unavailable(_ text:String,denied:Bool = false) {
         let request = job
         job = nil
+        pending=nil
+        preparation=nil
         worker = nil
         mode = denied ? .denied : .failed
         error = text
@@ -402,12 +502,21 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
 
     private func open(_ request:RecordingJob?,ticket:UUID) {
         worker = nil
-        let capture = PoseCamera(front:front,exercise:exercise,key:exerciseKey,url:request?.target) {
+        let capture = PoseCamera(front:front,widest:useWidest,exercise:exercise,key:exerciseKey,mayRecord:request != nil) {
+            [weak self] lens in
+            guard let self,self.generation == ticket else { return }
+            self.activeLens = lens
+        } display: {
             [weak self] frame,time,key in
             guard let self,self.generation == ticket,self.exerciseKey == key,!self.saving else { return }
+            self.frame = frame
+            if self.preparing {
+                let hint = frame.status.totalFrames == 0 ? "暂时无法识别，可点立即开始录像" : frame.status.setupHint
+                self.preparation?.observe(hint:hint,frame:time,now:ProcessInfo.processInfo.systemUptime)
+                return
+            }
             self.frameElapsed = time
             self.elapsed = max(self.elapsed,time)
-            self.frame = frame
         } tick: { [weak self] time in
             guard let self,self.generation == ticket,!self.saving else { return }
             self.elapsed = max(self.elapsed,time)
@@ -423,14 +532,16 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
             request?.deliver(result)
         }
         self.camera = capture
+        preparation=CaptureCountdown()
         mode = .camera
-        recording = request != nil
         capture.open()
     }
 
     private func captureEnded(_ result:CaptureProduct) {
         generation = UUID()
-        final = frame?.status
+        final = preparing ? nil : frame?.status
+        pending=nil
+        preparation=nil
         frame = nil
         recording = false
         saving = false
@@ -471,6 +582,7 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
     }
 
     func stop() {
+        if preparing { reset();return }
         if job != nil { stopRecording(); return }
         if mode == .camera,let status = frame?.status { finish(status) }
         else { reset() }
@@ -500,6 +612,9 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
         worker = nil
         camera?.stop()
         camera = nil
+        activeLens = ""
+        preparation=nil
+        pending=nil
         frame = nil
         final = nil
         elapsed = 0
@@ -524,5 +639,11 @@ private nonisolated final class PoseMovie: Transferable, Sendable {
             else { reset() }
         }
     }
-    func prepare() { PoseMovie.purgeAbandonedCopies() }
+    func prepare() async {
+        PoseMovie.purgeAbandonedCopies()
+        #if DEBUG
+        if CaptureFixture.source() != nil { return }
+        #endif
+        frontOptions = await SelfieLenses.options()
+    }
 }

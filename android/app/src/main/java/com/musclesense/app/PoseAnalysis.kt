@@ -60,7 +60,11 @@ internal data class PoseAction private constructor(
     }
     val hasRules get() = rule != FormRule.Framing
     val viewHint get() = rule.viewHint
-    val instruction get() = rule.setup
+    val instruction get() = when(id) {
+        "squat" -> "拍到肩、髋、膝和双脚。侧面可测膝角，正面全身入镜可辅助计次。"
+        "biceps-curl" -> "露出肩、髋、肘和手腕。正面请双臂同步，侧面可查看肘角。"
+        else -> rule.setup
+    }
     val angleName get() = rule.angle
     val landmarks get() = rule.joints
     val cue get() = if(hasRules) rule.cue else libraryCue
@@ -147,6 +151,7 @@ internal data class PoseReading(
     val degrees: Int? = null,
     val side: Int? = null,
     val caution: Boolean = false,
+    val pairedView: Boolean = false,
 )
 
 /** Pixel-space included angle. Normalize only by lengths to preserve the camera aspect ratio. */
@@ -192,6 +197,8 @@ internal class PoseCounter(
     private var lastGood: Long? = null
     private var lastTick: Long? = null
     private var previousHold: Long? = null
+    private var pairedCurl = false
+    private var squatBase: SquatProjection? = null
     private var top: SupportHeight? = null
     private var side: Int? = null
     private var reps = initialReps
@@ -204,6 +211,8 @@ internal class PoseCounter(
         firstSeen = null
         movingSince = null
         previousHold = null
+        pairedCurl = false
+        squatBase = null
         top = null
         lastGood = null
         lastTick = null
@@ -225,6 +234,14 @@ internal class PoseCounter(
         val required = action.landmarks
         fun visible(index: Int) = points[index]?.visible(width,height) == true
         val candidates = listOf(0,1).filter { delta -> required.all { visible(it+delta) } }
+        if (action == PoseAction.Squat && side == null) {
+            val projection = if (candidates.size == 2) SquatProjection.from(points,width,height) else null
+            pairedSquat(projection,at)?.let { return it }
+        }
+        if (action == PoseAction.Curl && side == null) {
+            if (candidates.size == 2 && frontFacing(points)) return frontCurl(points,width,height,at)
+            if (pairedCurl) return missed("请正对镜头，让两侧手臂同时入镜。")
+        }
         val chosen = if (side != null) side?.takeIf { it in candidates } else {
             candidates.maxByOrNull { delta -> required.sumOf { points.getValue(it+delta).confidence.toDouble() } }
         } ?: return missed("关节被遮挡或超出画面，请调整机位")
@@ -423,9 +440,72 @@ internal class PoseCounter(
             support.height >= (start?.height?.times(.85f) ?: .65f))
         val bent = finishes(angle) && finishes(second ?: angle) || (support != null && start != null &&
             angle <= rule.start-15 && support.loweredFrom(start))
+        return advance(extended,bent,at,support,chosen,((angle+(second?:angle))/2).roundToInt())
+    }
+
+    // For a curl towards the lens use both wrists relative to their
+    // respective elbows. The projected elbow angle is unreliable here.
+    private fun frontCurl(points:Map<Int,PosePoint>,width:Int,height:Int,at:Long):PoseReading {
+        val a=points.getValue(SHOULDER); val b=points.getValue(SHOULDER+1)
+        val h=points.getValue(HIP); val i=points.getValue(HIP+1)
+        val e=points.getValue(ELBOW); val f=points.getValue(ELBOW+1)
+        val w=points.getValue(WRIST); val v=points.getValue(WRIST+1)
+        val length=(a.distance(h)+b.distance(i))/2
+        if (length<=minOf(width,height)*.12f || minOf(h.y-a.y,i.y-b.y)<=length*.7f)
+            return missed("请站稳，露出双肩和髋部。")
+        if (minOf(e.y-a.y,f.y-b.y)<=length*.26f || maxOf(abs(a.x-e.x),abs(b.x-f.x))>=length*.4f)
+            return missed("请让两侧肘部保持在肩下。")
+        pairedCurl = true
+        val down=minOf(w.y-e.y,v.y-f.y)>.24f*length
+        val up=maxOf(w.y-e.y,v.y-f.y) < -.12f*length
+        lastGood=at
+        return advance(down,up,at,null,0,null)
+    }
+
+    // Front/oblique view: require the two hips and shoulders to move
+    // together over planted feet. Never present a projected knee angle.
+    private fun pairedSquat(now:SquatProjection?,at:Long):PoseReading? {
+        if (now == null) {
+            if (phase == Phase.FindStart) {
+                squatBase = null
+                firstSeen = null
+                return null
+            }
+            return missed("请让两侧肩、髋、膝和脚踝都入镜。")
+        }
+        if (squatBase == null) {
+            if (!now.standing) return null
+            squatBase = now
+            firstSeen = null
+        }
+        val base = squatBase ?: return null
+        if (!now.isAligned(base)) {
+            pause()
+            return missed("请固定镜头，重新站稳。")
+        }
+        lastGood = at
+        val up = now.standing && now.height >= 0.88f*base.height
+        val down = now.leftHeight < base.leftHeight*0.76f &&
+            now.rightHeight < base.rightHeight*0.76f &&
+            now.shoulderHeight < base.shoulderHeight - base.height*0.18f
+        if (phase == Phase.FindStart && !up) {
+            pause()
+            return missed("请先站稳。")
+        }
+        val result = advance(up,down,at,null,0,null)
+        return if (phase == Phase.FindStart) PoseReading("准备","请站稳并保持全身入镜。",reps)
+               else result
+    }
+
+    private fun advance(extended:Boolean,bent:Boolean,at:Long,support:SupportHeight?,chosen:Int,
+                        degrees:Int?): PoseReading {
+        val rule = action.rule
         val threshold = if (phase == Phase.Ready) bent else extended
         if (!threshold) firstSeen = null else if (firstSeen == null) firstSeen = at
-        val stable = at - (firstSeen ?: at) >= 140L
+        // Two samples suffice for short peaks. Keep the full return and
+        // minimum cycle duration gates, including on a fast live stream.
+        val dwell = if (pairedCurl || rule==FormRule.Bridge) 65L else 140L
+        val stable = at - (firstSeen ?: at) >= dwell
         if (phase == Phase.Ready && !extended && movingSince == null) movingSince = at
 
         when {
@@ -461,8 +541,92 @@ internal class PoseCounter(
             Phase.Ready -> if (movingSince == null) "起始位" else rule.going
             Phase.Bent -> rule.returning
         }
-        val cue = if(phase==Phase.FindStart)action.firstHint else action.cue
+        val cue = when {
+            pairedCurl -> if (phase==Phase.FindStart) "请先自然放低双手。" else "双臂同步计次。侧面拍摄可查看肘角。"
+            squatBase != null -> "双侧计次中。侧面拍摄可查看膝角。"
+            phase == Phase.FindStart -> action.firstHint
+            else -> action.cue
+        }
         return PoseReading(stage,if (at < hintUntil) hint else cue,
-            reps,degrees=((angle+(second?:angle))/2).roundToInt(),side=side)
+            reps,degrees=degrees,side=chosen,pairedView=squatBase!=null || pairedCurl)
     }
+}
+
+// At the bottom a projected thigh can become very short. Use both hips
+// relative to the ankles and standing height instead of a projected angle.
+private class SquatProjection(
+    val leftHeight:Float, val rightHeight:Float, val shoulderHeight:Float,
+    val leftFoot:PosePoint, val rightFoot:PosePoint, val standing:Boolean,
+) {
+    val height get() = (leftHeight+rightHeight)/2
+    fun isAligned(base:SquatProjection):Boolean {
+        // Both supports must remain planted even if the tracker swaps L/R.
+        val direct=maxOf(leftFoot.distance(base.leftFoot),rightFoot.distance(base.rightFoot))
+        val swapped=maxOf(leftFoot.distance(base.rightFoot),rightFoot.distance(base.leftFoot))
+        return minOf(direct,swapped) < base.height*0.20f
+    }
+
+    companion object {
+        // The caller has already checked visibility on both sides.
+        fun from(points:Map<Int,PosePoint>,width:Int,height:Int):SquatProjection? {
+            val s=points.getValue(SHOULDER); val t=points.getValue(SHOULDER+1)
+            val h=points.getValue(HIP); val i=points.getValue(HIP+1)
+            val k=points.getValue(KNEE); val l=points.getValue(KNEE+1)
+            val a=points.getValue(ANKLE); val b=points.getValue(ANKLE+1)
+            val torso=(s.distance(h)+t.distance(i))/2
+            if (torso<=minOf(width,height)*0.055f ||
+                minOf(h.y-s.y,i.y-t.y)<=torso*0.32f || minOf(a.y-k.y,b.y-l.y)<=torso*0.18f ||
+                abs(a.x-b.x)<=torso*0.18f || abs(h.x-i.x)<=torso*0.14f) return null
+            val upright=torso>minOf(width,height)*0.09f && minOf(a.y-h.y,b.y-i.y)>torso*1.05f &&
+                minOf(k.y-h.y,l.y-i.y)>torso*0.38f &&
+                minOf(poseAngle(h,k,a) ?: 0.0,poseAngle(i,l,b) ?: 0.0)>140
+            return SquatProjection(a.y-h.y,b.y-i.y,(a.y-s.y+b.y-t.y)/2,a,b,upright)
+        }
+    }
+}
+
+private fun frontFacing(points:Map<Int,PosePoint>):Boolean {
+    val a=points[SHOULDER] ?: return false
+    val b=points[SHOULDER+1] ?: return false
+    val h=points[HIP] ?: return false
+    val i=points[HIP+1] ?: return false
+    val length=(a.distance(h)+b.distance(i))/2
+    return abs(a.x-b.x)>length*.50f && abs(h.x-i.x)>length*.25f
+}
+
+/** Positioning before capture, independent of the repetition counter. */
+internal fun setupHint(action:PoseAction,points:Map<Int,PosePoint>,width:Int,height:Int):String? {
+    val enter="请走到镜头前，保持单人入镜。"
+    if (width<=0 || height<=0) return enter
+    val sides = (0..1).map { offset ->
+        action.landmarks.mapNotNull { id ->
+            points[id+offset]?.takeIf { it.visible(width,height) }?.let { id to it }
+        }.toMap()
+    }
+    val best=sides.maxBy { it.size }
+    if (best.isEmpty()) return enter
+    val paired=action.needsBothArms || ((action==PoseAction.Squat || action==PoseAction.Curl) &&
+        sides.all { SHOULDER in it && HIP in it } && frontFacing(points))
+    val chosen = if (paired) sides else listOf(best)
+    val joints = chosen.flatMap { it.values }
+    val floor = when (action.rule) {
+        FormRule.Plank, FormRule.PushUp, FormRule.Bridge, FormRule.HipThrust,
+        FormRule.LyingExtension, FormRule.ProneCurl -> true
+        else -> false
+    }
+    val farther=if (floor) "请把手机放远一些" else "请后退一点"
+    if (joints.any { it.x<width*.04f || it.x>width*.96f }) return "身体靠近画面边缘，往画面中间移一点。"
+    if (joints.any { it.y<height*.045f || it.y>height*.955f }) return farther+"，上下留出活动空间。"
+    if (ANKLE in action.landmarks && chosen.any { ANKLE !in it }) return farther+"，让脚踝也进入画面。"
+    if (SHOULDER !in best || HIP !in best) return farther+"，让肩膀和髋部同时入镜。"
+    if (chosen.any { it.size<action.landmarks.size }) {
+        if (WRIST in action.landmarks && chosen.any { WRIST !in it }) return "请让手腕入镜，别让器械挡住手臂。"
+        return if (action.needsBothArms) "请正对镜头，露出两侧手臂。" else "请调整机位，露出同一侧的关节。"
+    }
+    val torso=best.getValue(SHOULDER).distance(best.getValue(HIP))
+    if (torso<maxOf(width,height)*.085f) return "离镜头有点远，请靠近一些。"
+    if (torso>minOf(width,height)*.68f) return farther+"，给动作留出空间。"
+    if (action.needsBothArms && abs(sides[0].getValue(SHOULDER).x-sides[1].getValue(SHOULDER).x)<torso*.38f)
+        return "请正对镜头，露出两侧手臂。"
+    return null
 }

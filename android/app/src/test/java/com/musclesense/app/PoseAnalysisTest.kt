@@ -146,4 +146,58 @@ class PoseAnalysisTest {
         e.frame(masked,1780);e.frame(support,2100)
         assertEquals(0,e.frame(support,2400).reps)
     }
+
+    @Test fun squatFromFrontCountsHeightCyclesOnlyWithBothFeetAndNoProjectedAngle() {
+        fun pair(shoulderY:Int, hipY:Int, feetY:Int=850):Map<Int,PosePoint> {
+            val one=mapOf(SHOULDER to p(400,shoulderY),HIP to p(435,hipY),
+                KNEE to p(400,650),ANKLE to p(395,feetY))
+            return one + one.entries.associate { (id,q) -> id+1 to q.copy(x=1000-q.x) }
+        }
+        val up=pair(200,440)
+        val down=pair(432,620)
+        fun cycle(bottom: Map<Int,PosePoint>, gap:Long=0L):PoseReading {
+            val meter=PoseCounter(PoseAction.Squat)
+            for ((ms,body) in listOf(0L to up,200L to up,450L to bottom,730L to bottom,970L+gap to up)) {
+                assertNull(meter.frame(body,ms).degrees)
+            }
+            return meter.frame(up,1170L+gap)
+        }
+        val done=cycle(down)
+        assertEquals(1,done.reps)
+        assertTrue(done.pairedView)
+        assertEquals(0,cycle(pair(315,505)).reps) // torso bend
+        assertEquals(0,cycle(pair(432,620,720)).reps) // camera or feet moved
+        assertEquals(0,cycle(down-(ANKLE+1)).reps)
+        assertEquals(0,cycle(down,600L).reps)
+        assertEquals(0,cycle(down+(HIP+1 to up.getValue(HIP+1))).reps)
+    }
+
+    @Test fun framingGuidesDistanceCroppingAndBothArmsByAction() {
+        fun tip(points:Map<Int,PosePoint>)=setupHint(PoseAction.Squat,points,1000,1000)
+        assertNull(tip(standing))
+        assertTrue(tip(standing-ANKLE)!!.contains("后退"))
+        assertTrue(tip(standing+(ANKLE to p(400,980)))!!.contains("活动空间"))
+        assertTrue(tip(standing+(ANKLE to p(995,800)))!!.contains("中间"))
+        assertTrue(tip(standing.mapValues { (_,p) -> p.copy(x=400+p.x/4,y=400+p.y/4) })!!.contains("靠近"))
+        assertNotNull(setupHint(actionFor("lateral-raise"),standing,1000,1000))
+        assertNotNull(tip(emptyMap()))
+    }
+
+    @Test fun frontCurlsNeedBothWristsAndNeverReportAProjectedElbowAngle() {
+        fun cycle(sync:Boolean):PoseReading {
+            val engine=PoseCounter(PoseAction.Curl)
+            var last=PoseReading()
+            for ((ms,arm) in listOf(0L to standing,200L to standing,450L to curl,
+                    670L to curl,1000L to standing,1200L to standing)) {
+                val right=(if(sync) arm else standing).entries.associate { (id,p) -> id+1 to p.copy(x=1000-p.x) }
+                last=engine.frame(arm+right,ms)
+            }
+            return last
+        }
+        val done=cycle(true)
+        assertEquals(1,done.reps)
+        assertTrue(done.pairedView)
+        assertNull(done.degrees)
+        assertEquals(0,cycle(false).reps)
+    }
 }

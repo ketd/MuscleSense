@@ -28,12 +28,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun PoseCoach(
@@ -46,6 +48,9 @@ internal fun PoseCoach(
     val action=remember(selected){actionFor(selected)}
     var counter by remember(action){mutableStateOf(PoseCounter(action))}
     var front by rememberSaveable { mutableStateOf(true) }
+    var wide by rememberSaveable { mutableStateOf(true) }
+    var retryStandard by remember { mutableStateOf(false) }
+    var selfie by remember { mutableStateOf(SelfieView.Pending) }
     var beep by rememberSaveable { mutableStateOf(false) }
     var live by remember { mutableStateOf(false) }
     var clip by remember { mutableStateOf<Uri?>(null) }
@@ -61,6 +66,10 @@ internal fun PoseCoach(
     var lastVideo by rememberSaveable { mutableStateOf<String?>(null) }
     var replay by rememberSaveable { mutableStateOf<String?>(null) }
     var camera by remember {mutableStateOf<LifecycleCameraController?>(null)}
+    var countdown by remember { mutableStateOf<RecordingCountdown?>(null) }
+    var framingHint by remember { mutableStateOf<String?>(null) }
+    val preparing = countdown != null
+    val digit = countdown?.digit
     var mode by remember { mutableStateOf(CameraMode.Concurrent) }
     var choosing by remember {mutableStateOf(false)}
     var marker by remember {mutableIntStateOf(0)}
@@ -84,12 +93,27 @@ internal fun PoseCoach(
         return
     }
     fun reset() {
+        countdown=null
+        framingHint=null
         counter=PoseCounter(action)
         reading=PoseReading()
         seen=0;checked=0;progress=0f;frequent=emptyMap();marker=0
         error="";complete="";lastVideo=null;lastTone=0
     }
-    fun start() { reset();denied=false;mode=CameraMode.Concurrent;live=true }
+    fun start() { reset();denied=false;mode=CameraMode.Concurrent;retryStandard=false;live=true }
+    fun reframe() {
+        countdown=null
+        framingHint=null
+        camera=null
+        selfie=SelfieView.Pending
+        mode=CameraMode.Concurrent
+        retryStandard=false
+        counter.pause()
+        checked=0
+        seen=0
+        frequent=emptyMap()
+        reading=reading.copy(stage="等待入镜",message="请再次对准镜头",degrees=null,side=null)
+    }
     fun receive(sample:PoseReading) {
         if(film.paused || film.saving)return
         checked++
@@ -106,7 +130,40 @@ internal fun PoseCoach(
         }
         reading=sample
     }
+    fun startRecording() {
+        val cam=camera ?: return
+        if (!live || countdown == null || film.busy) return
+        reset()
+        error=film.start(cam,selected)
+    }
+    fun receiveLive(sample:PoseReading,hint:String?) {
+        if (!live || film.busy && !film.running) return
+        framingHint=hint
+        val pending=countdown
+        if (pending == null) {
+            receive(sample)
+            return
+        }
+        val next=pending.observe(SystemClock.elapsedRealtime(),hint==null)
+        countdown=next
+        if (next.digit==0) startRecording()
+        else if (beep && next.digit!=null && pending.digit!=next.digit)
+            sound?.startTone(ToneGenerator.TONE_PROP_BEEP,120)
+    }
+    // A frozen camera never advances the countdown, even if the UI clock keeps ticking.
+    LaunchedEffect(preparing) {
+        if (!preparing) return@LaunchedEffect
+        while (countdown!=null) {
+            delay(75L)
+            if (countdown?.stale(SystemClock.elapsedRealtime())==true) {
+                countdown=RecordingCountdown()
+                framingHint="画面已中断，请重新入镜。"
+            }
+        }
+    }
     fun end(label:String) {
+        countdown=null
+        framingHint=null
         choosing=false
         if(film.busy)film.stop()
         live=false
@@ -128,7 +185,7 @@ internal fun PoseCoach(
     val source=clip
     val working=live || source!=null
     BackHandler(working) {
-        if(film.busy)film.stop() else end("已停止")
+        if(preparing)countdown=null else if(film.busy)film.stop() else end("已停止")
     }
     if(working) {
         val view=LocalView.current
@@ -177,18 +234,35 @@ internal fun PoseCoach(
                 Box(modifier.background(Night),contentAlignment=Alignment.Center) {
                     if(source!=null) ClipPose(source,counter,{r,p-> receive(r);progress=p},
                         {end("视频分析完成")},::fail)
-                    else key(front,mode) {
-                        LivePose(front,counter,::receive,::fail,{control,enabled->
-                            camera=if(enabled)control else null
-                        },{
-                            if(film.busy)fail("相机中断，录像已结束。")
-                            else {
-                                mode=if(mode==CameraMode.Concurrent)CameraMode.PreviewSample else CameraMode.AnalysisOnly
-                                reset()
+                    else key(front,wide,retryStandard,mode) {
+                        LivePose(front,wide,retryStandard,counter,
+                            preparing || (film.busy && !film.running),film.busy,::receiveLive,::fail,{control,framing->
+                            if(control==null)countdown=null
+                            camera=control
+                            selfie=framing
+                        },{failedWide->
+                            when {
+                                film.busy -> fail("相机中断，录像已结束。")
+                                failedWide -> { reframe(); retryStandard=true }
+                                mode==CameraMode.AnalysisOnly -> fail("当前镜头不可用，请检查权限或切换镜头。")
+                                else -> {
+                                    mode=if(mode==CameraMode.Concurrent)CameraMode.PreviewSample else CameraMode.AnalysisOnly
+                                    reset()
+                                }
                             }
                         },mode,film.paused)
                     }
-                    if(checked==0 || film.paused) Text(if(film.paused)"录制已暂停" else "正在准备本地分析…",
+                    if(preparing) {
+                        val prompt=framingHint ?: if(digit==null)"已入镜，请保持位置" else "倒数结束后开始录制"
+                        Column(Modifier.padding(horizontal=18.dp).clip(Shape16)
+                            .background(Color.Black.copy(alpha=.70f)).padding(horizontal=20.dp,vertical=14.dp),
+                            horizontalAlignment=Alignment.CenterHorizontally) {
+                            if(digit!=null)Text(digit.toString(),color=Color.White,
+                                fontSize=82.sp,lineHeight=90.sp,fontWeight=FontWeight.Bold)
+                            Text(prompt,color=Color.White,fontSize=21.sp,lineHeight=29.sp,
+                                fontWeight=FontWeight.Bold,textAlign=TextAlign.Center)
+                        }
+                    } else if(checked==0 || film.paused) Text(if(film.paused)"录制已暂停" else "正在准备本地分析…",
                         color=Color.White,fontSize=14.sp,modifier=Modifier.background(Night.copy(.8f),Shape16).padding(12.dp))
                     if(live) Row(Modifier.align(Alignment.TopStart).padding(12.dp).clip(Shape16)
                         .background(Color.Black.copy(.68f)).padding(horizontal=12.dp,vertical=7.dp),
@@ -199,8 +273,24 @@ internal fun PoseCoach(
                             film.paused->"已暂停  "+movieTime(film.ms)
                             film.running->movieTime(film.ms)+"   "+movieSize(film.size)
                             film.busy->"正在启动录制…"
+                            preparing->"准备中 · 未录制"
                             else->"仅预览 · 未录制"
                         },color=Color.White,fontSize=13.sp,fontWeight=FontWeight.Bold)
+                    }
+                    if(live && front && !film.busy && !preparing && selfie!=SelfieView.Pending) {
+                        val canSwitch=selfie==SelfieView.Standard || selfie==SelfieView.Wide
+                        val label=when(selfie) {
+                            SelfieView.Wide -> "广角 · 切回标准"
+                            SelfieView.Standard -> "标准 · 切到广角"
+                            SelfieView.Fallback -> "广角不可用，已用标准"
+                            else -> "系统仅提供标准视野"
+                        }
+                        Text(label, color=Color.White, fontSize=13.sp, fontWeight=FontWeight.Medium,
+                            modifier=Modifier.align(Alignment.BottomCenter).padding(bottom=10.dp)
+                                .clip(Shape16).background(Color.Black.copy(.72f))
+                                .clickable(enabled=canSwitch) {
+                                    if (!film.busy) { reframe();wide=!wide }
+                                }.padding(horizontal=14.dp,vertical=10.dp))
                     }
                     if(source!=null)LinearProgressIndicator(progress={progress},modifier=Modifier.align(Alignment.BottomCenter).fillMaxWidth(),color=Accent)
                 }
@@ -208,27 +298,36 @@ internal fun PoseCoach(
             val report = @Composable { modifier:Modifier->
                 Column(modifier.verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=8.dp),
                     verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    if(preparing) {
+                        Text("稳定入镜后倒数 3 秒，准备期间不录像、不计次。",color=Ink,
+                            fontSize=16.sp,lineHeight=22.sp,fontWeight=FontWeight.Medium)
+                        CoachButton("立即开始",enabled=camera!=null){startRecording()}
+                        CoachButton("取消倒数",bg=Soft,fg=Ink){countdown=null}
+                        return@Column
+                    }
                     if(film.paused)Caption("暂停期间不录制或计次。")
                     else if(action.hasRules)ReadingBar(action,reading)
                     else Caption("仅检查取景，暂不判断动作是否标准。",color=Ember)
-                    Text(if(film.paused)"恢复后请重新就位" else reading.message,modifier=Modifier.heightIn(min=42.dp),color=if(reading.caution)Ember else Ink,
+                    val guidance=framingHint.takeIf { live && !film.busy }
+                    Text(if(film.paused)"恢复后请重新就位" else guidance ?: reading.message,
+                        modifier=Modifier.heightIn(min=42.dp),color=if(guidance!=null || reading.caution)Ember else Ink,
                         fontSize=16.sp,fontWeight=FontWeight.Medium,lineHeight=21.sp)
                     if(error.isNotBlank())Caption(error,color=Ember)
                     if(live && !film.busy) {
                         if(mode==CameraMode.AnalysisOnly)Caption("该镜头不支持同时录制，仅提供实时分析。",color=Ember)
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                             LinkText("切换镜头",color=Muted){
-                                camera=null;front=!front;mode=CameraMode.Concurrent
-                                counter.pause()
-                                reading=reading.copy(stage="等待入镜",message="请再次对准镜头",degrees=null,side=null)
+                                if (!film.busy) { reframe();front=!front }
                             }
                             LinkText("切换动作"){choosing=true}
                             LinkText("结束分析",color=Muted){end("已结束")}
                         }
                         if(mode!=CameraMode.AnalysisOnly)CoachButton("开始录制",enabled=camera!=null&&checked>0) {
-                            camera?.let { cam->
+                            if (camera!=null && !film.busy) {
+                                val hint=framingHint
                                 reset()
-                                error=film.start(cam,selected)
+                                framingHint=hint ?: "请保持单人入镜。"
+                                countdown=RecordingCountdown()
                             }
                         }
                     } else if(live) {
@@ -294,6 +393,10 @@ internal fun PoseCoach(
                 Text("相机",color=Ink,modifier=Modifier.weight(1f),fontWeight=FontWeight.Medium)
                 Choices(listOf("前置","后置"),listOf(if(front)"前置" else "后置")) {front=it=="前置"}
             }
+            if(front)Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                Text("自拍视野",color=Ink,modifier=Modifier.weight(1f),fontWeight=FontWeight.Medium)
+                Choices(listOf("标准","优先广角"),listOf(if(wide)"优先广角" else "标准")) {wide=it=="优先广角"}
+            }
             Row(verticalAlignment=Alignment.CenterVertically) {
                 Text("纠正提示音",fontWeight=FontWeight.Medium,color=Ink,modifier=Modifier.weight(1f))
                 Switch(beep,{beep=it})
@@ -302,7 +405,7 @@ internal fun PoseCoach(
                 if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)start()
                 else permission.launch(Manifest.permission.CAMERA)
             }
-            Caption("预览不录像。点「开始录制」后持续无声录制，可切换动作和标记每组。离开前台、空间不足或相机中断时自动结束并尝试保存。")
+            Caption("预览不录像。点「开始录制」后，稳定入镜倒数 3 秒开始无声录制。也可立即开始。录制中可切换动作和标记每组。离开前台、空间不足或相机中断时自动结束并尝试保存。")
             CoachButton("分析已有视频 · 最长 60 秒",bg=Soft,fg=Ink,enabled=!film.busy) {
                 runCatching {video.launch(arrayOf("video/*"))}.onFailure{error="当前设备不能选择视频。"}
             }

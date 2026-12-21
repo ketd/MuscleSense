@@ -30,6 +30,8 @@ import XCTest
         XCTAssertTrue(app.buttons["startVideo"].waitForExistence(timeout:6))
         shot("RecordHome")
         tap(app,"startVideo")
+        let skip=app.buttons["poseStartNow"]
+        if skip.waitForExistence(timeout:3) { skip.tap() }
         let tag=app.buttons["tagSet"]
         _=tag.waitForExistence(timeout:5)
         try XCTSkipIf(app.staticTexts["模拟镜头不可用，请检查测试文件。"].exists,"Seed tmp/record-fixture.mp4 in simulator data container.")
@@ -38,6 +40,23 @@ import XCTest
         let advanced=XCTNSPredicateExpectation(predicate:NSPredicate(format:"exists == true AND label != '00:00'"),object:clock)
         XCTAssertEqual(XCTWaiter.wait(for:[advanced],timeout:32),.completed,app.debugDescription)
         XCTAssertTrue(tag.isEnabled)
+    }
+
+    func testCancelFramingBeforeFirstFrame() throws {
+        let app=try launch()
+        tap(app,"私教")
+        tap(app,"poseCoach")
+        tap(app,"startVideo")
+        let skip=app.buttons["poseStartNow"]
+        let appeared=skip.waitForExistence(timeout:4)
+        try XCTSkipIf(app.staticTexts["模拟镜头不可用，请检查测试文件。"].exists,"Missing fixture.")
+        XCTAssertTrue(appeared)
+        XCTAssertFalse(app.buttons["tagSet"].exists)
+        XCTAssertFalse(app.staticTexts["videoElapsed"].exists)
+        tap(app,"poseStop")
+        XCTAssertTrue(app.buttons["startVideo"].waitForExistence(timeout:4))
+        XCTAssertTrue(app.buttons["startVideo"].isEnabled)
+        XCTAssertFalse(app.buttons["playSaved"].exists)
     }
 
     func testContinuousRecording() throws {

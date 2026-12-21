@@ -9,6 +9,7 @@ import android.os.SystemClock
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.compose.foundation.background
 import java.util.concurrent.Executors
 import androidx.camera.video.Quality
@@ -69,8 +70,9 @@ internal enum class CameraMode { Concurrent, PreviewSample, AnalysisOnly }
 
 @Composable
 internal fun LivePose(
-    front: Boolean, counter:PoseCounter, onReading:(PoseReading)->Unit, fail:(String)->Unit,
-    onCamera:(LifecycleCameraController?,Boolean)->Unit, onUnavailable:()->Unit,
+    front: Boolean, wide: Boolean, retryStandard: Boolean, counter:PoseCounter,
+    preparing: Boolean, recording: Boolean, onReading:(PoseReading,String?)->Unit, fail:(String)->Unit,
+    onCamera:(LifecycleCameraController?,SelfieView)->Unit, onUnavailable:(Boolean)->Unit,
     captureMode: CameraMode, paused:Boolean,
 ) {
     val ctx = LocalContext.current
@@ -86,11 +88,30 @@ internal fun LivePose(
     val currentResult by rememberUpdatedState(onReading)
     val currentCounter by rememberUpdatedState(counter)
     val frozen by rememberUpdatedState(paused)
+    val waitingForStart by rememberUpdatedState(preparing)
+    val isRecording by rememberUpdatedState(recording)
     val cameraChanged by rememberUpdatedState(onCamera)
     val fallback by rememberUpdatedState(onUnavailable)
     var sampling by remember(view) { mutableStateOf(false) }
     var updatedAt by remember(view) { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     var chosen by remember(view) { mutableStateOf<Int?>(null) }
+    var pairedView by remember(view) { mutableStateOf(false) }
+    var tryingWide by remember(view) { mutableStateOf(false) }
+    var readyForFrames by remember(view) { mutableStateOf(false) }
+
+    // Always evaluate readiness against the same pixels shown to the user.
+    // Neither the preparation frames nor the countdown feed the rep counter.
+    fun present(result: PoseFrame, analyzer: PoseCounter) {
+        if (frozen || analyzer !== currentCounter || result.timestamp == frame?.timestamp) return
+        frame=result
+        updatedAt=SystemClock.elapsedRealtime()
+        val hint = if (!isRecording) setupHint(analyzer.action,result.points,result.width,result.height) else null
+        val sample = if (waitingForStart) PoseReading() else
+            analyzer.update(result.points,result.width,result.height,result.timestamp)
+        chosen=sample.side
+        pairedView=sample.pairedView
+        currentResult(sample,hint)
+    }
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(factory={ view },modifier=Modifier.fillMaxSize())
@@ -100,7 +121,7 @@ internal fun LivePose(
         if(!paused)frame?.let { f->
             Box(Modifier.fillMaxSize().background(Color.Black)) {
                 f.bitmap?.let { Image(it.asImageBitmap(),"本机姿态分析",Modifier.fillMaxSize(),contentScale=ContentScale.Fit) }
-                Skeleton(f,if(counter.action.hasRules)chosen else null,counter.action.needsBothArms)
+                Skeleton(f,if(counter.action.hasRules)chosen else null,counter.action.needsBothArms || pairedView)
             }
         }
     }
@@ -118,10 +139,10 @@ internal fun LivePose(
             if (gap > 1500L && frame != null) {
                 frame = null
                 currentCounter.pause()
-                currentResult(currentCounter.update(emptyMap(),0,0,0))
+                currentResult(currentCounter.update(emptyMap(),0,0,0),"画面已中断，请重新入镜。")
             }
             if (gap > 12_000L) {
-                if(captureMode==CameraMode.AnalysisOnly)currentFail("未收到相机画面，请重试或切换镜头。") else fallback()
+                fallback(tryingWide)
                 break
             }
         }
@@ -132,19 +153,19 @@ internal fun LivePose(
         try {
             while(isActive) {
                 delay(150L)
-                if(frozen)continue
+                if(frozen || view.previewStreamState.value != PreviewView.StreamState.STREAMING) continue
+                val analyzer=currentCounter
+                val previous = if (waitingForStart) frame?.bitmap else null
                 val image=view.bitmap ?: continue
                 val at=SystemClock.elapsedRealtime()
                 val result=withContext(Dispatchers.Default) {
+                    // PreviewView can still return its last bitmap during a camera stall.
+                    // Do not advance the countdown by polling a frozen preview.
+                    if (previous != null && previous.sameAs(image)) return@withContext null
                     val pose=Tasks.await(tracker.process(InputImage.fromBitmap(image,0)),10,TimeUnit.SECONDS)
                     pose.toFrame(image.width,image.height,at,image)
-                }
-                if(frozen)continue
-                frame=result
-                updatedAt=SystemClock.elapsedRealtime()
-                val sample=currentCounter.update(result.points,result.width,result.height,result.timestamp)
-                chosen=sample.side
-                currentResult(sample)
+                } ?: continue
+                present(result,analyzer)
             }
         } catch(cancel:CancellationException){throw cancel}
           catch(_:Exception){currentFail("画面分析已中断，请调整机位重试。")}
@@ -157,22 +178,21 @@ internal fun LivePose(
         var controller:LifecycleCameraController? = null
         var tracker:com.google.mlkit.vision.pose.PoseDetector? = null
         var stream:androidx.lifecycle.LiveData<CameraState>? = null
-        val observer = Observer<CameraState> { state ->
-            if (alive && state.error != null) {
-                if(captureMode==CameraMode.AnalysisOnly)currentFail("相机被占用或不可用，请检查系统相机开关。")
-                else fallback()
-            }
-        }
         fun unavailable() {
-            if (!alive)return
-            if(captureMode==CameraMode.AnalysisOnly) currentFail("当前镜头不可用，请检查权限或切换镜头。")
-            else fallback()
+            if (!alive) return
+            alive = false
+            fallback(tryingWide)
+        }
+        val observer = Observer<CameraState> { state ->
+            if (state.error != null) unavailable()
         }
         try {
             val control = LifecycleCameraController(ctx)
             controller = control
 
-            val selector = if (front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+            val provider = if (front && !retryStandard) ProcessCameraProvider.getInstance(ctx) else null
+            // Hardware zoom must not change accidentally after recording starts.
+            control.isPinchToZoomEnabled = false
             if(captureMode!=CameraMode.AnalysisOnly) {
                 control.videoCaptureQualitySelector=QualitySelector.fromOrderedList(listOf(Quality.HD,Quality.SD,Quality.FHD,Quality.LOWEST))
             }
@@ -181,7 +201,6 @@ internal fun LivePose(
                 CameraMode.PreviewSample -> CameraController.VIDEO_CAPTURE
                 CameraMode.AnalysisOnly -> CameraController.IMAGE_ANALYSIS
             })
-            control.cameraSelector = selector
             if(captureMode!=CameraMode.PreviewSample) {
                 val detector = newTracker()
                 tracker = detector
@@ -189,46 +208,70 @@ internal fun LivePose(
                 control.setImageAnalysisAnalyzer(worker) { proxy ->
                     val analyzer=currentCounter
                     try {
-                        if(frozen)return@setImageAnalysisAnalyzer
+                        if(frozen || !readyForFrames)return@setImageAnalysisAnalyzer
                         val raw=proxy.toBitmap()
                         val at=proxy.imageInfo.timestamp/1_000_000
                         val transform=Matrix().apply {
                             setRotate(proxy.imageInfo.rotationDegrees.toFloat())
                             if(front)postScale(-1f,1f)
                         }
-                        val image=if(transform.isIdentity)raw
-                            else Bitmap.createBitmap(raw,0,0,raw.width,raw.height,transform,true)
+                        // toBitmap() returns the whole buffer. Apply the shared CameraX
+                        // viewport crop before rotation, so analysis and recording agree.
+                        val crop = proxy.cropRect
+                        val image=Bitmap.createBitmap(raw,crop.left,crop.top,crop.width(),crop.height(),transform,true)
                         if(raw!==image)raw.recycle()
                         val pose=Tasks.await(detector.process(InputImage.fromBitmap(image,0)),10,TimeUnit.SECONDS)
                         val next=pose.toFrame(image.width,image.height,at,image)
                         main.execute {
-                            if(alive && !frozen && analyzer===currentCounter) {
-                                updatedAt=SystemClock.elapsedRealtime()
-                                frame=next
-                                val sample=analyzer.update(next.points,next.width,next.height,next.timestamp)
-                                chosen=sample.side
-                                currentResult(sample)
-                            }
+                            if(alive) present(next,analyzer)
                         }
                     } catch(_:Exception) {
                         main.execute { if(alive)unavailable() }
                     } finally { proxy.close() }
                 }
             }
+            fun connect(option: SelfieLens<CameraSelector>?) {
+                if (!alive) return
+                val lens = option?.takeIf { wide }
+                tryingWide = lens != null
+                val selector = lens?.selector ?: if (front) CameraSelector.DEFAULT_FRONT_CAMERA
+                    else CameraSelector.DEFAULT_BACK_CAMERA
+                fun connected() {
+                    if (!alive) return
+                    readyForFrames = true
+                    sampling = captureMode == CameraMode.PreviewSample
+                    val framing = when {
+                        retryStandard -> SelfieView.Fallback
+                        lens != null -> SelfieView.Wide
+                        option == null -> SelfieView.StandardOnly
+                        else -> SelfieView.Standard
+                    }
+                    cameraChanged(control.takeUnless { captureMode == CameraMode.AnalysisOnly }, framing)
+                }
+                try {
+                    if (!control.hasCamera(selector)) return unavailable()
+                    control.cameraSelector = selector
+                    view.controller = control
+                    control.bindToLifecycle(lifecycle)
+                    stream = control.cameraInfo?.cameraState
+                    stream?.observe(lifecycle,observer)
+                    if (lens != null && lens.zoom < 1f) {
+                        val applied = control.setZoomRatio(lens.zoom)
+                        applied.addListener({
+                            try { applied.get(); connected() }
+                            catch (_:Exception) { unavailable() }
+                        },main)
+                    } else connected()
+                } catch (_:Exception) { unavailable() }
+            }
             val ready = control.initializationFuture
             ready.addListener({
                 if (alive) {
                     try {
                         ready.get()
-                        if (!control.hasCamera(selector)) unavailable()
-                        else {
-                            view.controller = control
-                            control.bindToLifecycle(lifecycle)
-                            sampling = captureMode==CameraMode.PreviewSample
-                            cameraChanged(control,captureMode!=CameraMode.AnalysisOnly)
-                            stream = control.cameraInfo?.cameraState
-                            stream?.observe(lifecycle,observer)
-                        }
+                        if (provider == null) connect(null) else provider.addListener({
+                            if (alive) connect(runCatching { wideSelfieLens(provider.get().availableCameraInfos) }.getOrNull())
+                        },main)
                     } catch (_:Exception) { unavailable() }
                 }
             },main)
@@ -236,7 +279,8 @@ internal fun LivePose(
         onDispose {
             alive = false
             stream?.removeObserver(observer)
-            cameraChanged(null,false)
+            readyForFrames = false
+            cameraChanged(null,SelfieView.Pending)
             view.controller = null
             controller?.unbind()
             controller?.clearImageAnalysisAnalyzer()
@@ -255,13 +299,14 @@ internal fun ClipPose(
     val context = LocalContext.current
     var frame by remember(uri) { mutableStateOf<PoseFrame?>(null) }
     var selected by remember(uri) { mutableStateOf<Int?>(null) }
+    var pairedView by remember(uri) { mutableStateOf(false) }
     // The sampled frame and the skeleton are rendered together, even on slower phones.
     Box(Modifier.fillMaxSize()) {
         frame?.let { current ->
             current.bitmap?.let {
                 Image(it.asImageBitmap(),"所选视频的取样画面",Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
             }
-            Skeleton(current,if(counter.action.hasRules)selected else null,counter.action.needsBothArms)
+            Skeleton(current,if(counter.action.hasRules)selected else null,counter.action.needsBothArms || pairedView)
         }
     }
     LaunchedEffect(uri,counter) {
@@ -297,6 +342,7 @@ internal fun ClipPose(
                                 val sample = counter.update(current.points,current.width,current.height,current.timestamp)
                                 frame = current
                                 selected = sample.side
+                                pairedView = sample.pairedView
                                 onReading(sample, (time.toFloat()/length).coerceIn(0f,1f))
                             }
                             time += 100

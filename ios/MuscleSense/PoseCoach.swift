@@ -12,8 +12,10 @@ import AVFoundation
     private var last = ContinuousClock.now - .seconds(10)
     var available:Bool { voice != nil }
     func stop() { synth.stopSpeaking(at:.immediate) }
-    func say(_ phrase:String) {
-        guard let voice,!synth.isSpeaking,last.duration(to:.now) > .seconds(5) else { return }
+    func say(_ phrase:String, countdown:Bool=false) {
+        guard let voice else { return }
+        if countdown { stop() }
+        else if synth.isSpeaking || last.duration(to:.now) <= .seconds(5) { return }
         let words = AVSpeechUtterance(string:phrase)
         words.voice=voice
         words.rate=0.52
@@ -60,7 +62,8 @@ struct PoseCoach: View {
                 if geometry.size.width > geometry.size.height && geometry.size.height<560 {
                     HStack(spacing:10) {
                         camera.frame(maxWidth:.infinity,maxHeight:.infinity)
-                        ScrollView { readouts }.frame(maxWidth:geometry.size.width*0.42)
+                        ScrollView { VStack(spacing:8) { monitorHeading; readouts } }
+                            .frame(maxWidth:geometry.size.width*0.42)
                     }.padding(.horizontal,12)
                 } else {
                     VStack(spacing:10) {
@@ -100,13 +103,34 @@ struct PoseCoach: View {
             }
         }
         .safeAreaInset(edge:.bottom) { controls }
-        .onAppear { control.prepare() }
+        .task { await control.prepare() }
         .onDisappear { control.reset(); restoreDisplay();speaker.stop() }
         .onChange(of:phase) { _,value in
             control.onPhase(value)
             if value != .active { speaker.stop();restoreDisplay() }
         }
-        .onChange(of:control.recording) { _,active in
+        .task(id:control.preparing) {
+            while control.preparing && !Task.isCancelled {
+                do { try await Task.sleep(for:.milliseconds(100)) } catch { return }
+                control.checkPreview()
+            }
+        }
+        .onChange(of:control.preparation?.phase) { old,next in
+            guard phase == .active,let next else { return }
+            switch next {
+            case .ready: begin()
+            case .counting(let count):
+                if speaking { speaker.say(String(count),countdown:true) }
+            case .guidance(let hint):
+                if speaking && control.frame != nil {
+                    if case .counting = old { speaker.stop() }
+                    speaker.say(hint)
+                }
+            case .steady:
+                speaker.stop()
+            }
+        }
+        .onChange(of:control.mode == .camera) { _,active in
             if active && phase == .active {
                 originalIdle=UIApplication.shared.isIdleTimerDisabled
                 UIApplication.shared.isIdleTimerDisabled=true
@@ -147,7 +171,13 @@ struct PoseCoach: View {
     }
 
     private func begin() {
+        guard phase == .active,control.preparing else { return }
+        speaker.stop()
         clearNotice()
+        guard control.preparingVideo else {
+            control.startAnalysis()
+            return
+        }
         do {
             let entry=try videos.begin(exerciseID:exercise.id,name:exercise.name,sessionID:session?.id)
             let id=entry.id
@@ -156,11 +186,14 @@ struct PoseCoach: View {
             control.startRecording(to:archive.movie(id)) { url,duration,message in
                 archive.finish(id,url:url,duration:duration,reason:message)
             }
-        } catch { issue=error.localizedDescription }
+        } catch {
+            control.reset()
+            issue=error.localizedDescription
+        }
     }
 
     private func processCue(_ time:Double) {
-        guard control.mode == .camera,!control.saving,let current=control.frame?.status else { return }
+        guard control.mode == .camera,!control.preparing,!control.saving,let current=control.frame?.status else { return }
         if exercise.hasRules,let id=clipID,control.recording,current.repetitions>previousReps {
             previousReps=current.repetitions
             videos.mark(id:id,kind:.repetition,at:time,exerciseID:exercise.id,name:exercise.name,message:"第 \(previousReps) 次")
@@ -280,17 +313,28 @@ struct PoseCoach: View {
         HStack {
             HStack(spacing:6) {
                 if control.recording { Circle().fill(control.elapsed>0 ? Color.red : .orange).frame(width:10,height:10) }
-                Text(control.saving ? "正在保存" : control.recording ? (control.elapsed>0 ? "录制中" : "准备录制") : control.mode == .camera ? "只看不录" : "本地分析")
+                if control.preparing {
+                    Text(control.preparingVideo ? "取景中 · 尚未录制" : "取景中 · 只看不录")
+                } else {
+                    Text(control.saving ? "正在保存" : control.recording ? (control.elapsed>0 ? "录制中" : "准备录制") : control.mode == .camera ? "只看不录" : "本地分析")
+                }
                 if control.recording { Text(recordingClock(control.elapsed)).monospacedDigit().accessibilityIdentifier("videoElapsed") }
             }.font(.subheadline.bold())
             Spacer()
-            Text(exercise.viewHint).font(.subheadline).foregroundStyle(Color.muted)
+            Text([control.activeLens,exercise.viewHint].filter { !$0.isEmpty }.joined(separator:" · "))
+                .font(.caption).foregroundStyle(Color.muted).multilineTextAlignment(.trailing)
+                .accessibilityIdentifier("poseActiveLens")
         }
     }
 
     @ViewBuilder private var camera:some View {
         if let frame=control.frame,phase == .active {
-            PosePreview(frame:frame)
+            PosePreview(frame:frame,preparing:control.preparing)
+                .overlay {
+                    if let state=control.preparation {
+                        PreparationOverlay(phase:state.phase)
+                    }
+                }
         } else {
             ProgressView(control.mode == .permission ? "等待相机授权" : control.saving ? "正在保存" : "正在准备画面")
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
@@ -299,7 +343,11 @@ struct PoseCoach: View {
 
     private var readouts:some View {
         VStack(spacing:8) {
-            if let frame=control.frame {
+            if control.preparing {
+                Label(control.preparingVideo ? "稳定入镜后倒数 3 秒，自动开始录像和分析。" : "稳定入镜后倒数 3 秒，自动开始分析。",systemImage:"timer")
+                    .font(.subheadline.bold()).frame(maxWidth:.infinity,alignment:.leading)
+                    .padding(12).background(.white,in:RoundedRectangle(cornerRadius:14))
+            } else if let frame=control.frame {
                 let status=frame.status
                 if let progress=frame.progress {
                     ProgressView(value:progress).tint(Color.muscle)
@@ -378,11 +426,45 @@ struct PoseCoach: View {
                         Image(systemName:"camera.rotate").font(.title3).frame(width:54,height:50)
                             .background(.white,in:RoundedRectangle(cornerRadius:14))
                     }.accessibilityLabel("切换镜头，开始新一轮").accessibilityIdentifier("poseFlip")
+                    if control.front && control.frontOptions == .selectable {
+                        Button {
+                            gate=CueGate()
+                            control.setWidest(!control.useWidest)
+                        } label: {
+                            Text(control.useWidest ? "切回标准" : "切到广角")
+                                .font(.subheadline.bold()).frame(minWidth:76,minHeight:50)
+                                .background(.white,in:RoundedRectangle(cornerRadius:14))
+                        }.accessibilityHint("切换后重新计次").accessibilityIdentifier("poseToggleWidth")
+                    }
                 }
                 Button { control.stop() } label: {
-                    Label(control.mode == .camera ? "停止分析" : "取消",systemImage:"stop.fill").coachButton(.ink)
+                    Label(control.mode == .camera && !control.preparing ? "停止分析" : "取消",systemImage:"stop.fill").coachButton(.ink)
                 }.accessibilityIdentifier("poseStop")
             }
+            if control.preparing {
+                Button(action:begin) {
+                    Label("立即开始",systemImage:"play.fill").coachButton()
+                }.accessibilityHint("跳过取景检查和倒计时").accessibilityIdentifier("poseStartNow")
+            }
+        }
+    }
+
+    @ViewBuilder private var selfieControls:some View {
+        switch control.frontOptions {
+        case .selectable:
+            Picker("自拍视野",selection:Binding(get:{ control.useWidest },set:{ control.setWidest($0) })) {
+                Text("标准").tag(false)
+                Text("优先广角").tag(true)
+            }.pickerStyle(.segmented).frame(maxWidth:180)
+                .accessibilityIdentifier("poseSelfieWidth")
+        case .widest:
+            Text("前置超广角").font(.caption).foregroundStyle(Color.muted)
+        case .standard:
+            Text("仅支持标准前置视野").font(.caption).foregroundStyle(Color.muted)
+        case .unavailable:
+            Text("未检测到前置镜头").font(.caption).foregroundStyle(Color.muted)
+        case .checking:
+            EmptyView()
         }
     }
 
@@ -398,12 +480,13 @@ struct PoseCoach: View {
                     Spacer()
                     if control.mode == .completed {
                         Button("清除结果") { clearNotice();control.reset() }.font(.subheadline.bold()).accessibilityIdentifier("poseReset")
-                    } else {
-                        Text("锁屏、离开前台或空间不足会结束").font(.caption).foregroundStyle(Color.muted)
-                            .lineLimit(2).minimumScaleFactor(0.85)
+                    } else if control.front {
+                        selfieControls
                     }
                 }
-                Button(action:begin) {
+                Text("锁屏、离开前台或空间不足会结束").font(.caption).foregroundStyle(Color.muted)
+                    .frame(maxWidth:.infinity,alignment:.leading)
+                Button { clearNotice();control.startCamera(record:true) } label: {
                     Label("开始录制",systemImage:"record.circle").coachButton()
                 }.disabled(videos.current != nil).accessibilityIdentifier("startVideo")
                 HStack(spacing:10) {
@@ -463,8 +546,41 @@ private struct RecordingPicker:View {
         }
     }
 }
+private struct PreparationOverlay:View {
+    let phase:CaptureCountdown.Phase
+    var body:some View {
+        ZStack {
+            switch phase {
+            case .counting(let count):
+                Text(String(count))
+                    .font(.system(size:92,weight:.black,design:.rounded))
+                    .minimumScaleFactor(0.45).lineLimit(1)
+                    .frame(maxWidth:140,maxHeight:140)
+                    .background(.black.opacity(0.64),in:Circle())
+                    .accessibilityIdentifier("poseCountdown")
+            case .guidance(let hint):
+                message(hint,icon:"viewfinder")
+            case .steady,.ready:
+                message("已入镜，请保持位置",icon:"checkmark.circle.fill")
+            }
+        }.foregroundStyle(.white).padding(10).allowsHitTesting(false)
+    }
+
+    private func message(_ text:String,icon:String) -> some View {
+        VStack {
+            Spacer(minLength:0)
+            Label(text,systemImage:icon)
+                .font(.title3.bold()).minimumScaleFactor(0.72).lineLimit(3)
+                .multilineTextAlignment(.center).padding(12)
+                .background(.black.opacity(0.74),in:RoundedRectangle(cornerRadius:14))
+                .accessibilityIdentifier("poseSetupHint")
+        }
+    }
+}
+
 private struct PosePreview: View {
     let frame:PoseFrame
+    let preparing:Bool
     var body:some View {
         let ratio = CGFloat(frame.image.width)/CGFloat(frame.image.height)
         ZStack {
@@ -473,7 +589,7 @@ private struct PosePreview: View {
                 .resizable().scaledToFit()
                 .overlay {
                     Canvas { context,size in
-                        let color:Color = frame.status.quality == .adjust ? .orange : frame.status.quality == .tracking ? .mint : .white.opacity(0.68)
+                        let color:Color = preparing ? .white : frame.status.quality == .adjust ? .orange : frame.status.quality == .tracking ? .mint : .white.opacity(0.68)
                         let scale = min(size.width/CGFloat(frame.image.width),size.height/CGFloat(frame.image.height))
                         let x = (size.width-CGFloat(frame.image.width)*scale)/2
                         let y = (size.height-CGFloat(frame.image.height)*scale)/2

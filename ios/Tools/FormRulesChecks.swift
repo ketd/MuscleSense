@@ -53,7 +53,65 @@ import Foundation
         }
     }
 
+
+    private static func checkSquatProjection() {
+        func pair(_ shoulderY:Double,_ hipY:Double,_ feetY:Double=850) -> PoseObservation {
+            let one:PoseSkeleton = [.shoulder:p(400,shoulderY),.hip:p(435,hipY),
+                                    .knee:p(400,650),.ankle:p(395,feetY)]
+            return PoseObservation(width:1000,height:1000,left:one,right:flipped(one))
+        }
+        let up=pair(200,440), down=pair(432,620)
+        func count(_ bottom:PoseObservation,gap:Double=0) -> Int {
+            var meter=PoseMeter(.squat)
+            for (time,body) in [(0.0,up),(0.2,up),(0.45,bottom),(0.73,bottom),(0.97+gap,up)] {
+                precondition(meter.read(body,at:time).angle == nil)
+            }
+            return meter.read(up,at:1.17+gap).repetitions
+        }
+        precondition(count(down)==1,"Expected a full front-view squat")
+        precondition(count(pair(315,505))==0)
+        precondition(count(pair(432,620,720))==0)
+        var partial=down
+        partial.right[.ankle]=nil
+        precondition(count(partial)==0 && count(down,gap:0.6)==0)
+        partial=down
+        partial.right[.hip]=up.right[.hip]
+        precondition(count(partial)==0)
+    }
+
+    private static func checkSetupAndCurl() {
+        func hint(_ left:PoseSkeleton,_ right:PoseSkeleton = [:], people:Int=1,action:PoseExercise = .squat) -> String? {
+            var meter=PoseMeter(action)
+            return meter.read(PoseObservation(width:1000,height:1000,people:people,left:left,right:right),at:0).setupHint
+        }
+        precondition(hint(stand) == nil && hint(stand,people:2) != nil)
+        var clipped=stand
+        clipped[.ankle]=nil
+        precondition(hint(clipped)?.contains("后退") == true)
+        clipped[.ankle]=p(400,985)
+        precondition(hint(clipped)?.contains("活动空间") == true)
+        clipped[.ankle]=p(990,750)
+        precondition(hint(clipped)?.contains("中间") == true)
+        let tiny=stand.mapValues { p(400+$0.x/4,400+$0.y/4) }
+        precondition(hint(tiny)?.contains("靠近") == true)
+        precondition(hint(stand,action:PoseExercise(rawValue:"lateral-raise")!) != nil)
+        func curls(_ synchronize:Bool) -> PoseStatus {
+            var meter=PoseMeter(.curl)
+            var last=PoseStatus()
+            for (t,lifted) in [(0.0,false),(0.2,false),(0.45,true),(0.67,true),(1.0,false),(1.2,false)] {
+                let one=lifted ? curled : stand
+                let two=flipped(synchronize ? one : stand)
+                last=meter.read(PoseObservation(width:1000,height:1000,left:one,right:two),at:t)
+            }
+            return last
+        }
+        let result=curls(true)
+        precondition(result.repetitions == 1 && result.angle == nil && curls(false).repetitions == 0)
+    }
+
     static func main() throws {
+        checkSetupAndCurl()
+        checkSquatProjection()
         cycle(["squat", "box-squat"],stand,bent)
         cycle(["push-up", "incline-push-up", "decline-push-up"],push,lower)
         cycle(["biceps-curl", "hammer-curl", "barbell-curl", "reverse-curl", "cable-curl", "ez-curl"],stand,curled)

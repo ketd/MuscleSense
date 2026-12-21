@@ -21,7 +21,10 @@ fi
   }
   check VerifySchedule MuscleSense/PlanSchedule.swift
   check TrainingSessionChecks MuscleSense/{PlanSchedule,TrainingSession}.swift
+  check SelfieFramingChecks MuscleSense/SelfieFraming.swift
+  check CaptureCountdownChecks MuscleSense/CaptureCountdown.swift
   check FormRulesChecks MuscleSense/PoseMeter.swift
+  check PoseChecks MuscleSense/{PoseMeter,PoseRecognition}.swift
   check RecordingChecks MuscleSense/{BodyData,RecordingJournal,RecordingLibrary}.swift
   check HealthMappingChecks MuscleSense/{BodyData,HealthMapping}.swift
   check BodyImportChecks MuscleSense/{BodyData,BodyImport,BodyImportReader,BodyImportXLSX}.swift

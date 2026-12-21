@@ -12,7 +12,13 @@ nonisolated struct PoseExercise: RawRepresentable, Identifiable, Hashable, CaseI
     private let libraryCue: String
     var hasRules: Bool { rule != .framing }
     var viewHint: String { rule.spec.viewHint }
-    var setup: String { rule.spec.setup }
+    var setup: String {
+        switch rawValue {
+        case "squat": "拍到肩、髋、膝和双脚。侧面可测膝角，正面全身入镜可辅助计次。"
+        case "biceps-curl": "露出肩、髋、肘和手腕。正面请双臂同步，侧面可查看肘角。"
+        default: rule.spec.setup
+        }
+    }
     var cue: String { hasRules ? rule.spec.cue : libraryCue }
     var angleName: String { rule.spec.angle }
     var isFloor: Bool { [.plank,.pushUp,.bridge,.hipThrust,.lyingExtension,.proneCurl].contains(rule) }
@@ -148,6 +154,9 @@ nonisolated struct PosePoint: Sendable {
     /// Top-left origin, in upright image pixels. Angle calculations must not
     /// distort the axes by normalizing width and height independently.
     let x, y, confidence: Double
+    func visible(in frame:PoseObservation) -> Bool {
+        confidence.isFinite && confidence>=0.35 && (0...frame.width).contains(x) && (0...frame.height).contains(y)
+    }
     func distance(_ other: Self) -> Double { hypot(x-other.x,y-other.y) }
     func angle(_ first: Self, _ last: Self) -> Double {
         let ax = first.x-x, ay = first.y-y, bx = last.x-x, by = last.y-y
@@ -166,6 +175,7 @@ nonisolated struct PoseObservation: Sendable {
 
 nonisolated struct PoseStatus: Sendable {
     enum Quality: Sendable { case waiting, framing, tracking, adjust }
+    var setupHint: String? = "请走到镜头前，保持单人入镜。"
     var quality = Quality.waiting
     var skeleton: PoseSkeleton = [:]
     var secondarySkeleton: PoseSkeleton = [:]
@@ -186,6 +196,8 @@ nonisolated struct PoseMeter {
     private var phase = Phase.searching
     private var initialTilt,initialArm:Double?
     private var top:PoseSupport?
+    private var squatBase:SquatProjection?
+    private var pairedCurl = false
     private var since: Double?
     private var lastTime: Double?
     private var lastGood: Double?
@@ -199,6 +211,8 @@ nonisolated struct PoseMeter {
 
     private mutating func forgetCycle() {
         usingLeft = nil
+        pairedCurl = false
+        squatBase = nil
         initialTilt=nil;initialArm=nil;top=nil
         phase = .searching
         since = nil
@@ -251,6 +265,7 @@ nonisolated struct PoseMeter {
         lastTime = time
         if let lastGood, time-lastGood > 0.5 { forgetCycle() }
         status.totalFrames += 1
+        status.setupHint = frame.setupHint(for:exercise)
         status.skeleton = [:]
         status.secondarySkeleton = [:]
         status.angle = nil
@@ -260,6 +275,12 @@ nonisolated struct PoseMeter {
         }
         guard frame.width.isFinite, frame.height.isFinite, frame.width > 0, frame.height > 0 else {
             return unavailable("请检查画面尺寸。")
+        }
+        if exercise == .squat, usingLeft == nil, let projected = pairedSquat(frame,at:time) {
+            return projected
+        }
+        if exercise == .curl, usingLeft == nil, let frontal=frontCurl(frame,at:time) {
+            return frontal
         }
         let left = confidence(frame.left,in:frame), right = confidence(frame.right,in:frame)
         // Never splice one person's left upper arm to their right wrist,
@@ -474,7 +495,10 @@ nonisolated struct PoseMeter {
     private mutating func stable(_ condition: Bool, time: Double) -> Bool {
         guard condition else { since = nil; return false }
         guard let since else { self.since = time; return false }
-        if time-since < 0.14 { return false }
+        // The floor lockout and full return still apply. A brief peak can
+        // span just two samples at 15 fps for bridges and two-arm curls.
+        let dwell = pairedCurl || exercise.rule == .bridge ? 0.065 : 0.14
+        if time-since < dwell { return false }
         self.since = nil
         return true
     }
@@ -485,10 +509,80 @@ nonisolated struct PoseMeter {
         let start=spec.atStart(angle) && spec.atStart(other ?? angle) && returned
         let target=(spec.atTarget(angle) && spec.atTarget(other ?? angle)) ||
             (angle<=135 && (support?.lowered(from:top) ?? false))
+        advance(start:start,target:target,support:support,time:time)
+    }
+
+    // A curl towards the camera foreshortens the forearm. When both
+    // sides face the lens, use wrist travel relative to each elbow instead.
+    private mutating func frontCurl(_ frame:PoseObservation,at time:Double) -> PoseStatus? {
+        let left=frame.left, right=frame.right
+        guard let a=left[.shoulder],let b=right[.shoulder],let h=left[.hip],let i=right[.hip],
+              let e=left[.elbow],let f=right[.elbow],let w=left[.wrist],let v=right[.wrist],
+              [a,b,h,i,e,f,w,v].allSatisfy({ $0.visible(in:frame) }),
+              frontFacing(a,b,h,i) else {
+            return pairedCurl ? unavailable("请正对镜头，让两侧手臂同时入镜。") : nil
+        }
+        let length=(a.distance(h)+b.distance(i))/2
+        guard length > min(frame.width,frame.height)*0.12,
+              min(h.y-a.y,i.y-b.y)>length*0.7 else { return unavailable("请站稳，露出双肩和髋部。") }
+        guard min(e.y-a.y,f.y-b.y)>length*0.26,
+              max(abs(a.x-e.x),abs(b.x-f.x))<length*0.4 else {
+            return unavailable("请让两侧肘部保持在肩下。")
+        }
+        pairedCurl=true
+        let down=min(w.y-e.y,v.y-f.y)>0.24*length
+        let up=max(w.y-e.y,v.y-f.y) < -0.12*length
+        lastGood=time
+        status.quality = .tracking
+        status.validFrames += 1
+        status.skeleton=left.filter { exercise.joints.contains($0.key) }
+        status.secondarySkeleton=right.filter { exercise.joints.contains($0.key) }
+        status.message="双臂同步计次。侧面拍摄可查看肘角。"
+        advance(start:down,target:up,support:nil,time:time)
+        return status
+    }
+
+    // A front or oblique knee angle is foreshortened. Count only when both
+    // hips and shoulders travel together over fixed feet, without grading form.
+    private mutating func pairedSquat(_ frame:PoseObservation,at time:Double) -> PoseStatus? {
+        guard let now = SquatProjection(frame) else {
+            if phase == .searching { squatBase=nil; since=nil; return nil }
+            return unavailable("请让两侧肩、髋、膝和脚踝都入镜。")
+        }
+        if squatBase == nil {
+            guard now.standing else { return nil }
+            squatBase = now
+            since = nil
+        }
+        guard let base=squatBase, now.isAligned(with:base) else {
+            return unavailable("请固定镜头，重新站稳。",force:true)
+        }
+        lastGood = time
+        let start = now.standing && now.height >= 0.88*base.height
+        let target = now.leftHeight < base.leftHeight*0.76 &&
+            now.rightHeight < base.rightHeight*0.76 &&
+            now.shoulderHeight < base.shoulderHeight - base.height*0.18
+        if phase == .searching && !start { return unavailable("请先站稳。",force:true) }
+        status.message = "双侧计次中。侧面拍摄可查看膝角。"
+        advance(start:start,target:target,support:nil,time:time)
+        if phase == .searching {
+            status.quality = .waiting
+            status.message = "请站稳并保持全身入镜。"
+            return status
+        }
+        status.skeleton = frame.left.filter { exercise.joints.contains($0.key) }
+        status.secondarySkeleton = frame.right.filter { exercise.joints.contains($0.key) }
+        status.validFrames += 1
+        status.quality = .tracking
+        return status
+    }
+
+    private mutating func advance(start:Bool,target:Bool,support:PoseSupport?,time:Double) {
+        let spec=exercise.rule.spec
         switch phase {
         case .searching:
             status.phase = "回到起点"
-            status.message = exercise.setup
+            status.message = pairedCurl ? "请先自然放低双手。" : exercise.setup
             if stable(start,time:time) {
                 phase = .extended
                 started = time
@@ -541,5 +635,98 @@ private nonisolated struct PoseSupport {
         return top.height>=0.65 && (0.8...1.25).contains(torso/top.torso) &&
                abs(top.span-span)<0.42 && abs(top.slope-slope)<0.25 &&
                height < top.height*0.75 && top.lift-lift>0.12
+    }
+}
+
+/// Image-space measurements relative to the standing frame. A projected
+/// thigh can be very short at the bottom, so do not derive an angle there.
+private nonisolated struct SquatProjection {
+    let leftHeight,rightHeight,shoulderHeight:Double
+    let leftFoot,rightFoot:PosePoint
+    let standing:Bool
+    var height:Double { (leftHeight+rightHeight)/2 }
+
+    init?(_ f:PoseObservation) {
+        func joint(_ side:PoseSkeleton,_ name:PoseJoint) -> PosePoint? {
+            guard let p=side[name],p.visible(in:f) else {return nil}
+            return p
+        }
+        guard let s=joint(f.left,.shoulder),let h=joint(f.left,.hip),let k=joint(f.left,.knee),let a=joint(f.left,.ankle),
+              let t=joint(f.right,.shoulder),let i=joint(f.right,.hip),let l=joint(f.right,.knee),let b=joint(f.right,.ankle) else {return nil}
+        let torso=(s.distance(h)+t.distance(i))/2
+        guard torso > min(f.width,f.height)*0.055,
+              min(h.y-s.y,i.y-t.y)>torso*0.32, min(a.y-k.y,b.y-l.y)>torso*0.18,
+              abs(a.x-b.x)>torso*0.18, abs(h.x-i.x)>torso*0.14 else {return nil}
+        leftFoot=a;rightFoot=b
+        leftHeight=a.y-h.y;rightHeight=b.y-i.y
+        shoulderHeight=(a.y-s.y+b.y-t.y)/2
+        standing = torso > min(f.width,f.height)*0.09 && min(leftHeight,rightHeight)>torso*1.05 &&
+                   min(k.y-h.y,l.y-i.y)>torso*0.38 &&
+                   min(k.angle(h,a),l.angle(i,b))>140
+    }
+
+    func isAligned(with base:Self) -> Bool {
+        // A detector may swap L/R at the bottom. Compare the two foot
+        // locations as a pair without switching the single-side rule.
+        let direct=max(leftFoot.distance(base.leftFoot),rightFoot.distance(base.rightFoot))
+        let swapped=max(leftFoot.distance(base.rightFoot),rightFoot.distance(base.leftFoot))
+        return min(direct,swapped) < base.height*0.20
+    }
+}
+
+private nonisolated func frontFacing(_ a:PosePoint,_ b:PosePoint,_ h:PosePoint,_ i:PosePoint) -> Bool {
+    let length=(a.distance(h)+b.distance(i))/2
+    return abs(a.x-b.x)>length*0.50 && abs(h.x-i.x)>length*0.25
+}
+
+private extension PoseObservation {
+    /// Give positioning advice for the joints this exercise needs. A side
+    /// view requires one intact chain, never a mixture of left and right.
+    nonisolated func setupHint(for exercise:PoseExercise) -> String? {
+        if people > 1 { return "画面中有多人，请只保留一位训练者。" }
+        guard people == 1, width.isFinite, height.isFinite, width > 0, height > 0 else {
+            return "请走到镜头前，保持单人入镜。"
+        }
+        let required = exercise.joints
+        let sides = [left,right].map { side in
+            side.filter { key,p in
+                required.contains(key) && p.visible(in:self)
+            }
+        }
+        guard let best=sides.max(by:{ $0.count < $1.count }), !best.isEmpty else {
+            return "请走到镜头前，保持单人入镜。"
+        }
+        var paired=exercise.rule.needsBothArms
+        if (exercise == .curl || exercise == .squat),
+           let a=left[.shoulder],let b=right[.shoulder],let h=left[.hip],let i=right[.hip],
+           [a,b,h,i].allSatisfy({$0.visible(in:self)}),frontFacing(a,b,h,i) { paired=true }
+        let chosen = paired ? sides : [best]
+        let points = chosen.flatMap { $0.values }
+        let farther = exercise.isFloor ? "请把手机放远一些" : "请后退一点"
+        if points.contains(where:{ $0.x < width*0.04 || $0.x > width*0.96 }) {
+            return "身体靠近画面边缘，往画面中间移一点。"
+        }
+        if points.contains(where:{ $0.y < height*0.045 || $0.y > height*0.955 }) {
+            return farther+"，上下留出活动空间。"
+        }
+        if required.contains(.ankle) && chosen.contains(where:{$0[.ankle]==nil}) {
+            return farther+"，让脚踝也进入画面。"
+        }
+        if best[.shoulder] == nil || best[.hip] == nil {
+            return farther+"，让肩膀和髋部同时入镜。"
+        }
+        if chosen.contains(where:{ $0.count < required.count }) {
+            if required.contains(.wrist) && chosen.contains(where:{ $0[.wrist] == nil }) {
+                return "请让手腕入镜，别让器械挡住手臂。"
+            }
+            return exercise.rule.needsBothArms ? "请正对镜头，露出两侧手臂。" : "请调整机位，露出同一侧的关节。"
+        }
+        guard let shoulder=best[.shoulder],let hip=best[.hip] else { return farther }
+        let torso=shoulder.distance(hip)
+        if torso < max(width,height)*0.085 { return "离镜头有点远，请靠近一些。" }
+        if torso > min(width,height)*0.68 { return farther+"，给动作留出空间。" }
+        if exercise.rule.needsBothArms, let a=left[.shoulder],let b=right[.shoulder],
+           abs(a.x-b.x) < torso*0.38 { return "请正对镜头，露出两侧手臂。" }
+        return nil
     }
 }

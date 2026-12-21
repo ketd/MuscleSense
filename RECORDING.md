@@ -1,4 +1,12 @@
-# 肌感 0.0.11 · 训练录像与本机反馈
+# 肌感 0.0.12 · 训练录像与本机反馈
+
+### 把手机放好再开始
+
+- 选择前置摄像头后，默认优先使用系统允许的更宽视野。可以在录制前切回标准视野。没有可用广角或当前录制组合不支持时会回退。不同手机开放给第三方应用的镜头和视角可能不同。
+- 点「开始录制」后，根据提示调整位置。拍不到脚踝时后退一些，做地面动作时把手机放远一些，身体太小时靠近镜头，靠近边界时移向画面中间。弯举要露出肩、髋、肘和手腕。拍到旁人时请先调整机位。
+- 需要的部位连续入镜约 0.6 秒后，屏幕依次显示 **3、2、1**。预备和倒数期间不保存录像、不计入训练次数。目标丢失或取景画面中断超过半秒，会重新等待入镜。稳定指连续检测到所需部位，不判断身体是否完全静止。
+- 可以点「立即开始」跳过等待，或取消本次准备。倒数结束后请以录制标志和计时为准。重新选镜头会重置准备状态。录制中不能切换镜头，切换训练动作无需再次倒数。
+- 已有视频仍从第一帧开始分析。前置广角和录前倒数只影响实时相机。姿态识别与计次仍在本机完成。
 
 ### 一段录像覆盖多个动作
 
@@ -25,9 +33,11 @@
 
 ## 录像和动作提示范围
 
+[真人视频计次回归记录](POSE_VALIDATION.md) 列出了测试片段、机位和已知局限。
+
 所有 60 个动作都可以选择录像。37 个动作有专项判定，其中 36 个按往返周期计次，平板支撑累计满足识别条件的时间。其他 23 个只检查取景、显示资料库要点，可手动标记组数。没有出现提醒不能证明动作正确。
 
-保持机位固定、水平和单人入镜。正面动作需两侧关键关节同时可见，侧面动作按同一侧关节跟踪。暂停、关节遮挡和低置信度画面不计入支撑时间。动作切换后重新识别。画面中只呈现二维关节投影，不能据此判定肌肉激活、杠铃重量、关节内部受力、器械转轴对齐或真实疼痛。
+保持机位固定、水平和单人入镜。正面动作需两侧关键关节同时可见，侧面动作按同一侧关节跟踪。徒手深蹲和哑铃弯举推荐侧面拍摄。两侧关节清楚时可从正面辅助计次，膝角或肘角会显示为横线。正面计次不评价深蹲深度、上臂位置或动作是否合格。暂停、关节遮挡和低置信度画面不计入支撑时间。动作切换后重新识别。画面中只呈现二维关节投影，不能据此判定肌肉激活、杠铃重量、关节内部受力、器械转轴对齐或真实疼痛。
 
 ### 专项判定
 
@@ -39,7 +49,7 @@
 | [仰卧臀桥](https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/) | `glute-bridge` | 侧面 | 髋角 | 仰卧屈膝，肩、髋、膝和踝都要入镜。从落髋位抬起再还原。 |
 | [坐姿器械推胸](https://www.puregym.com/exercises/chest/bench-press/seated-chest-press/) | `chest-press` | 侧面 | 肘角 | 拍到肩、肘、髋和握把旁的手腕。从胸前向前推，再缓慢还原。 |
 | [站姿杠铃弯举](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084678) | `barbell-curl` | 侧面 | 肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
-| [哑铃弯举](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675) | `biceps-curl` | 侧面 | 肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
+| [哑铃弯举](https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675) | `biceps-curl` | 侧面优先，可正面同步计次 | 侧面肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
 | [低位绳索弯举](https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/cable-bicep-curls/) | `cable-curl` | 侧面 | 肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
 | [EZ 杠弯举](https://www.muscleandstrength.com/node/3560) | `ez-curl` | 侧面 | 肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
 | [哑铃锤式弯举](https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/) | `hammer-curl` | 侧面 | 肘角 | 让近侧整条手臂和髋部入镜。从放低位开始。双臂同步，按近侧计次。 |
@@ -63,7 +73,7 @@
 | [窄握坐姿绳索划船](https://www.puregym.com/exercises/back/rows/seated-cable-row/) | `seated-cable-row` | 侧面 | 肘角 | 近侧手臂与髋部入镜。从手臂向前伸展开始，向后拉再还原。 |
 | [胸托器械划船](https://www.muscleandstrength.com/exercises/machine-row.html) | `seated-row` | 侧面 | 肘角 | 近侧手臂与髋部入镜。从手臂向前伸展开始，向后拉再还原。 |
 | [箱式深蹲](https://www.puregym.com/exercises/legs/quad-exercises/squats/bodyweight-squat/) | `box-squat` | 侧面 | 膝角 | 肩、髋、膝和脚踝都要入镜。从站稳开始，屈髋屈膝再站起。 |
-| [徒手深蹲](https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/) | `squat` | 侧面 | 膝角 | 肩、髋、膝和脚踝都要入镜。从站稳开始，屈髋屈膝再站起。 |
+| [徒手深蹲](https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/) | `squat` | 侧面优先，可正面辅助计次 | 侧面膝角 | 肩、髋、膝和脚踝都要入镜。从站稳开始，屈髋屈膝再站起。 |
 | [器械侧平举](https://www.muscleandstrength.com/exercises/machine-lateral-raise.html) | `lateral-machine` | 正面 | 上臂夹角 | 让两侧肩、肘和髋部入镜。从两肘放低开始，向外抬起再还原。 |
 | [站姿哑铃推肩](https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/dumbbell-shoulder-press/) | `db-shoulder-press` | 正面 | 肘角 | 双手推到上方时也要入镜。从两手在肩膀附近开始，上推再还原。 |
 | [坐姿器械推肩](https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/shoulder-press-machine/) | `shoulder-press` | 正面 | 肘角 | 双手推到上方时也要入镜。从两手在肩膀附近开始，上推再还原。 |
